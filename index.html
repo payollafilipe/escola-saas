@@ -5,165 +5,1042 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" id="metaAppTitle" content="Intranet Escolar" />
+  <meta name="apple-mobile-web-app-title" content="Intranet" id="metaAppTitle" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Acesso rápido aos arquivos, módulos e links úteis da escola.">
+  <meta name="description" content="Acesso rápido aos arquivos, agendas e sistemas da escola.">
   <title>Intranet Escolar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/tema-escola.js"></script>
   <style>
     :root {
-      --bg:#f0f5fb; --card:#fff; --line:#d9e4f1; --ink:#0c1b33; --muted:#566b85;
-      --b900:#071e3d; --b800:#0b2f5c; --b700:#0b4a8f; --b600:#0b5cab; --b500:#2f80d8; --b400:#5aa2ec;
-      --b100:#dcebfb; --b50:#f0f6fd; --cyan:#22b8e6;
-      --blue-primary:#0b5cab; --blue-light:#edf4fc; --blue-border:#bfd5ed;
-      --on-primary:#fff; --tagbase:#000; --danger:#c5221f; --alert-bg:#fff4e5; --alert-text:#b25205;
-      --shadow:0 1px 2px rgba(15,30,54,.05), 0 8px 24px rgba(11,47,92,.07);
-      --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-      --text:"Public Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+      --bg: #f3f6fb;
+      --bg-mesh-1: rgba(37, 99, 235, 0.11);
+      --bg-mesh-2: rgba(14, 165, 233, 0.09);
+      --card: rgba(255, 255, 255, 0.88);
+      --card-solid: #ffffff;
+      --card-hover: #ffffff;
+      --line: rgba(15, 23, 42, 0.08);
+      --line-strong: rgba(15, 23, 42, 0.14);
+      --ink: #0f172a;
+      --muted: #52627a;
+      --b900: #06142e;
+      --b800: #0b2956;
+      --b700: #114488;
+      --b600: #1659b5;
+      --b500: #2b7de9;
+      --b100: #e0edff;
+      --b50: #f2f7ff;
+      --cyan: #0ea5e9;
+      --blue-primary: #1456b8;
+      --blue-light: #edf4ff;
+      --blue-border: #c5dafc;
+      --on-primary: #ffffff;
+      --tagbase: #0f172a;
+      --danger: #dc2626;
+      --alert-bg: #fff7ed;
+      --alert-border: rgba(234, 88, 12, 0.35);
+      --alert-text: #c2410c;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 40px -10px rgba(11, 41, 86, 0.16);
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --text: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
       color-scheme: light;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
+
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg:#07111d; --card:#0e1d32; --line:#21344f; --ink:#e6eefa; --muted:#93a6bf;
-        --blue-primary:#5aa2ec; --blue-light:#12253f; --blue-border:#26456f; --b50:#12253f; --b100:#1a3558;
-        --on-primary:#06101c; --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
-        --tagbase:#fff; --danger:#f28b82; --alert-bg:#4a2808; --alert-text:#ffb573; color-scheme: dark;
+        --bg: #070d18;
+        --bg-mesh-1: rgba(56, 189, 248, 0.12);
+        --bg-mesh-2: rgba(59, 130, 246, 0.12);
+        --card: rgba(15, 25, 44, 0.82);
+        --card-solid: #0f192c;
+        --card-hover: #14223b;
+        --line: rgba(148, 163, 184, 0.12);
+        --line-strong: rgba(148, 163, 184, 0.22);
+        --ink: #eef4fc;
+        --muted: #8fa3bf;
+        --blue-primary: #60a5fa;
+        --blue-light: rgba(30, 58, 138, 0.28);
+        --blue-border: rgba(96, 165, 250, 0.28);
+        --b50: rgba(30, 58, 138, 0.25);
+        --b100: rgba(37, 99, 235, 0.28);
+        --on-primary: #06101f;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+        --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
+        --tagbase: #ffffff;
+        --danger: #f87171;
+        --alert-bg: rgba(124, 45, 18, 0.36);
+        --alert-border: rgba(251, 146, 60, 0.38);
+        --alert-text: #fdba74;
+        color-scheme: dark;
       }
     }
 
+    :root[data-theme="dark"] {
+      --bg: #070d18;
+      --bg-mesh-1: rgba(56, 189, 248, 0.12);
+      --bg-mesh-2: rgba(59, 130, 246, 0.12);
+      --card: rgba(15, 25, 44, 0.82);
+      --card-solid: #0f192c;
+      --card-hover: #14223b;
+      --line: rgba(148, 163, 184, 0.12);
+      --line-strong: rgba(148, 163, 184, 0.22);
+      --ink: #eef4fc;
+      --muted: #8fa3bf;
+      --blue-primary: #60a5fa;
+      --blue-light: rgba(30, 58, 138, 0.28);
+      --blue-border: rgba(96, 165, 250, 0.28);
+      --b50: rgba(30, 58, 138, 0.25);
+      --b100: rgba(37, 99, 235, 0.28);
+      --on-primary: #06101f;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
+      --tagbase: #ffffff;
+      --danger: #f87171;
+      --alert-bg: rgba(124, 45, 18, 0.36);
+      --alert-border: rgba(251, 146, 60, 0.38);
+      --alert-text: #fdba74;
+      color-scheme: dark;
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px); }
+    html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 80px); }
     html:has(dialog[open]) { overflow: hidden; }
-    body { margin:0; color:var(--ink); font-family:var(--text); line-height:1.5; -webkit-font-smoothing:antialiased;
-      background: radial-gradient(900px 500px at 85% -10%, rgba(47,128,216,.18), transparent 60%),
-                  radial-gradient(700px 400px at -10% 10%, rgba(34,184,230,.12), transparent 60%), var(--bg);
-      background-attachment: fixed; }
-    body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:60; background:var(--bg); }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(960px 540px at 88% -8%, var(--bg-mesh-1), transparent 62%),
+        radial-gradient(760px 480px at -8% 12%, var(--bg-mesh-2), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      z-index: 60;
+      background: var(--bg);
+    }
+
     a { color: inherit; }
     [hidden] { display: none !important; }
-    .wrap { max-width:1120px; margin:0 auto; padding:0 20px 40px; display:grid; gap:22px; }
 
-    /* Topo */
-    .topbar { position:sticky; top:env(safe-area-inset-top, 0px); z-index:50; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; padding:12px 20px; margin:0 -20px;
-      background:color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
-    .brand { display:flex; align-items:center; gap:12px; font-family:var(--display); font-weight:700; font-size:1.15rem; letter-spacing:-.01em; }
-    .brand-mark { min-width:42px; height:42px; padding:0 8px; border-radius:13px; display:grid; place-items:center; color:#fff; font-size:.9rem; font-weight:800; background:linear-gradient(135deg, var(--b800), var(--b500)); box-shadow:0 6px 16px rgba(11,92,171,.35); overflow:hidden; }
-    .brand-mark img { width:100%; height:100%; object-fit:cover; display:block; }
-    .brand small { display:block; font-family:var(--text); font-weight:500; font-size:.8rem; color:var(--muted); }
-    .session { display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 5px 5px 14px; box-shadow:var(--shadow); }
-    .hello { font-size:.92rem; display:flex; align-items:center; gap:9px; }
-    .avatar { width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg, var(--b500), var(--b700)); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.85rem; flex:none; }
-    .papel-badge { font-size:.74rem; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--blue-light); color:var(--blue-primary); border:1px solid var(--blue-border); text-transform:capitalize; }
-    .btn { font:inherit; font-size:.88rem; font-weight:600; padding:9px 18px; border-radius:999px; border:1px solid transparent; cursor:pointer; transition:background .15s, border-color .15s; }
-    .btn-primary { background:var(--blue-primary); color:var(--on-primary); }
-    .btn-primary:hover { background:var(--b500); }
-    .btn-ghost { background:transparent; color:var(--muted); border-color:var(--line); }
-    .btn-ghost:hover { color:var(--ink); border-color:var(--blue-border); }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px 48px;
+      display: grid;
+      gap: 22px;
+    }
 
-    /* Painel de Login e Acesso Negado */
-    .panel-center { max-width:480px; margin:40px auto; text-align:center; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:32px 24px; box-shadow:var(--shadow); }
-    .panel-center h2 { font-family:var(--display); font-size:1.35rem; margin:0 0 8px; }
-    .panel-center p { color:var(--muted); margin:0 0 20px; font-size:.95rem; }
+    /* ===== TOPBAR ===== */
+    .topbar {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 14px;
+      flex-wrap: wrap;
+      padding: 14px 22px;
+      margin: 0 -22px;
+      background: color-mix(in srgb, var(--bg) 76%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
 
-    /* Hero */
-    .hero { position:relative; overflow:hidden; border-radius:24px; color:#fff; padding:32px 36px; display:grid; grid-template-columns:auto 1fr; gap:14px 36px; align-items:center;
-      background: radial-gradient(600px 300px at 90% 0%, rgba(34,184,230,.35), transparent 60%),
-                  radial-gradient(500px 300px at 0% 100%, rgba(47,128,216,.45), transparent 60%),
-                  linear-gradient(120deg, var(--b900), var(--b700));
-      box-shadow:0 16px 40px rgba(11,47,92,.25); }
-    .hero::before { content:""; position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size:36px 36px; -webkit-mask-image:linear-gradient(120deg, transparent 30%, #000); mask-image:linear-gradient(120deg, transparent 30%, #000); }
-    .count { position:relative; z-index:1; text-align:center; min-width:150px; padding:18px 28px; border-radius:20px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
-    .count b { display:block; font-family:var(--display); font-weight:800; font-size:clamp(3.6rem, 10vw, 6rem); line-height:.9; letter-spacing:-.05em; }
-    .count span { display:block; margin-top:6px; font-weight:600; font-size:1rem; opacity:.85; }
-    .hero-txt { position:relative; z-index:1; max-width:62ch; }
-    .hero h1 { margin:0 0 10px; font-family:var(--display); font-weight:700; font-size:clamp(1.4rem, 3vw, 1.95rem); line-height:1.15; letter-spacing:-.02em; }
-    .hero p { margin:0; opacity:.92; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+      min-width: 0;
+    }
 
-    /* Busca */
-    .busca { display:flex; align-items:center; gap:10px; padding:4px 16px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); color:var(--muted); }
-    .busca:focus-within { border-color:var(--blue-primary); }
-    .busca svg { width:20px; height:20px; flex:none; }
-    .busca input { flex:1; border:0; background:transparent; color:var(--ink); font:inherit; padding:11px 0; outline:none; }
+    .brand-mark {
+      flex: none;
+      position: relative;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 8px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--b800) 0%, var(--b500) 100%);
+      box-shadow: 0 8px 20px -4px color-mix(in srgb, var(--blue-primary) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
 
-    /* Layout */
-    .layout { display:grid; grid-template-columns:minmax(0, 1.55fr) minmax(0, 1fr); gap:22px; align-items:start; }
-    .col { display:grid; gap:22px; min-width:0; }
-    .panel { --t1:var(--b500); --t2:var(--b700); background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; box-shadow:var(--shadow); animation:subir .5s both; }
-    .panel[data-tone="cyan"] { --t1:#22b8e6; --t2:#0a7fae; }
-    .panel[data-tone="navy"] { --t1:#2c5fa8; --t2:#0b2f5c; }
-    @keyframes subir { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
-    .panel h2 { margin:0; font-family:var(--display); font-weight:700; font-size:1.25rem; letter-spacing:-.015em; display:flex; align-items:center; gap:10px; }
-    .panel h2::before { content:""; width:6px; height:1.1em; border-radius:3px; background:linear-gradient(var(--t1), var(--t2)); }
-    .panel-head { margin-bottom:18px; }
-    .panel-head p { margin:2px 0 0 16px; font-size:.86rem; color:var(--muted); }
+    .brand-mark.tem-logo {
+      width: 44px;
+      padding: 0;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+    }
 
-    /* Timeline Avaliações */
-    .timeline { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-    .ev { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 16px 12px 12px; background:var(--blue-light); border:1px solid var(--blue-border); border-radius:16px; }
-    .ev.hoje { box-shadow:0 0 0 2px var(--c), 0 8px 24px color-mix(in srgb, var(--c) 30%, transparent); }
-    .ev-date { display:grid; place-items:center; min-width:76px; padding:9px 12px; border-radius:12px; color:#fff; text-align:center; line-height:1.1; background:linear-gradient(160deg, var(--c), var(--b800)); }
-    .ev-date b { font:800 1.3rem var(--display); letter-spacing:-.01em; }
-    .ev-date small { font-size:.68rem; font-weight:600; letter-spacing:.08em; opacity:.85; }
-    .tag { font-size:.78rem; font-weight:700; padding:4px 11px; border-radius:999px; color:color-mix(in srgb, var(--c) 60%, var(--tagbase)); background:color-mix(in srgb, var(--c) 14%, transparent); }
-    .pill { font-size:.8rem; font-weight:600; padding:4px 11px; border-radius:999px; background:var(--card); border:1px solid var(--line); }
-    .tag-alert { font-size:.78rem; font-weight:700; padding:4px 11px; border-radius:999px; background:var(--alert-bg); color:var(--alert-text); margin-left:auto; animation:pulso 1.8s ease-in-out infinite; }
-    @keyframes pulso { 50% { transform:scale(1.06); } }
-    .vazio { color:var(--muted); margin:0; }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-    /* Cards */
-    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:12px; }
-    .tile { display:flex; align-items:center; gap:12px; padding:13px; text-align:left; text-decoration:none; color:var(--ink); font:inherit; font-weight:600; font-size:.92rem; line-height:1.3; background:var(--card); border:1px solid var(--line); border-radius:14px; cursor:pointer; transition:transform .2s, box-shadow .2s, border-color .2s; }
-    .tile:hover { transform:translateY(-3px); border-color:var(--t1); box-shadow:0 12px 28px rgba(11,92,171,.18); }
-    .ico { flex:none; width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:color-mix(in srgb, var(--t1) 75%, var(--ink)); background:linear-gradient(135deg, var(--b50), var(--b100)); border:1px solid var(--blue-border); transition:background .2s, color .2s; }
-    .ico svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-    .tile:hover .ico { background:linear-gradient(135deg, var(--t1), var(--t2)); color:#fff; border-color:transparent; }
-    .tile.destaque { grid-column:1 / -1; background:var(--blue-light); border-color:var(--blue-border); }
-    .list { display:grid; gap:8px; }
-    .list .tile { padding:10px 12px; }
-    .list .ico { width:38px; height:38px; border-radius:10px; }
-    .list .tile::after { content:"↗"; margin-left:auto; color:var(--muted); }
+    .brand small {
+      display: block;
+      font-family: var(--text);
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
 
-    .rodape { text-align:center; font-size:.84rem; color:var(--muted); }
-    .rodape a { color:var(--blue-primary); font-weight:600; }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    /* Sino de avisos */
-    .sino{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--muted);text-decoration:none;border:1px solid var(--line)}
-    .sino:hover{color:var(--ink);border-color:var(--blue-border)}
-    .sino svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .sino.tem{color:var(--blue-primary);border-color:var(--blue-primary);background:var(--blue-light)}
-    .sino.tem svg{animation:toque 2.4s ease-in-out infinite;transform-origin:50% 10%}
-    .sino-n{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--danger);color:var(--on-primary);font:700 .68rem/18px var(--text);text-align:center}
-    @keyframes toque{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(8deg)}40%{transform:rotate(-4deg)}}
-    @media (prefers-reduced-motion:reduce){.sino.tem svg{animation:none}}
+    .icon-btn {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card-solid);
+      color: var(--muted);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s var(--ease);
+    }
+    .icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--blue-border);
+      transform: translateY(-1px);
+    }
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
-    /* Modal / Dialog */
-    .dlg { border:1px solid var(--line); border-radius:20px; padding:0; width:min(700px, calc(100% - 28px)); height:min(90vh, 820px); background:var(--card); color:var(--ink); overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,.3); }
-    .dlg[open] { display:flex; flex-direction:column; animation:subir .3s; }
-    .dlg::backdrop { background:rgba(7,17,29,.6); backdrop-filter:blur(4px); }
-    .dlg-head { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--bg); }
-    .dlg-head h3 { margin:0; font-family:var(--display); font-size:1.2rem; display:flex; align-items:center; gap:10px; }
-    .dlg-head p { margin:2px 0 0; font-size:.85rem; color:var(--muted); }
-    .x { border:0; background:transparent; color:var(--muted); font-size:28px; line-height:1; width:38px; height:38px; border-radius:10px; cursor:pointer; }
-    .x:hover { background:var(--line); color:var(--ink); }
-    .dlg iframe { flex:1; width:100%; border:0; background:transparent; }
+    .session {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 6px 5px 14px;
+      box-shadow: var(--shadow-sm);
+    }
 
-    a:focus-visible, button:focus-visible { outline:3px solid var(--blue-primary); outline-offset:2px; }
-    @media (max-width:880px) { .layout { grid-template-columns:1fr; } }
-    @media (max-width:640px) {
-      .wrap { padding:0 14px 32px; gap:16px; }
-      .topbar { padding:10px 14px; margin:0 -14px; }
-      .hero { grid-template-columns:1fr; padding:24px 20px; }
-      .count { text-align:left; justify-self:start; }
-      .panel { padding:18px; border-radius:16px; }
-      .session { border-radius:18px; width:100%; padding:6px 8px; }
-      .dlg { height:92vh; border-radius:16px; }
+    .hello {
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .avatar {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--b500), var(--b800));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    .role-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-light);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--blue-primary);
+      color: var(--on-primary);
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--blue-primary) 26%, transparent);
+    }
+    .btn-primary:hover {
+      background: var(--b500);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--line);
+    }
+    .btn-ghost:hover {
+      color: var(--ink);
+      background: var(--blue-light);
+      border-color: var(--blue-border);
+    }
+
+    /* ===== AUTH CARDS ===== */
+    .panel-center {
+      max-width: 440px;
+      margin: 48px auto;
+      text-align: center;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow-lg);
+      animation: subir 0.45s var(--ease) both;
+    }
+    .panel-center h2 {
+      font-family: var(--display);
+      font-size: 1.45rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .panel-center p {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 0.93rem;
+    }
+    .auth-form {
+      display: grid;
+      gap: 11px;
+      text-align: left;
+    }
+    .auth-in {
+      width: 100%;
+      font: inherit;
+      font-size: 0.93rem;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+    .auth-in:focus {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-primary) 16%, transparent);
+    }
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 0.82rem;
+    }
+    .auth-link {
+      border: 0;
+      background: none;
+      padding: 0;
+      font: inherit;
+      color: var(--blue-primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .auth-link:hover { text-decoration: underline; }
+    .auth-msg {
+      font-size: 0.84rem;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--blue-light);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+    }
+    .auth-msg.err {
+      background: color-mix(in srgb, var(--danger) 12%, transparent);
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+    }
+    .auth-div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin: 14px 0;
+    }
+    .auth-div::before, .auth-div::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .loader-ring {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 3px solid var(--blue-border);
+      border-top-color: var(--blue-primary);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== HERO BANNER ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      color: #fff;
+      padding: 30px 34px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px 34px;
+      align-items: center;
+      background:
+        radial-gradient(520px 280px at 92% -10%, color-mix(in srgb, var(--hero-accent) 42%, transparent), transparent 62%),
+        radial-gradient(460px 260px at 5% 110%, color-mix(in srgb, var(--b500) 48%, transparent), transparent 60%),
+        linear-gradient(125deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 44px -12px color-mix(in srgb, var(--hero-1) 45%, transparent);
+      animation: subir 0.45s var(--ease) both;
+    }
+
+    .hero.sem-contador {
+      grid-template-columns: 1fr;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 32px 32px;
+      -webkit-mask-image: linear-gradient(115deg, transparent 22%, #000 85%);
+      mask-image: linear-gradient(115deg, transparent 22%, #000 85%);
+    }
+
+    .count {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      min-width: 156px;
+      padding: 18px 26px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .count b {
+      display: block;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(3.3rem, 8vw, 5.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #ffffff 30%, var(--hero-soft) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .count span {
+      display: block;
+      margin-top: 6px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--hero-soft);
+    }
+
+    .hero-txt {
+      position: relative;
+      z-index: 1;
+      max-width: 64ch;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--hero-soft);
+      margin-bottom: 10px;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--hero-accent);
+      box-shadow: 0 0 10px var(--hero-accent);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* ===== BUSCA ===== */
+    .busca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 16px;
+      background: var(--card-solid);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      color: var(--muted);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .busca:focus-within {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-primary) 16%, transparent);
+    }
+
+    .busca svg { width: 19px; height: 19px; flex: none; }
+    .busca input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.94rem;
+      padding: 11px 0;
+      outline: none;
+    }
+
+    .kbd {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+    }
+
+    /* ===== LAYOUT & PANELS ===== */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .col { display: grid; gap: 22px; min-width: 0; }
+
+    .panel {
+      --t1: var(--b500);
+      --t2: var(--b700);
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      animation: subir 0.5s var(--ease) both;
+    }
+
+    .panel[data-tone="cyan"] { --t1: var(--cyan); --t2: var(--b700); }
+    .panel[data-tone="navy"] { --t1: var(--b600); --t2: var(--b800); }
+
+    @keyframes subir {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.22rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel h2::before {
+      content: "";
+      width: 6px;
+      height: 1.15em;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--t1), var(--t2));
+    }
+
+    .panel-head p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* ===== TIMELINE AVALIAÇÕES ===== */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 11px;
+    }
+
+    .ev {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 16px 11px 11px;
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      border-radius: 16px;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .ev:hover { transform: translateX(3px); }
+
+    .ev.hoje {
+      box-shadow: 0 0 0 2px var(--c), 0 10px 24px color-mix(in srgb, var(--c) 26%, transparent);
+    }
+
+    .ev-date {
+      display: grid;
+      place-items: center;
+      min-width: 72px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      color: #fff;
+      text-align: center;
+      line-height: 1.1;
+      background: linear-gradient(155deg, var(--c), var(--b900));
+      box-shadow: 0 4px 10px color-mix(in srgb, var(--c) 30%, transparent);
+    }
+
+    .ev-date b {
+      font: 800 1.25rem var(--display);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ev-date small {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: color-mix(in srgb, var(--c) 65%, var(--tagbase));
+      background: color-mix(in srgb, var(--c) 15%, transparent);
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+    }
+
+    .tag-alert {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--alert-bg);
+      color: var(--alert-text);
+      border: 1px solid var(--alert-border);
+      margin-left: auto;
+      animation: pulso 2s ease-in-out infinite;
+    }
+
+    @keyframes pulso { 50% { transform: scale(1.04); } }
+    .vazio { color: var(--muted); margin: 0; font-size: 0.92rem; }
+
+    /* ===== BENTO CARDS ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 12px;
+    }
+
+    .tile {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px;
+      text-align: left;
+      text-decoration: none;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.91rem;
+      line-height: 1.32;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease), background 0.22s;
+    }
+
+    .tile:hover {
+      transform: translateY(-3px);
+      background: var(--card-hover);
+      border-color: var(--t1);
+      box-shadow: 0 12px 26px -6px rgba(15, 23, 42, 0.14);
+    }
+
+    .ico {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: color-mix(in srgb, var(--t1) 80%, var(--ink));
+      background: linear-gradient(135deg, var(--b50), var(--b100));
+      border: 1px solid var(--blue-border);
+      transition: all 0.22s var(--ease);
+    }
+
+    .ico svg {
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tile:hover .ico {
+      background: linear-gradient(135deg, var(--t1), var(--t2));
+      color: #fff;
+      border-color: transparent;
+      transform: scale(1.04);
+    }
+
+    .tile.destaque {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--blue-light), var(--card-solid));
+      border-color: var(--blue-border);
+    }
+
+    .tile.destaque::after {
+      content: "Acesso rápido →";
+      margin-left: auto;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--blue-primary);
+      opacity: 0.85;
+    }
+
+    .list { display: grid; gap: 9px; }
+    .list .tile { padding: 11px 14px; }
+    .list .ico { width: 40px; height: 40px; border-radius: 11px; }
+    .list .tile::after {
+      content: "↗";
+      margin-left: auto;
+      font-size: 0.95rem;
+      color: var(--muted);
+      transition: transform 0.2s var(--ease), color 0.2s;
+    }
+    .list .tile:hover::after {
+      color: var(--blue-primary);
+      transform: translate(2px, -2px);
+    }
+
+    /* ===== SINO & PUSH BAR ===== */
+    .sino {
+      flex: none;
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--card-solid);
+      transition: all 0.2s var(--ease);
+    }
+    .sino:hover { color: var(--ink); border-color: var(--blue-border); }
+    .sino svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .sino.tem { color: var(--blue-primary); border-color: var(--blue-primary); background: var(--blue-light); }
+    .sino.tem svg { animation: toque 2.4s ease-in-out infinite; transform-origin: 50% 10%; }
+    .sino-n {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #fff;
+      font: 700 0.68rem/18px var(--mono);
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4);
+    }
+    @keyframes toque {
+      0%, 60%, 100% { transform: rotate(0); }
+      10% { transform: rotate(14deg); }
+      20% { transform: rotate(-12deg); }
+      30% { transform: rotate(8deg); }
+      40% { transform: rotate(-4deg); }
+    }
+
+    .push-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: var(--card-solid);
+      border: 1px solid var(--blue-border);
+      box-shadow: var(--shadow);
+    }
+    .push-bar-info { display: flex; align-items: center; gap: 13px; }
+    .push-bar-ico {
+      flex: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--blue-light);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+    }
+    .push-bar-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .push-bar strong { display: block; font-size: 0.9rem; font-weight: 700; color: var(--ink); }
+    .push-bar span { display: block; font-size: 0.82rem; color: var(--muted); }
+
+    /* ===== ALERTA DE SUBSTITUIÇÃO ===== */
+    .sub-alerta {
+      background: color-mix(in srgb, var(--alert-bg) 82%, var(--card-solid));
+      border: 1.5px solid var(--alert-border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 12px 28px -6px color-mix(in srgb, var(--alert-text) 18%, transparent);
+      display: grid;
+      gap: 13px;
+      animation: subir 0.4s var(--ease) both;
+    }
+    .sub-alerta-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .sub-alerta-tit { display: flex; align-items: center; gap: 12px; }
+    .sub-alerta-ico {
+      flex: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--alert-text);
+      color: #fff;
+      box-shadow: 0 6px 14px color-mix(in srgb, var(--alert-text) 35%, transparent);
+    }
+    .sub-alerta-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sub-alerta h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.14rem; color: var(--ink); letter-spacing: -0.015em; }
+    .sub-alerta-top p { margin: 2px 0 0; font-size: 0.84rem; color: var(--alert-text); font-weight: 600; }
+    .sub-alerta-x {
+      flex: none;
+      border: 1px solid var(--alert-border);
+      background: var(--card-solid);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s;
+    }
+    .sub-alerta-x:hover { background: var(--alert-text); color: #fff; }
+    .sub-alerta-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .sub-alerta-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--card-solid);
+      border: 1px solid var(--alert-border);
+      font-size: 0.9rem;
+    }
+    .sub-alerta-dia {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--alert-text);
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sub-alerta-aus { font-size: 0.83rem; color: var(--muted); }
+    .sub-alerta-rodape { display: flex; justify-content: flex-end; }
+    .sub-alerta-link { font-size: 0.84rem; font-weight: 700; color: var(--blue-primary); text-decoration: none; }
+    .sub-alerta-link:hover { text-decoration: underline; }
+
+    /* ===== MODAL ===== */
+    .dlg {
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 0;
+      width: min(720px, calc(100% - 28px));
+      height: min(90vh, 820px);
+      background: var(--card-solid);
+      color: var(--ink);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .dlg[open] { display: flex; flex-direction: column; animation: subir 0.3s var(--ease); }
+    .dlg::backdrop { background: rgba(6, 14, 28, 0.65); backdrop-filter: blur(6px); }
+    .dlg-head { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--bg); }
+    .dlg-head h3 { margin: 0; font-family: var(--display); font-size: 1.2rem; }
+    .x { border: 0; background: transparent; color: var(--muted); font-size: 28px; line-height: 1; width: 38px; height: 38px; border-radius: 10px; cursor: pointer; }
+    .x:hover { background: var(--line); color: var(--ink); }
+    .dlg iframe { flex: 1; width: 100%; border: 0; background: transparent; }
+
+    .rodape {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+    .rodape a { color: var(--blue-primary); font-weight: 600; text-decoration: none; }
+    .rodape a:hover { text-decoration: underline; }
+
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--blue-primary); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px 36px; gap: 16px; }
+      .topbar { padding: 10px 14px; margin: 0 -14px; gap: 10px; }
+      .top-actions { display: contents; }
+      .brand { flex: 1; }
+      #btnTema { margin-left: auto; }
+      .session {
+        flex: 1 1 100%;
+        width: 100%;
+        border-radius: 16px;
+        justify-content: space-between;
+        padding: 6px 8px;
+        gap: 8px;
+      }
+      .hello { font-size: 0.85rem; gap: 7px; }
+      .avatar { width: 28px; height: 28px; font-size: 0.8rem; }
+      .role-pill { font-size: 0.64rem; padding: 2px 7px; }
+      .session .btn { padding: 6px 12px; font-size: 0.82rem; }
+      .hero { grid-template-columns: 1fr; padding: 24px 20px; }
+      .count { text-align: left; justify-self: start; min-width: 132px; padding: 14px 20px; }
+      .panel { padding: 18px; border-radius: 18px; }
+      .kbd { display: none; }
+      .tile.destaque::after { display: none; }
     }
   </style>
 </head>
@@ -173,81 +1050,148 @@
     <div class="brand">
       <span class="brand-mark" id="brandMark" aria-hidden="true">ESC</span>
       <div>
-        <span id="brandTitle">INTRANET ESCOLAR</span>
+        <span id="brandTitulo">INTRANET ESCOLAR</span>
         <small id="brandSub">Central de acesso rápido</small>
       </div>
     </div>
-    <div class="session" id="sessao" hidden>
-      <span class="hello">
-        <span class="avatar" id="avatarTxt" aria-hidden="true"></span>
-        <span>Olá, <strong id="emailSalvoTxt"></strong>!</span>
-        <span class="papel-badge" id="papelTxt" hidden></span>
-      </span>
-      <a class="sino" id="sino" href="/avisos/" aria-label="Avisos">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
-          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+
+    <div class="top-actions">
+      <a class="btn btn-primary" id="btnGestao" href="/gestao/" hidden>Gestão</a>
+
+      <button type="button" class="icon-btn" id="btnTema" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <svg id="icoTema" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
-        <span class="sino-n" id="sinoN" hidden></span>
-      </a>
-      <button class="btn btn-ghost" id="btnSair">Sair</button>
+      </button>
+
+      <div class="session" id="sessao" hidden>
+        <span class="hello">
+          <span class="avatar" id="avatarTxt" aria-hidden="true"></span>
+          <span><span id="saudacaoTxt">Olá</span>, <strong id="emailSalvoTxt"></strong>!</span>
+          <span class="role-pill" id="papelBadge" hidden></span>
+        </span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <a class="sino" id="sino" href="avisos.html" aria-label="Avisos">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+            <span class="sino-n" id="sinoN" hidden></span>
+          </a>
+          <button class="btn btn-ghost" id="btnSair">Sair</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <!-- Telas de Status de Autenticação -->
   <section class="panel-center" id="telaCarregando">
-    <p>Carregando Intranet...</p>
+    <div class="loader-ring" aria-hidden="true"></div>
+    <p style="margin:0">Carregando Intranet...</p>
   </section>
 
   <section class="panel-center" id="telaLogin" hidden>
-    <h2>Acesso Restrito</h2>
-    <p>Entre com seu e-mail institucional para acessar os arquivos, agendas e sistemas.</p>
-    <button class="btn btn-primary" id="btnEntrar">Entrar com Google</button>
+    <h2 id="loginTit">Acesso Restrito</h2>
+    <p id="loginSub">Entre com seu e-mail cadastrado pela direção da escola.</p>
+
+    <form class="auth-form" id="formLogin">
+      <div class="auth-msg" id="authMsg" hidden></div>
+      <input class="auth-in" type="email" id="loginEmail" placeholder="seu.email@escola.com.br" autocomplete="email" required>
+      <input class="auth-in" type="password" id="loginSenha" placeholder="Sua senha" autocomplete="current-password" minlength="6" required>
+      <button type="submit" class="btn btn-primary" id="btnEntrar" style="width:100%;padding:11px">Entrar</button>
+      <div class="auth-links">
+        <button type="button" class="auth-link" id="btnModoPrimeiro">Primeiro acesso</button>
+        <button type="button" class="auth-link" id="btnEsqueciSenha">Esqueci minha senha</button>
+      </div>
+    </form>
+
+    <div class="auth-div">ou</div>
+    <button type="button" class="btn btn-ghost" id="btnGoogle" style="width:100%">Entrar com Google</button>
   </section>
 
   <section class="panel-center" id="telaNegado" hidden>
     <h2>E-mail não autorizado</h2>
-    <p><b id="emailNegado"></b> não está cadastrado ou ativo na Intranet. Solicite a liberação à direção.</p>
+    <p><b id="emailNegado"></b> não está cadastrado ou está inativo. Solicite a liberação à direção da sua escola.</p>
     <button class="btn btn-ghost" id="btnSair2">Sair</button>
   </section>
 
-  <!-- Conteúdo Principal da Intranet (Liberado após Login) -->
+  <!-- Conteúdo Principal da Intranet -->
   <div id="conteudoApp" hidden style="display:contents">
     <section class="hero" id="banner">
-      <div class="count"><b id="bNum"></b><span id="bUnit"></span></div>
-      <div class="hero-txt"><h1 id="bTitulo"></h1><p id="bTexto"></p></div>
+      <div class="count" id="bannerCount"><b id="bNum"></b><span id="bUnit"></span></div>
+      <div class="hero-txt">
+        <div class="hero-meta"><span class="hero-dot" aria-hidden="true"></span><span id="heroDataHoje"></span></div>
+        <h1 id="bTitulo"></h1>
+        <p id="bTexto"></p>
+      </div>
     </section>
 
     <label class="busca">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input type="search" id="busca" placeholder="Buscar arquivos, módulos e links" aria-label="Buscar arquivos, módulos e links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="busca" placeholder="Buscar arquivos, formulários e sistemas…" aria-label="Buscar arquivos e links">
+      <kbd class="kbd" aria-hidden="true">/</kbd>
     </label>
+
+    <div class="push-bar" id="cardPushHome" hidden>
+      <div class="push-bar-info">
+        <span class="push-bar-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </span>
+        <div>
+          <strong>Notificações no celular</strong>
+          <span id="pushHomeTxt"></span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="pushHomeBtn" hidden>Ativar notificações</button>
+    </div>
 
     <div class="layout">
       <div class="col">
-        <section class="panel" data-s>
-          <div class="panel-head"><h2>Subsistemas da Escola</h2><p>Módulos internos de gestão e acompanhamento</p></div>
-          <div class="grid" id="modulos"></div>
+        <section class="sub-alerta" id="avisoSub" hidden role="region" aria-label="Aviso de substituição">
+          <div class="sub-alerta-top">
+            <div class="sub-alerta-tit">
+              <span class="sub-alerta-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              </span>
+              <div>
+                <h2 id="avisoSubTit">Você foi designado(a) para substituir</h2>
+                <p id="avisoSubSub"></p>
+              </div>
+            </div>
+            <button type="button" class="sub-alerta-x" id="fecharAvisoSub" aria-label="Fechar aviso de substituição" title="Fechar">&times;</button>
+          </div>
+          <ul class="sub-alerta-lista" id="avisoSubLista"></ul>
+          <div class="sub-alerta-rodape"><a class="sub-alerta-link" href="avisos.html">Ver central de avisos ↗</a></div>
         </section>
-        <section class="panel">
-          <div class="panel-head"><h2>Datas importantes</h2></div>
+
+        <section class="panel" id="secDatas">
+          <div class="panel-head"><h2>Datas importantes</h2><p>Calendário de avaliações</p></div>
           <ol class="timeline" id="chipsProximas"></ol>
         </section>
-        <section class="panel" data-s>
-          <div class="panel-head"><h2 id="driveTitulo">Drive da Escola</h2><p>Acesso ao Drive</p></div>
+
+        <section class="panel" data-s="modulos" hidden>
+          <div class="panel-head"><h2>Subsistemas da Escola</h2><p>Módulos internos</p></div>
+          <div class="grid" id="modulos"></div>
+        </section>
+
+        <section class="panel" data-s="drive">
+          <div class="panel-head"><h2 id="titDrive">Drive da Escola</h2><p>Pastas e documentos</p></div>
           <div class="grid" id="drive"></div>
         </section>
-        <section class="panel" data-s>
-          <div class="panel-head"><h2>Formulários e serviços</h2><p>Solicitações e formulários da escola</p></div>
+
+        <section class="panel" data-s="formularios">
+          <div class="panel-head"><h2>Formulários e serviços</h2><p>Solicitações da escola</p></div>
           <div class="grid" id="formularios"></div>
         </section>
       </div>
+
       <div class="col">
-        <section class="panel" data-s data-tone="navy">
-          <div class="panel-head"><h2>Dashboards e resultados</h2><p>Resultados e rendimento</p></div>
+        <section class="panel" data-s="dashboards" data-tone="navy">
+          <div class="panel-head"><h2>Dashboards e resultados</h2><p>Indicadores e rendimento</p></div>
           <div class="list" id="dashboards"></div>
         </section>
-        <section class="panel" data-s data-tone="cyan">
+
+        <section class="panel" data-s="sistemas" data-tone="cyan">
           <div class="panel-head"><h2>Sistemas da SEDUC</h2><p>Canais oficiais</p></div>
           <div class="list" id="sistemas"></div>
         </section>
@@ -256,22 +1200,10 @@
   </div>
 
   <footer class="rodape">
-    <span id="rodapeEscola">Intranet Escolar · 2026</span> · Com algum problema?
+    <span id="rodapeEscola">Intranet Escolar</span> · <span id="rodapeAno"></span> · Com algum problema?
     <a href="https://atendimento.educacao.sp.gov.br/" target="_blank" rel="noopener noreferrer">Abra um chamado</a>
   </footer>
 </main>
-
-<!-- Modal de Pedido de Material -->
-<dialog class="dlg" id="dlgMaterial" aria-labelledby="dlgMaterialTit">
-  <div class="dlg-head">
-    <div>
-      <h3 id="dlgMaterialTit">Solicitação de Material</h3>
-      <p>Preencha o formulário abaixo</p>
-    </div>
-    <button type="button" class="x" data-fechar aria-label="Fechar">&times;</button>
-  </div>
-  <iframe data-src="/pedidos/" title="Solicitação de Material"></iframe>
-</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/auth-escola.js"></script>
@@ -279,30 +1211,29 @@
 /* ===== CONFIGURE AQUI ===== */
 const SUPABASE_URL = "https://atmdgtbczhkpwiybfkak.supabase.co";
 const SUPABASE_KEY = "sb_publishable_K-SXUOa4fOPqH9IuQr0C3w_lWu-3Xga";
+const VAPID_PUBLIC = "BCOUVcePEvjTS9EIxT5t8uKEpOj-n8ZdARuLb6mmr3Jkmz1P2diWoeVXxtfE2WLZ0SdpGCrl5sqT2d3SDxkipec";
 /* ========================== */
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 window.sb = sb;
-let ESCOLA = null;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dia = s => new Date(s + "T00:00:00");
 const hoje0 = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
 
-const CONFIG_BANNER = { dataAlvo: "2026-10-28", titulo: "para o SARESP dos 9º anos", texto: "Já estamos na reta final!" };
-const TIPOS_COR = { "SARESP": "#0b5cab", "PROVÃO PAULISTA": "#0284c7", "ENEM": "#1e40af", "RECUPERAÇÃO": "#0891b2" };
-const NOMES_PAPEIS = {
-  direcao: "Direção",
-  professor: "Professor(a)",
-  secretaria: "Secretaria",
-  portaria: "Portaria",
-  almoxarifado: "Almoxarifado",
-  super_admin: "Super Admin"
-};
+const TIPOS_COR = { "SARESP": "#1456b8", "PROVÃO PAULISTA": "#0284c7", "ENEM": "#1e40af", "RECUPERAÇÃO": "#0891b2" };
 
 const ICONES = {
   sino: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  alerta: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.8L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/>',
+  saida: '<path d="M13 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7"/><path d="M17 16l4-4-4-4M9 12h12"/>',
+  troca: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  justificativa: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/>',
+  tarefas: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+  calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15h6"/>',
+  cobranca: '<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 7a7 7 0 0 1 0 10"/>',
   pasta: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   prova: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',
   arquivo: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
@@ -315,16 +1246,62 @@ const ICONES = {
   bussola: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   escola: '<path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-5h4v5"/>',
   boia: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>',
-  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   faltas: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 8l5 5M22 8l-5 5"/>',
-  alerta: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
-  saida: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
-  troca: '<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
-  calendario: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'
+  substituicao: '<circle cx="6.5" cy="7" r="2.5"/><path d="M16 3l4 4-4 4M20 7h-9"/><circle cx="17.5" cy="17" r="2.5"/><path d="M8 21l-4-4 4-4M4 17h9"/>',
+  grade: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11M15 9v11"/>',
+  professor: '<circle cx="12" cy="7" r="4"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/>',
+  turma: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a6.5 6.5 0 0 1 13 0v1"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5a4.5 4.5 0 0 1 4 4.5v1"/>',
+  ausencia: '<circle cx="9.5" cy="7.5" r="3.5"/><path d="M3 20v-1a6.5 6.5 0 0 1 11.5-4.1"/><path d="M16 14l5 5M21 14l-5 5"/>',
+  presenca: '<circle cx="9.5" cy="7.5" r="3.5"/><path d="M3 20v-1a6.5 6.5 0 0 1 10.5-5"/><path d="M15 17l2 2 4-4"/>',
+  usuarios: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  relatorio: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17v-3M12 17v-5M15 17v-2"/>',
+  planilha: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+  pizza: '<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+  meta: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  queda: '<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',
+  cronometro: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/>',
+  chamada: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h6"/>',
+  formatura: '<path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/>',
+  quadro: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M12 16v4"/>',
+  almoco: '<path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18"/><path d="M16 3v18M16 3c2 0 3 2 3 5s-1 5-3 5"/>',
+  medalha: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"/>',
+  mensagem: '<path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8 11h8M8 14.5h5"/>',
+  email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  telefone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2.1z"/>',
+  impressora: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+  computador: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  nuvem: '<path d="M17.5 19H7a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 11a4 4 0 0 1-.5 8z"/>',
+  config: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  escudo: '<path d="M12 3l8 3.5v5.5c0 5-3.4 8.3-8 9.5-4.6-1.2-8-4.5-8-9.5V6.5z"/><path d="M9.5 12l2 2 3.5-4"/>',
+  lapis: '<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  busca: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7L11 7.3"/><path d="M14 10a4 4 0 0 0-5.7 0L5.5 12.8a4 4 0 0 0 5.7 5.7L13 16.7"/>',
+  dinheiro: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 12h.01M17 12h.01"/>',
+  estrela: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>'
 };
 
 let perfilLogado = null;
-let escolaAtual = null;
+let escolaObj = null;
+let modoPrimeiroAcesso = false;
+$("rodapeAno").textContent = new Date().getFullYear();
+
+/* ===== TEMA CLARO / ESCURO ===== */
+function aplicarTema(tema) {
+  if (tema === "dark" || tema === "light") {
+    document.documentElement.setAttribute("data-theme", tema);
+    localStorage.setItem("escola_tema", tema);
+  }
+  const escuro = tema === "dark" || (!tema && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  $("icoTema").innerHTML = escuro
+    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
+    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+aplicarTema(localStorage.getItem("escola_tema") || localStorage.getItem("jma_tema"));
+$("btnTema").onclick = () => {
+  const atual = document.documentElement.getAttribute("data-theme");
+  const escuroAtual = atual === "dark" || (!atual && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  aplicarTema(escuroAtual ? "light" : "dark");
+};
 
 function alternarTela(nome) {
   ["Carregando", "Login", "Negado"].forEach(n => $("tela" + n).hidden = n !== nome);
@@ -333,53 +1310,106 @@ function alternarTela(nome) {
   $("conteudoApp").hidden = !logado;
 }
 
-const login = () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
-const logout = async () => { await sb.auth.signOut(); location.reload(); };
+function mostrarMsgAuth(texto, erro = false) {
+  const el = $("authMsg");
+  el.textContent = texto;
+  el.className = "auth-msg" + (erro ? " err" : "");
+  el.hidden = !texto;
+}
 
-if ($("btnEntrar")) $("btnEntrar").onclick = login;
+$("btnModoPrimeiro").onclick = () => {
+  modoPrimeiroAcesso = !modoPrimeiroAcesso;
+  $("loginTit").textContent = modoPrimeiroAcesso ? "Primeiro Acesso" : "Acesso Restrito";
+  $("loginSub").textContent = modoPrimeiroAcesso
+    ? "Informe seu e-mail já cadastrado pela escola e crie sua senha (mín. 6 caracteres)."
+    : "Entre com seu e-mail cadastrado pela direção da escola.";
+  $("btnEntrar").textContent = modoPrimeiroAcesso ? "Criar senha e entrar" : "Entrar";
+  $("btnModoPrimeiro").textContent = modoPrimeiroAcesso ? "Já tenho senha" : "Primeiro acesso";
+  mostrarMsgAuth("");
+};
+
+$("formLogin").onsubmit = async (e) => {
+  e.preventDefault();
+  const email = $("loginEmail").value.trim().toLowerCase();
+  const password = $("loginSenha").value;
+  $("btnEntrar").disabled = true;
+  mostrarMsgAuth("");
+
+  try {
+    if (modoPrimeiroAcesso) {
+      const { error } = await sb.auth.signUp({ email, password });
+      if (error) throw error;
+      mostrarMsgAuth("Conta criada! Se a confirmação por e-mail estiver ativa, verifique sua caixa de entrada; caso contrário, faça login agora.");
+      modoPrimeiroAcesso = false;
+      $("btnEntrar").textContent = "Entrar";
+      $("btnModoPrimeiro").textContent = "Primeiro acesso";
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) return iniciar();
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      return iniciar();
+    }
+  } catch (err) {
+    mostrarMsgAuth(err.message || "Não foi possível autenticar.", true);
+  } finally {
+    $("btnEntrar").disabled = false;
+  }
+};
+
+$("btnEsqueciSenha").onclick = async () => {
+  const email = $("loginEmail").value.trim().toLowerCase();
+  if (!email) return mostrarMsgAuth("Digite seu e-mail acima e clique novamente em Esqueci minha senha.", true);
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/gestao/" });
+  if (error) mostrarMsgAuth(error.message, true);
+  else mostrarMsgAuth("Link de redefinição enviado para " + email);
+};
+
+$("btnGoogle").onclick = () => sb.auth.signInWithOAuth({
+  provider: "google",
+  options: { redirectTo: location.origin + location.pathname }
+});
+
+const logout = async () => { await sb.auth.signOut(); location.reload(); };
 $("btnSair").onclick = logout;
 $("btnSair2").onclick = logout;
 
-function aplicarIdentidadeDinamica(esc, perfil) {
-  if (!esc && perfil?.escola_id) {
-    esc = window.ESCOLA_ATUAL || null;
-  }
-  escolaAtual = esc;
-  ESCOLA = esc ? esc.nome : null;
+function saudacaoHora() {
+  const h = new Date().getHours();
+  if (h < 12) return "Bom dia";
+  if (h < 18) return "Boa tarde";
+  return "Boa noite";
+}
 
-  const sigla = esc
-    ? (esc.sigla || esc.nome.slice(0, 3)).toUpperCase()
-    : (perfil?.super_admin ? "ADM" : "ESC");
-  const nomeEscola = esc ? esc.nome : (perfil?.super_admin ? "Administração Global" : "Central de acesso rápido");
+function dataExtensoHoje() {
+  const txt = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  return txt.charAt(0).toUpperCase() + txt.slice(1);
+}
+
+/* ===== APLICAR IDENTIDADE + PALETA DA ESCOLA ===== */
+function aplicarIdentidadeEscola(escObj) {
+  const sigla = (escObj?.sigla || (escObj?.nome || "ESC").slice(0, 3)).toUpperCase();
+  const nome = escObj?.nome || "Intranet Escolar";
 
   document.title = `Intranet ${sigla}`;
-  const metaTitle = $("metaAppTitle");
-  if (metaTitle) metaTitle.setAttribute("content", `Intranet ${sigla}`);
+  $("metaAppTitle")?.setAttribute("content", sigla);
+  $("brandTitulo").textContent = `INTRANET ${sigla}`;
+  $("brandSub").textContent = nome;
+  $("titDrive").textContent = `Drive ${sigla}`;
+  $("rodapeEscola").textContent = `Intranet ${sigla}`;
 
   const mark = $("brandMark");
-  if (esc?.logo_url) {
-    mark.innerHTML = `<img src="${esc(esc.logo_url)}" alt="${esc(sigla)}">`;
+  if (escObj?.logo_url) {
+    mark.classList.add("tem-logo");
+    mark.innerHTML = `<img src="${esc(escObj.logo_url)}" alt="${esc(sigla)}">`;
   } else {
+    mark.classList.remove("tem-logo");
     mark.textContent = sigla;
   }
 
-  $("brandTitle").textContent = `INTRANET ${sigla}`;
-  $("brandSub").textContent = nomeEscola;
-  $("driveTitulo").textContent = `Drive ${sigla}`;
-  $("rodapeEscola").textContent = `Intranet ${sigla} · ${new Date().getFullYear()}`;
-}
-
-function podeAcessarRota(urlOuSlug) {
-  if (perfilLogado?.super_admin) return true;
-  if (!urlOuSlug) return true;
-  try {
-    const u = new URL(urlOuSlug, location.origin);
-    if (u.origin !== location.origin) return true;
-    if (typeof window.moduloLiberado === "function") {
-      return window.moduloLiberado(u.pathname);
-    }
-  } catch (_) {}
-  return true;
+  if (window.aplicarPaletaEscola) {
+    window.aplicarPaletaEscola(escObj?.tema_cor || "azul");
+  }
 }
 
 async function iniciar() {
@@ -392,9 +1422,8 @@ async function iniciar() {
   if (window.validarLicencaEscola) {
     try {
       p = await window.validarLicencaEscola(sb);
-    } catch (err) {
-      // validarLicencaEscola já renderizou a tela de licença suspensa ou módulo bloqueado
-      return;
+    } catch (_) {
+      return; // auth-escola.js já tratou redirecionamento ou aviso de licença
     }
   } else {
     const res = await sb.from("perfis").select("*").eq("email", email).maybeSingle();
@@ -406,75 +1435,75 @@ async function iniciar() {
     return alternarTela("Negado");
   }
 
+  if (p.super_admin && !p.escola_id) {
+    location.href = "/gestao/";
+    return;
+  }
+
   perfilLogado = p;
-  const nomeExibicao = (p.nome || email.split("@")[0]).trim();
-  $("emailSalvoTxt").textContent = nomeExibicao;
-  $("avatarTxt").textContent = nomeExibicao.charAt(0).toUpperCase();
+  const escolaId = p.escola_id;
 
-  const papelLabel = p.super_admin
-    ? NOMES_PAPEIS.super_admin
-    : (NOMES_PAPEIS[p.papel] || p.papel || "");
-  if (papelLabel) {
-    $("papelTxt").textContent = papelLabel;
-    $("papelTxt").hidden = false;
+  // Carrega dados da escola logada (identidade, paleta, banner e módulos)
+  const [escRes, linksRes, avalRes] = await Promise.all([
+    sb.from("escolas").select("*").eq("id", escolaId).maybeSingle(),
+    sb.from("links_intranet").select("*").eq("escola_id", escolaId).order("ordem", { ascending: true }),
+    sb.from("avaliacoes").select("*").eq("escola_id", escolaId).order("data_inicio", { ascending: true })
+  ]);
+
+  escolaObj = escRes.data || { id: escolaId, nome: "Intranet Escolar", sigla: "ESC", tema_cor: "azul", modulos_ativos: ["*"] };
+  aplicarIdentidadeEscola(escolaObj);
+
+  const primeiroNome = (p.nome || email.split("@")[0]).trim().split(" ")[0];
+  $("saudacaoTxt").textContent = saudacaoHora();
+  $("emailSalvoTxt").textContent = primeiroNome;
+  $("avatarTxt").textContent = primeiroNome.charAt(0).toUpperCase();
+  $("heroDataHoje").textContent = dataExtensoHoje();
+
+  const papelLow = (p.papel || "").toLowerCase();
+  if (papelLow) {
+    const mapaPapel = {
+      direcao: "Direção",
+      professor: "Professor(a)",
+      secretaria: "Secretaria",
+      coordenacao: "Coordenação",
+      portaria: "Portaria",
+      almoxarifado: "Almoxarifado"
+    };
+    $("papelBadge").textContent = mapaPapel[papelLow] || p.papel;
+    $("papelBadge").hidden = false;
   }
 
-  // Garante que os dados da escola atual estejam carregados
-  let esc = window.ESCOLA_ATUAL || null;
-  if (!esc && p.escola_id) {
-    const { data: escData } = await sb.from("escolas").select("*").eq("id", p.escola_id).maybeSingle();
-    if (escData) {
-      esc = escData;
-      window.ESCOLA_ATUAL = escData;
-    }
-  }
-
-  aplicarIdentidadeDinamica(esc, p);
-
-  // Carregar links e avaliações isolados pela escola do usuário logado
-  let linksQuery = sb.from("links_intranet").select("*").order("ordem", { ascending: true });
-  let avalQuery = sb.from("avaliacoes").select("*").order("data_inicio", { ascending: true });
-
-  if (p.escola_id) {
-    linksQuery = linksQuery.or(`escola_id.eq.${p.escola_id},escola_id.is.null`);
-    avalQuery = avalQuery.or(`escola_id.eq.${p.escola_id},escola_id.is.null`);
-  }
-
-  const [linksRes, avalRes] = await Promise.all([linksQuery, avalQuery]);
+  $("btnGestao").hidden = !(papelLow === "direcao" || p.super_admin);
 
   renderizarAvaliacoes(avalRes.data || []);
   renderizarLinks(linksRes.data || []);
 
   alternarTela("App");
-  iniciarBanner(esc);
+  iniciarBanner();
   atualizarSino();
+  atualizarAvisoSubstituicao();
+  iniciarPushHome();
 }
 
 function abrirRecursoLogado(tipo) {
   if (!perfilLogado) return;
-  if (tipo === "avisos") { location.href = "/avisos/"; return; }
+  if (tipo === "avisos") { location.href = "avisos.html"; return; }
   let url = "";
   if (tipo === "pasta") url = perfilLogado.pasta_drive;
   else if (tipo === "tutoria") url = perfilLogado.tutoria_link;
   else if (tipo === "agenda") url = perfilLogado.agenda_link;
 
-  if (url) window.open(url, "_blank", "noopener,noreferrer");
+  if (url) window.open(url, "_blank", "noopener");
   else alert("Link não cadastrado para o seu perfil.");
 }
 
 async function atualizarSino() {
   try {
-    let q = sb
+    const { count } = await sb
       .from("aviso_destinos")
       .select("aviso_id", { count: "exact", head: true })
       .eq("email", perfilLogado.email)
       .is("lido_em", null);
-
-    if (perfilLogado.escola_id) {
-      q = q.eq("escola_id", perfilLogado.escola_id);
-    }
-
-    const { count } = await q;
     const n = count || 0, s = $("sino");
     s.classList.toggle("tem", n > 0);
     $("sinoN").hidden = n === 0;
@@ -484,66 +1513,169 @@ async function atualizarSino() {
   } catch (_) {}
 }
 
-document.addEventListener("visibilitychange", () => { if (!document.hidden && perfilLogado) atualizarSino(); });
-window.addEventListener("pageshow", e => { if (e.persisted && perfilLogado) atualizarSino(); });
-
-function abrirModalMaterial() {
-  const f = $("dlgMaterial").querySelector("iframe");
-  if (!f.src) f.src = f.dataset.src;
-  $("dlgMaterial").showModal();
+let chavesSubVisiveis = [];
+function chaveStorageSub() { return `subs_dispensadas_${perfilLogado?.escola_id || "0"}_${perfilLogado?.email || ""}`; }
+function lerSubsDispensadas() {
+  try { return new Set(JSON.parse(localStorage.getItem(chaveStorageSub()) || "[]")); }
+  catch (_) { return new Set(); }
+}
+function salvarSubsDispensadas(set) {
+  try { localStorage.setItem(chaveStorageSub(), JSON.stringify([...set])); } catch (_) {}
+}
+function rotuloDiaSub(iso) {
+  const h = hoje0();
+  const d = dia(iso);
+  const dif = Math.round((d - h) / 864e5);
+  if (dif === 0) return "Hoje";
+  if (dif === 1) return "Amanhã";
+  const diasSem = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  const [, mm, dd] = String(iso).split("-");
+  return `${diasSem[d.getDay()]} ${dd}/${mm}`;
 }
 
-const SUBSISTEMAS = [
-  { titulo: "Avisos e Comunicados", url: "/avisos/", icone: "sino", papeis: ["direcao", "professor", "portaria", "secretaria", "almoxarifado"] },
-  { titulo: "Controle de Faltas", url: "/faltas/", icone: "faltas", papeis: ["direcao", "professor"] },
-  { titulo: "Checagem de Tarefas", url: "/tarefas/", icone: "prova", papeis: ["direcao", "professor"] },
-  { titulo: "Ocorrências", url: "/ocorrencias/", icone: "alerta", papeis: ["direcao", "professor", "portaria", "secretaria", "almoxarifado"] },
-  { titulo: "Pedido de Materiais", url: "/pedidos/", icone: "pacote", papeis: ["direcao", "professor", "portaria", "secretaria", "almoxarifado"] },
-  { titulo: "Saídas Antecipadas", url: "/saida/", icone: "saida", papeis: ["direcao", "professor", "portaria", "secretaria"] },
-  { titulo: "Montagem de Horário", url: "/horarios/", icone: "relogio", papeis: ["direcao"] },
-  { titulo: "Substituições", url: "/substituicoes/", icone: "troca", papeis: ["direcao"] },
-  { titulo: "Calendário de Provas", url: "/provas/", icone: "calendario", papeis: ["direcao"] },
-  { titulo: "Relatório de Pendências", url: "/cobranca/", icone: "grafico", papeis: ["direcao"] },
-  { titulo: "Gestão Escolar e Equipe", url: "/gestao/", icone: "escola", destaque: true, papeis: ["direcao"] }
-];
+async function atualizarAvisoSubstituicao() {
+  if (!perfilLogado) return;
+  const box = $("avisoSub");
+  const hojeIso = new Date().toLocaleDateString("sv");
+  const dispensadas = lerSubsDispensadas();
+
+  try {
+    const [subsRes, perfisRes] = await Promise.all([
+      sb.from("substituicoes")
+        .select("id,data,ini,fim,turma,disciplina,prof_ausente")
+        .eq("escola_id", perfilLogado.escola_id)
+        .eq("substituto_email", perfilLogado.email)
+        .eq("status", "atribuida")
+        .gte("data", hojeIso)
+        .order("data", { ascending: true })
+        .order("ini", { ascending: true }),
+      sb.from("perfis").select("email,nome").eq("escola_id", perfilLogado.escola_id)
+    ]);
+
+    if (!subsRes.error && Array.isArray(subsRes.data)) {
+      const nomesMap = {};
+      (perfisRes.data || []).forEach(p => { nomesMap[p.email] = p.nome; });
+      const ativas = subsRes.data;
+      const chavesAtivas = new Set(ativas.map(s => `sub:${s.id}`));
+      const dispensadasLimpas = new Set([...dispensadas].filter(k => !k.startsWith("sub:") || chavesAtivas.has(k)));
+      salvarSubsDispensadas(dispensadasLimpas);
+
+      const pendentesExibir = ativas.filter(s => !dispensadasLimpas.has(`sub:${s.id}`));
+      if (!pendentesExibir.length) { box.hidden = true; chavesSubVisiveis = []; return; }
+
+      chavesSubVisiveis = pendentesExibir.map(s => `sub:${s.id}`);
+      $("avisoSubTit").textContent = pendentesExibir.length === 1
+        ? "Você foi designado(a) para uma substituição"
+        : `Você foi designado(a) para ${pendentesExibir.length} substituições`;
+      $("avisoSubSub").textContent = "Confira os horários e turmas abaixo:";
+      $("avisoSubLista").innerHTML = pendentesExibir.map(s => {
+        const profAus = nomesMap[s.prof_ausente] || s.prof_ausente || "—";
+        return `<li class="sub-alerta-item">
+          <span class="sub-alerta-dia">${esc(rotuloDiaSub(s.data))}</span>
+          <b>${esc(s.ini)}–${esc(s.fim)}</b>
+          <span>· <b>${esc(s.turma)}</b> · ${esc(s.disciplina)}</span>
+          <span class="sub-alerta-aus">(ausente: ${esc(profAus)})</span>
+        </li>`;
+      }).join("");
+      box.hidden = false;
+      return;
+    }
+
+    const { data: dests } = await sb
+      .from("aviso_destinos")
+      .select("aviso_id, avisos(id, titulo, texto, criado_em)")
+      .eq("email", perfilLogado.email)
+      .is("lido_em", null)
+      .order("aviso_id", { ascending: false })
+      .limit(10);
+
+    const avisosSub = (dests || [])
+      .map(d => d.avisos)
+      .filter(a => a && /substitui/i.test(a.titulo || "") && !dispensadas.has(`aviso:${a.id}`));
+
+    if (!avisosSub.length) { box.hidden = true; chavesSubVisiveis = []; return; }
+
+    chavesSubVisiveis = avisosSub.map(a => `aviso:${a.id}`);
+    $("avisoSubTit").textContent = "Você foi designado(a) para substituir";
+    $("avisoSubSub").textContent = "Confira os detalhes abaixo:";
+    $("avisoSubLista").innerHTML = avisosSub.map(a => {
+      const linhas = String(a.texto || "").split("\n").map(l => l.replace(/^[•\s]+/, "").trim()).filter(Boolean);
+      const itens = linhas.filter(l => !/^você foi designado/i.test(l));
+      return (itens.length ? itens : [a.texto]).map(txt => `<li class="sub-alerta-item"><span>${esc(txt)}</span></li>`).join("");
+    }).join("");
+    box.hidden = false;
+  } catch (_) {}
+}
+
+$("fecharAvisoSub").onclick = () => {
+  const dispensadas = lerSubsDispensadas();
+  chavesSubVisiveis.forEach(k => dispensadas.add(k));
+  salvarSubsDispensadas(dispensadas);
+  $("avisoSub").hidden = true;
+};
+
+document.addEventListener("visibilitychange", () => { if (!document.hidden && perfilLogado) { atualizarSino(); atualizarAvisoSubstituicao(); } });
+window.addEventListener("pageshow", e => { if (e.persisted && perfilLogado) { atualizarSino(); atualizarAvisoSubstituicao(); } });
+
+function abrirModalMaterial() {
+  const dlg = $("dlgMaterial");
+  if (!dlg) return;
+  const f = dlg.querySelector("iframe");
+  if (f && !f.src) f.src = f.dataset.src;
+  dlg.showModal();
+}
+
+function podeAcessar(acesso) {
+  if (!acesso) return true;
+  const regra = String(acesso).trim().toLowerCase();
+  if (!regra || regra === "todos") return true;
+  const papel = (perfilLogado?.papel || "").toLowerCase();
+  if (perfilLogado?.super_admin) return true;
+  return regra.split(",").map(s => s.trim()).includes(papel);
+}
+
+function moduloLiberadoNoPlano(link) {
+  const mods = escolaObj?.modulos_ativos;
+  if (!Array.isArray(mods) || !mods.length || mods.includes("*")) return true;
+  if (!link.url || /^https?:\/\//i.test(link.url)) return true;
+  const slug = String(link.url).replace(/^\/+/, "").split(/[/?#]/)[0].replace(/\.html$/i, "").toLowerCase();
+  if (!slug || slug === "gestao") return true;
+  return mods.includes(slug);
+}
+
+function normalizarCategoria(cat) {
+  const c = String(cat || "").trim().toLowerCase();
+  const apelidos = {
+    formulario: "formularios",
+    sistema: "sistemas",
+    dashboard: "dashboards",
+    modulo: "modulos"
+  };
+  return apelidos[c] || c;
+}
 
 function renderizarLinks(todosLinks) {
-  const papelAtual = perfilLogado ? perfilLogado.papel : "";
-  const isSuper = Boolean(perfilLogado?.super_admin);
   const categorias = ["modulos", "drive", "formularios", "dashboards", "sistemas"];
-
   categorias.forEach(cat => {
-    let itens = todosLinks.filter(l => {
-      if (l.categoria !== cat) return false;
-      if (!isSuper && Array.isArray(l.papeis) && l.papeis.length > 0 && !l.papeis.includes(papelAtual)) return false;
-      if (!l.acao && !podeAcessarRota(l.url)) return false;
-      return true;
-    });
-
-    if (cat === "modulos") {
-      const permitidos = SUBSISTEMAS.filter(s => {
-        const papelOk = isSuper || !s.papeis || s.papeis.includes(papelAtual);
-        return papelOk && podeAcessarRota(s.url);
-      });
-      const urlsExistentes = new Set(itens.map(x => (x.url || "").replace(/\/+$/, "")));
-      itens = [
-        ...permitidos.filter(s => !urlsExistentes.has(s.url.replace(/\/+$/, ""))),
-        ...itens
-      ];
-    }
+    const itens = todosLinks.filter(l =>
+      normalizarCategoria(l.categoria) === cat &&
+      podeAcessar(l.acesso) &&
+      moduloLiberadoNoPlano(l)
+    );
+    const painel = document.querySelector(`.panel[data-s="${cat}"]`);
+    if (painel) painel.hidden = itens.length === 0;
 
     $(cat).innerHTML = itens.map(d => {
       const cls = "tile" + (d.destaque ? " destaque" : "");
-      const inner = `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONES[d.icone] || ""}</svg></span><span>${esc(d.titulo)}</span>`;
-
+      const chaveIco = String(d.icone || "").trim().toLowerCase();
+      const inner = `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONES[chaveIco] || ICONES.link}</svg></span><span>${esc(d.titulo)}</span>`;
       if (d.acao) {
-        if (d.acao === "modal_material") return `<button type="button" class="${cls}" onclick="abrirModalMaterial()">${inner}</button>`;
-        return `<button type="button" class="${cls}" onclick="abrirRecursoLogado('${esc(d.acao)}')">${inner}</button>`;
+        if (d.acao === "modal_material") return `<button class="${cls}" onclick="abrirModalMaterial()">${inner}</button>`;
+        return `<button class="${cls}" onclick="abrirRecursoLogado('${esc(d.acao)}')">${inner}</button>`;
       }
-      const externo = d.url && (d.url.startsWith("http://") || d.url.startsWith("https://"));
-      const target = externo ? ' target="_blank" rel="noopener noreferrer"' : "";
-      return `<a class="${cls}" href="${esc(d.url)}"${target}>${inner}</a>`;
-    }).join("") || '<p class="vazio" style="grid-column:1/-1;font-size:.88rem">Nenhum item cadastrado nesta seção.</p>';
+      const target = d.url && (d.url.startsWith("http://") || d.url.startsWith("https://")) ? "_blank" : "_self";
+      return `<a class="${cls}" href="${esc(d.url)}" target="${target}">${inner}</a>`;
+    }).join("");
   });
 }
 
@@ -562,7 +1694,7 @@ function renderizarAvaliacoes(lista) {
     let aviso = "";
     if (agora) aviso = `<span class="tag-alert">${+hoje === +ini ? "É hoje!" : "Em andamento"}</span>`;
     else if (dif === 1 || dif === 2) aviso = `<span class="tag-alert">Faltam ${dif} dia${dif === 1 ? "" : "s"}</span>`;
-    const cor = TIPOS_COR[a.tipo] || "#0b5cab";
+    const cor = TIPOS_COR[a.tipo] || "var(--blue-primary)";
 
     return `<li class="ev${agora ? " hoje" : ""}" style="--c:${cor}">
       <span class="ev-date"><b>${esc(a.dia_str)}</b><small>${esc(a.mes_str)}</small></span>
@@ -572,37 +1704,140 @@ function renderizarAvaliacoes(lista) {
   }).join("");
 }
 
-function iniciarBanner(esc) {
-  const b = (esc && esc.banner_data && esc.banner_titulo)
-    ? { dataAlvo: esc.banner_data, titulo: esc.banner_titulo, texto: esc.banner_texto || "" }
-    : CONFIG_BANNER;
+function iniciarBanner() {
+  const dataAlvo = escolaObj?.banner_data;
+  const tituloCfg = escolaObj?.banner_titulo || "";
+  const textoCfg = escolaObj?.banner_texto || "";
 
-  const n = Math.round((dia(b.dataAlvo) - hoje0()) / 864e5);
-  if (n < 0) { $("banner").hidden = true; return; }
-  $("banner").hidden = false;
+  if (!dataAlvo) {
+    $("bannerCount").hidden = true;
+    $("banner").classList.add("sem-contador");
+    $("bTitulo").textContent = tituloCfg || `Bem-vindo(a) à ${escolaObj?.nome || "Intranet"}`;
+    $("bTexto").textContent = textoCfg || "Acesse pastas, avisos, agendas e sistemas da sua escola em um só lugar.";
+    return;
+  }
+
+  const n = Math.round((dia(dataAlvo) - hoje0()) / 864e5);
+  if (n < 0) {
+    $("bannerCount").hidden = true;
+    $("banner").classList.add("sem-contador");
+    $("bTitulo").textContent = escolaObj?.nome || "Intranet Escolar";
+    $("bTexto").textContent = textoCfg || "Central de acesso rápido da equipe escolar.";
+    return;
+  }
+
+  $("bannerCount").hidden = false;
+  $("banner").classList.remove("sem-contador");
+
   if (n === 0) {
     $("bNum").textContent = "Hoje";
-    $("bUnit").textContent = "";
-    $("bTitulo").textContent = "É dia de " + b.titulo.replace(/^para (o )?/, "") + "!";
+    $("bUnit").textContent = "É agora";
+    $("bTitulo").textContent = "É dia de " + tituloCfg.replace(/^para (o |a )?/i, "") + "!";
   } else {
     $("bNum").textContent = n;
     $("bUnit").textContent = n === 1 ? "dia" : "dias";
-    $("bTitulo").textContent = "Faltam " + n + (n === 1 ? " dia " : " dias ") + b.titulo + "!";
+    $("bTitulo").textContent = "Faltam " + n + (n === 1 ? " dia " : " dias ") + tituloCfg + "!";
   }
-  $("bTexto").textContent = b.texto;
+  $("bTexto").textContent = textoCfg;
 }
 
-/* Modais e Fechamento */
+/* ===== BUSCA ===== */
+$("busca").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll(".tile").forEach(t => {
+    t.hidden = !!q && !t.textContent.toLowerCase().includes(q);
+  });
+  document.querySelectorAll(".panel[data-s]").forEach(p => {
+    const temTiles = p.querySelector(".tile");
+    const temVisivel = p.querySelector(".tile:not([hidden])");
+    p.hidden = q ? !temVisivel : !temTiles;
+  });
+  $("secDatas").hidden = !!q;
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+    e.preventDefault();
+    $("busca").focus();
+  }
+});
+
 document.querySelectorAll("dialog").forEach(dlg => {
   dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-fechar]")) dlg.close(); });
 });
 
-/* Busca Dinâmica */
-$("busca").addEventListener("input", e => {
-  const q = e.target.value.trim().toLowerCase();
-  document.querySelectorAll(".tile").forEach(t => t.hidden = !!q && !t.textContent.toLowerCase().includes(q));
-  document.querySelectorAll(".panel[data-s]").forEach(p => p.hidden = !!q && !p.querySelector(".tile:not([hidden])"));
-});
+/* ===== PUSH NO CELULAR ===== */
+const pushHomeOk = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const b64Push = s => {
+  const r = atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from([...r].map(c => c.charCodeAt(0)));
+};
+
+async function assinarPushHome() {
+  try {
+    const reg = await navigator.serviceWorker.register("/avisos/push-sw.js");
+    if (reg.installing) {
+      await new Promise(resolve => {
+        reg.installing.addEventListener("statechange", e => {
+          if (e.target.state === "activated") resolve();
+        });
+      });
+    }
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: b64Push(VAPID_PUBLIC)
+    });
+    const j = sub.toJSON();
+    const { error } = await sb.from("push_inscricoes").upsert({
+      endpoint: j.endpoint,
+      email: perfilLogado.email,
+      p256dh: j.keys.p256dh,
+      auth: j.keys.auth
+    });
+    return !error;
+  } catch (err) {
+    console.error("Erro ao assinar push:", err);
+    return false;
+  }
+}
+
+async function iniciarPushHome() {
+  const box = $("cardPushHome"), txt = $("pushHomeTxt"), btn = $("pushHomeBtn");
+  const sigla = (escolaObj?.sigla || "Intranet").toUpperCase();
+  btn.hidden = true;
+  if (!pushHomeOk) {
+    if (/iphone|ipad/i.test(navigator.userAgent)) {
+      txt.textContent = `No iPhone: toque em Compartilhar → “Adicionar à Tela de Início”, abra pelo ícone ${sigla} e ative aqui.`;
+      box.hidden = false;
+    }
+    return;
+  }
+  if (Notification.permission === "denied") {
+    txt.textContent = "Notificações bloqueadas no aparelho. Libere nas configurações do navegador para receber alertas de substituição.";
+    box.hidden = false;
+    return;
+  }
+  if (Notification.permission === "granted") {
+    const ok = await assinarPushHome();
+    if (!ok) {
+      txt.textContent = "Não foi possível vincular este aparelho. Tente recarregar a página.";
+      box.hidden = false;
+    } else {
+      box.hidden = true;
+    }
+    return;
+  }
+  txt.textContent = "Ative para receber um alerta no celular sempre que você for designado(a) para uma substituição.";
+  btn.hidden = false;
+  box.hidden = false;
+}
+
+$("pushHomeBtn").onclick = async () => {
+  $("pushHomeBtn").disabled = true;
+  await Notification.requestPermission();
+  $("pushHomeBtn").disabled = false;
+  await iniciarPushHome();
+};
 
 iniciar();
 </script>

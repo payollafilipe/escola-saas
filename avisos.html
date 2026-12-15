@@ -1114,7 +1114,7 @@ $("enviar").onclick = async () => {
     return aviso("Não foi possível enviar o aviso: " + error.message);
   }
 
-  const { data: r, error: e2 } = await sb.functions.invoke("enviar-push", {
+ const { data: r, error: e2 } = await sb.functions.invoke("enviar-push", {
     body: {
       aviso_id: id,
       escola_id: escolaId,
@@ -1124,18 +1124,12 @@ $("enviar").onclick = async () => {
   });
 
   $("enviar").disabled = false;
-  aviso(
-    e2
-      ? "Aviso enviado. O alerta push não pôde ser disparado agora."
-      : `Aviso enviado. ${r?.enviados ?? 0} alerta(s) push disparado(s).`,
-    true
-  );
-
-  $("fTit").value = "";
-  $("fTxt").value = "";
-  document.querySelectorAll('#novo input[type="checkbox"]').forEach(c => c.checked = false);
-  carregar();
-};
+  if (e2 || r?.ok === false) {
+    const detalhe = r?.error || e2?.message || "falha desconhecida";
+    aviso(`Aviso enviado, mas o push falhou: ${detalhe}`, false);
+  } else {
+    aviso(`Aviso enviado. ${r?.enviados ?? 0} alerta(s) push disparado(s).`, true);
+  }
 
 /* ---------- Push ---------- */
 const pushOk = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;

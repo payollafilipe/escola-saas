@@ -278,7 +278,7 @@ const toB64Url = buf => btoa(String.fromCharCode(...new Uint8Array(buf)))
 
 async function assinar() {
   try {
-    const reg = await navigator.serviceWorker.register("push-sw.js");
+    const reg = await navigator.serviceWorker.register("/avisos/push-sw.js");
     await navigator.serviceWorker.ready;
 
     let sub = await reg.pushManager.getSubscription();

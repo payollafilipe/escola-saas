@@ -1,0 +1,2989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Intranet" id="metaAppTitle" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Equipe e Atribuições · Intranet Escolar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/tema-escola.js"></script>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --bg-mesh-1: rgba(37, 99, 235, 0.11);
+      --bg-mesh-2: rgba(14, 165, 233, 0.09);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --card-hover: #f8fbff;
+      --line: rgba(15, 23, 42, 0.09);
+      --line-strong: rgba(15, 23, 42, 0.16);
+      --ink: #0f172a;
+      --muted: #52627a;
+      --b900: #06142e;
+      --b800: #0b2956;
+      --b700: #114488;
+      --b600: #1659b5;
+      --b500: #2b7de9;
+      --blue-primary: #1456b8;
+      --blue-light: #edf4ff;
+      --blue-border: #c5dafc;
+      --on-primary: #ffffff;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --text: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #070d18;
+      --bg-mesh-1: rgba(56, 189, 248, 0.12);
+      --bg-mesh-2: rgba(59, 130, 246, 0.12);
+      --card: rgba(15, 25, 44, 0.88);
+      --card-solid: #0f192c;
+      --card-hover: #14223b;
+      --line: rgba(148, 163, 184, 0.14);
+      --line-strong: rgba(148, 163, 184, 0.26);
+      --ink: #eef4fc;
+      --muted: #93a7c2;
+      --blue-primary: #60a5fa;
+      --blue-light: rgba(30, 58, 138, 0.32);
+      --blue-border: rgba(96, 165, 250, 0.34);
+      --on-primary: #06142e;
+      --danger: #f87171;
+      --danger-bg: rgba(220, 38, 38, 0.18);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --ok: #4ade80;
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-border: rgba(74, 222, 128, 0.35);
+      --warn: #fbbf24;
+      --warn-bg: rgba(217, 119, 6, 0.18);
+      --warn-border: rgba(251, 191, 36, 0.35);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(900px 500px at 85% -10%, var(--bg-mesh-1), transparent 60%),
+        radial-gradient(700px 420px at -10% 10%, var(--bg-mesh-2), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+      display: grid;
+      gap: 18px;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      margin: 0 -20px;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand small {
+      display: block;
+      font-family: var(--text);
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0;
+      margin-top: -2px;
+    }
+
+    .voltar {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: 0.18s var(--ease);
+    }
+    .voltar:hover { border-color: var(--blue-primary); color: var(--blue-primary); transform: translateX(-2px); }
+    .voltar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .brand-mark {
+      flex: none;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--b800), var(--b500));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: -0.02em;
+      box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--blue-primary) 45%, transparent);
+    }
+    .brand-mark.tem-logo {
+      width: 40px;
+      padding: 0;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* BOTÕES */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      font-family: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s var(--ease);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--blue-primary); color: var(--blue-primary); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    .btn-primary {
+      background: var(--blue-primary);
+      border-color: var(--blue-primary);
+      color: var(--on-primary);
+      box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--blue-primary) 45%, transparent);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.07); color: var(--on-primary); border-color: var(--blue-primary); }
+
+    .btn-soft {
+      background: var(--blue-light);
+      border-color: var(--blue-border);
+      color: var(--blue-primary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn-warn-soft {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+    .btn-warn-soft:hover:not(:disabled) { background: var(--warn); color: #fff; border-color: var(--warn); }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .btn-danger-soft:hover:not(:disabled) { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
+    .btn-danger:hover:not(:disabled) { filter: brightness(1.06); color: #fff; border-color: transparent; }
+
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
+    .btn-xs { padding: 4px 8px; font-size: 0.74rem; border-radius: 7px; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      cursor: pointer;
+      transition: 0.18s var(--ease);
+    }
+    .icon-btn:hover { border-color: var(--blue-primary); color: var(--blue-primary); }
+    .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      white-space: nowrap;
+    }
+
+    /* TELAS DE ACESSO */
+    .panel-center {
+      max-width: 460px;
+      margin: 54px auto;
+      text-align: center;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 36px 26px;
+      box-shadow: var(--shadow);
+    }
+    .panel-center h2 { font-family: var(--display); margin: 0 0 8px; }
+    .panel-center p { color: var(--muted); margin: 0 0 20px; font-size: 0.92rem; }
+    .loader-ring {
+      width: 32px; height: 32px; margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 3px solid var(--line-strong);
+      border-top-color: var(--blue-primary);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* KPIs */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 820px) { .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi span { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi strong { display: block; font-family: var(--display); font-size: 1.55rem; font-weight: 800; line-height: 1.15; margin-top: 3px; }
+    .kpi small { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    /* BARRA DE ABAS PRINCIPAIS */
+    .mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+    }
+    .seg-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s var(--ease);
+    }
+    .seg-tab:hover { color: var(--ink); }
+    .seg-tab.active {
+      background: var(--blue-primary);
+      color: var(--on-primary);
+      box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--blue-primary) 45%, transparent);
+    }
+    .seg-tab .tab-cnt {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: color-mix(in srgb, currentColor 14%, transparent);
+    }
+
+    /* SUB-ABAS NO PAINEL DO PROFESSOR */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .sub-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s var(--ease);
+    }
+    .sub-tab:hover { background: var(--card-hover); color: var(--ink); }
+    .sub-tab.active {
+      background: var(--blue-light);
+      color: var(--blue-primary);
+      border-color: var(--blue-border);
+    }
+
+    /* WORKSPACE */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(380px, 1.1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .workspace.turmas-grid {
+      grid-template-columns: minmax(290px, 0.85fr) minmax(0, 1.35fr);
+    }
+
+    .box {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .box-head h1, .box-head h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .count-pill {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-light);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .filter-bar.two-col {
+      grid-template-columns: 1fr auto;
+    }
+    @media (max-width: 620px) { .filter-bar, .filter-bar.two-col { grid-template-columns: 1fr; } }
+
+    .input, .select {
+      width: 100%;
+      font: inherit;
+      font-size: 0.87rem;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      outline: none;
+      transition: 0.16s var(--ease);
+    }
+    .input:focus, .select:focus {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-primary) 16%, transparent);
+    }
+
+    .status-msg {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+    }
+    .status-msg.err { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .status-msg.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .status-msg.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+
+    /* LISTAS (PROFESSORES E TURMAS) */
+    .prof-list {
+      display: grid;
+      gap: 9px;
+      max-height: 70vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .prof-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--card-solid);
+      border: 1.5px solid var(--line);
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .prof-card:hover {
+      border-color: var(--blue-border);
+      background: var(--card-hover);
+    }
+    .prof-card.selected {
+      border-color: var(--blue-primary);
+      background: var(--blue-light);
+    }
+    .prof-card.inativo {
+      opacity: 0.68;
+    }
+
+    .avatar {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 0.88rem;
+      background: var(--blue-light);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+    }
+    .prof-card.selected .avatar {
+      background: var(--blue-primary);
+      color: var(--on-primary);
+      border-color: transparent;
+    }
+
+    .prof-body { flex: 1; min-width: 0; }
+    .prof-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .prof-name { font-weight: 700; font-size: 0.93rem; }
+    .prof-email {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .prof-discs-preview {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--line-strong);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .tag.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .tag.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .tag.blue { background: var(--blue-light); color: var(--blue-primary); border-color: var(--blue-border); }
+    .tag.off { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+
+    /* PAINEL DIREITO */
+    .editor-box {
+      position: sticky;
+      top: 76px;
+      display: grid;
+      gap: 15px;
+    }
+
+    .form-grid { display: grid; gap: 12px; }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field label a {
+      color: var(--blue-primary);
+      text-decoration: none;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.76rem;
+    }
+    .field label a:hover { text-decoration: underline; }
+
+    .switch-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--card-solid);
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+    }
+    .switch-card strong { display: block; font-size: 0.86rem; }
+    .switch-card small { display: block; font-size: 0.76rem; color: var(--muted); }
+    .switch-card input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--blue-primary);
+      cursor: pointer;
+    }
+
+    /* ATRIBUIÇÕES NO PAINEL DO PROFESSOR */
+    .atrib-group {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--card-solid);
+      padding: 11px 13px;
+      display: grid;
+      gap: 8px;
+    }
+    .atrib-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .atrib-group-head strong {
+      font-size: 0.86rem;
+      font-family: var(--display);
+    }
+    .disc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .disc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px 5px 10px;
+      border-radius: 9px;
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .disc-pill button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0 3px;
+      font-size: 0.92rem;
+      line-height: 1;
+      border-radius: 5px;
+      transition: 0.14s var(--ease);
+    }
+    .disc-pill button:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* CAIXA DE ADICIONAR ATRIBUIÇÃO */
+    .add-box {
+      padding: 13px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--blue-light) 55%, var(--card-solid));
+      border: 1px solid var(--blue-border);
+      display: grid;
+      gap: 10px;
+    }
+    .add-box-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .turma-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 148px;
+      overflow-y: auto;
+      padding: 2px 1px;
+    }
+    .turma-chip {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      font-family: var(--text);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.14s var(--ease);
+    }
+    .turma-chip:hover { border-color: var(--blue-primary); color: var(--blue-primary); }
+    .turma-chip.active {
+      background: var(--blue-primary);
+      border-color: var(--blue-primary);
+      color: var(--on-primary);
+    }
+
+    .conflict-box {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: grid;
+      gap: 3px;
+    }
+
+    /* MAPA POR TURMA */
+    .turma-disc-list {
+      display: grid;
+      gap: 8px;
+    }
+    .turma-disc-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 1fr) minmax(200px, 1.15fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      transition: 0.16s var(--ease);
+    }
+    .turma-disc-row.vaga {
+      border-color: var(--warn-border);
+      background: color-mix(in srgb, var(--warn-bg) 45%, var(--card-solid));
+    }
+    .turma-disc-row.inativo-prof {
+      border-color: var(--danger-border);
+      background: color-mix(in srgb, var(--danger-bg) 35%, var(--card-solid));
+    }
+    @media (max-width: 680px) {
+      .turma-disc-row { grid-template-columns: 1fr; }
+    }
+    .disc-label strong {
+      display: block;
+      font-size: 0.86rem;
+      line-height: 1.25;
+    }
+    .disc-label small {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .saved-flash {
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+
+    /* SEÇÃO DE PASTAS */
+    .folder-list { display: grid; gap: 8px; }
+    .folder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+    }
+    .folder-info { min-width: 0; flex: 1; }
+    .folder-info strong { display: block; font-size: 0.86rem; }
+    .folder-info a {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--blue-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .folder-info a:hover { text-decoration: underline; }
+
+    .copy-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border: 1px dashed var(--line-strong);
+      border-radius: 13px;
+    }
+
+    /* MODAL */
+    dialog {
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: 22px 24px;
+      max-width: 480px;
+      width: calc(100% - 28px);
+      background: var(--card-solid);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    dialog::backdrop { background: rgba(6, 20, 46, 0.56); backdrop-filter: blur(4px); }
+    dialog h3 { margin: 0 0 8px; font-family: var(--display); font-size: 1.2rem; }
+    dialog p { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
+    .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .workspace, .workspace.turmas-grid { grid-template-columns: 1fr; }
+      .editor-box { position: static; }
+      .prof-list { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <a class="voltar" href="/" onclick="if(location.protocol==='file:'){this.href='index.html'}" aria-label="Voltar à intranet" title="Voltar à intranet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <span class="brand-mark" id="brandMark" aria-hidden="true">ESC</span>
+      <div>
+        EQUIPE E ATRIBUIÇÕES
+        <small>Professores, salas/disciplinas atribuídas e links de pastas</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span class="sync-pill" id="chipPerfil" hidden>Direção</span>
+      <button type="button" class="icon-btn" id="btnTema" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <svg id="icoTema" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnSair" hidden>Sair</button>
+    </div>
+  </header>
+
+  <section class="panel-center" id="telaCarregando">
+    <div class="loader-ring"></div>
+    <p style="margin:0">Carregando equipe e atribuições da escola...</p>
+  </section>
+
+  <section class="panel-center" id="telaLogin" hidden>
+    <h2>Acesso Restrito</h2>
+    <p>Entre com seu e-mail da direção cadastrado para gerenciar professores e atribuições de aulas.</p>
+    <button type="button" class="btn btn-primary" id="btnEntrar">Entrar</button>
+  </section>
+
+  <section class="panel-center" id="telaNegado" hidden>
+    <h2 id="negadoTit">Acesso não permitido</h2>
+    <p id="negadoTxt"><b id="emailNegado"></b> não possui perfil de <b>Direção</b>.</p>
+    <a class="btn" href="/" onclick="if(location.protocol==='file:'){this.href='index.html'}">Voltar para o início</a>
+  </section>
+
+  <div id="conteudoApp" hidden style="display:contents">
+    <!-- RESUMO -->
+    <section class="kpi-row">
+      <div class="kpi">
+        <span>Professores ativos</span>
+        <strong id="kpiProfs" style="color:var(--blue-primary)">0</strong>
+        <small id="kpiSubEquipe">0 ativos no total</small>
+      </div>
+      <div class="kpi">
+        <span>Atribuições ativas</span>
+        <strong id="kpiAtrib" style="color:var(--ok)">0</strong>
+        <small id="kpiSubAtrib">0 registros na grade</small>
+      </div>
+      <div class="kpi">
+        <span>Turmas / Salas</span>
+        <strong id="kpiTurmas">0</strong>
+        <small id="kpiSubDiscs">0 disciplinas distintas</small>
+      </div>
+      <div class="kpi">
+        <span>Vagas / Pendências</span>
+        <strong id="kpiVagas" style="color:var(--warn)">0</strong>
+        <small id="kpiSubVagas">Sem prof. ou prof. inativo</small>
+      </div>
+    </section>
+
+    <!-- BARRA DE MODOS -->
+    <div class="mode-bar">
+      <div class="seg-tabs" role="tablist">
+        <button type="button" class="seg-tab active" id="tabModoEquipe" role="tab" aria-selected="true">
+          Equipe e Professores <span class="tab-cnt" id="cntTabEquipe">0</span>
+        </button>
+        <button type="button" class="seg-tab" id="tabModoTurmas" role="tab" aria-selected="false">
+          Mapa por Sala / Turma <span class="tab-cnt" id="cntTabTurmas">0</span>
+        </button>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-sm" id="btnExportarCsv" title="Exportar tabela de atribuições para Google Sheets / Excel">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar CSV
+        </button>
+        <button type="button" class="btn btn-sm" id="btnAtualizar">↻ Atualizar</button>
+      </div>
+    </div>
+
+    <div id="statusMsg" class="status-msg" hidden></div>
+
+    <!-- ========================================================= -->
+    <!-- MODO 1: EQUIPE E PROFESSORES (CADASTRO + ATRIBUIÇÕES + PASTAS) -->
+    <!-- ========================================================= -->
+    <div class="workspace" id="vistaEquipe">
+      <!-- ESQUERDA: LISTA DE PROFESSORES -->
+      <section class="box">
+        <div class="box-head">
+          <h1>Equipe <span class="count-pill" id="cntFiltrados">0</span></h1>
+          <button type="button" class="btn btn-primary btn-sm" id="btnNovoProf">+ Novo professor</button>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" class="input" id="filtroBusca" placeholder="Buscar por nome, e-mail, turma ou disciplina...">
+          <select class="select" id="filtroPapel">
+            <option value="TODOS">Todos os cargos</option>
+            <option value="professor">Professores</option>
+            <option value="coordenacao">Coordenação</option>
+            <option value="direcao">Direção</option>
+            <option value="secretaria">Secretaria</option>
+          </select>
+          <select class="select" id="filtroStatus">
+            <option value="ATIVOS">Somente ativos</option>
+            <option value="COM_ATRIB">Com atribuições</option>
+            <option value="SEM_ATRIB">Ativos sem atribuição</option>
+            <option value="INATIVOS">Somente inativos</option>
+            <option value="TODOS">Todos</option>
+          </select>
+        </div>
+
+        <div class="prof-list" id="profList"></div>
+      </section>
+
+      <!-- DIREITA: EDITOR DO PROFESSOR -->
+      <aside class="box editor-box">
+        <div class="box-head" style="margin-bottom:0">
+          <div>
+            <h2 id="editorTitulo">Novo Professor</h2>
+            <div id="editorSub" style="font-size:0.79rem;color:var(--muted);margin-top:2px"></div>
+          </div>
+          <span class="tag blue" id="editorBadge">Novo cadastro</span>
+        </div>
+
+        <!-- SUB-ABAS DO PAINEL DIREITO -->
+        <div class="sub-tabs" id="subTabsProf">
+          <button type="button" class="sub-tab active" data-subtab="atribuicoes" id="btnSubAtrib">
+            Atribuições <span class="count-pill" id="cntSubAtrib">0</span>
+          </button>
+          <button type="button" class="sub-tab" data-subtab="cadastro" id="btnSubCad">
+            Cadastro
+          </button>
+          <button type="button" class="sub-tab" data-subtab="pastas" id="btnSubPastas">
+            Pastas e Links <span class="count-pill" id="cntPastas">0</span>
+          </button>
+        </div>
+
+        <!-- SUB-ABA 1: ATRIBUIÇÕES DO PROFESSOR -->
+        <section id="painelSubAtribuicoes" style="display:grid;gap:14px">
+          <p id="avisoAtribNovo" style="margin:0;font-size:0.84rem;color:var(--muted)">
+            Salve o cadastro do professor na aba <b>Cadastro</b> primeiro para atribuir salas e disciplinas.
+          </p>
+
+          <div id="painelAtribAtivo" hidden style="display:grid;gap:14px">
+            <!-- Ações rápidas da atribuição do professor -->
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div style="font-size:0.82rem;color:var(--muted)" id="resumoAtribProf">0 salas · 0 disciplinas</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="btn btn-soft btn-xs" id="btnAbrirTransferir" hidden>Transferir todas...</button>
+                <button type="button" class="btn btn-warn-soft btn-xs" id="btnDesvincularTodas" hidden>Deixar todas vagas</button>
+              </div>
+            </div>
+
+            <!-- Lista de atribuições agrupadas por turma -->
+            <div id="listaAtribProf" style="display:grid;gap:9px;max-height:320px;overflow-y:auto;padding-right:2px"></div>
+
+            <!-- Formulário de inclusão rápida de atribuições -->
+            <div class="add-box">
+              <div class="add-box-title">
+                <span>+ Atribuir salas e disciplina</span>
+                <button type="button" class="btn btn-ghost btn-xs" id="btnLimparSelTurmas" style="font-size:0.72rem">Limpar seleção</button>
+              </div>
+
+              <div class="field">
+                <label for="selDiscProf">1. Disciplina</label>
+                <select class="select" id="selDiscProf"></select>
+                <input type="text" class="input" id="inpNovaDiscProf" placeholder="Digite o nome da nova disciplina (ex.: FÍSICA)" hidden style="margin-top:6px">
+              </div>
+
+              <div class="field">
+                <label>
+                  <span>2. Selecione uma ou mais salas/turmas</span>
+                  <span id="cntTurmasSel" style="text-transform:none;letter-spacing:0;color:var(--blue-primary)">0 selecionadas</span>
+                </label>
+                <div class="turma-chips-wrap" id="chipsTurmasProf"></div>
+                <div style="margin-top:6px;display:flex;gap:6px;align-items:center">
+                  <input type="text" class="input" id="inpNovaTurmaProf" placeholder="Ou digite uma turma nova (ex.: 9° Ano D Integral 9H Anual)" style="font-size:0.82rem;padding:7px 10px">
+                </div>
+              </div>
+
+              <div class="conflict-box" id="alertaConflitoProf" hidden></div>
+
+              <button type="button" class="btn btn-primary btn-sm" id="btnSalvarAtribProf">
+                Salvar atribuição(ões)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SUB-ABA 2: CADASTRO DO PROFESSOR -->
+        <section id="painelSubCadastro" hidden>
+          <form id="formProf" class="form-grid" autocomplete="off">
+            <div class="field">
+              <label for="inpNome">Nome completo</label>
+              <input type="text" class="input" id="inpNome" placeholder="Ex.: Maria Aparecida Silva" required>
+            </div>
+
+            <div class="field">
+              <label for="inpEmail">E-mail institucional (Login)</label>
+              <input type="email" class="input" id="inpEmail" placeholder="Ex.: maria.silva@prof.educacao.sp.gov.br" required>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="inpPapel">Cargo / Permissão</label>
+                <select class="select" id="inpPapel">
+                  <option value="professor">Professor(a)</option>
+                  <option value="coordenacao">Coordenação</option>
+                  <option value="direcao">Direção</option>
+                  <option value="secretaria">Secretaria</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Acesso à Intranet</label>
+                <label class="switch-card" for="inpAtivo">
+                  <div>
+                    <strong id="lblAtivoTexto">Ativo</strong>
+                    <small>Pode entrar no sistema</small>
+                  </div>
+                  <input type="checkbox" id="inpAtivo" checked>
+                </label>
+              </div>
+            </div>
+
+            <!-- Campos extras detectados automaticamente da tabela perfis -->
+            <div id="camposExtrasContainer" class="form-grid"></div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+              <button type="submit" class="btn btn-primary" id="btnSalvarProf" style="flex:1">
+                Salvar cadastro
+              </button>
+              <button type="button" class="btn btn-danger-soft" id="btnExcluirProf" hidden>
+                Excluir
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- SUB-ABA 3: PASTAS E LINKS -->
+        <section id="painelSubPastas" hidden style="display:grid;gap:12px">
+          <p id="avisoSalvarAntes" style="margin:0;font-size:0.84rem;color:var(--muted)">
+            Salve o cadastro do professor na aba <b>Cadastro</b> primeiro para adicionar os links de pastas dele (Google Drive, Planejamento, etc.).
+          </p>
+
+          <div id="painelPastasAtivo" hidden style="display:grid;gap:12px">
+            <div class="folder-list" id="listaPastasProf"></div>
+
+            <div class="copy-bar" id="boxCopiarPastas" hidden>
+              <select class="select" id="selModeloProf" style="flex:1;padding:7px 10px;font-size:0.81rem"></select>
+              <button type="button" class="btn btn-soft btn-sm" id="btnCopiarPastas">Copiar pastas</button>
+            </div>
+
+            <div class="add-box">
+              <div class="add-box-title">
+                <span>+ Adicionar pasta ou link exclusivo</span>
+              </div>
+              <div class="form-row-2">
+                <input type="text" class="input" id="novaPastaTitulo" placeholder="Título (ex.: Pasta Drive 2027)">
+                <select class="select" id="novaPastaCategoria">
+                  <option value="formularios">Seção: Formulários / Links</option>
+                  <option value="pastas">Seção: Pastas</option>
+                  <option value="pedagogico">Seção: Pedagógico</option>
+                  <option value="documentos">Seção: Documentos</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input type="url" class="input" id="novaPastaUrl" placeholder="Cole o link da pasta (https://drive.google.com/...)" style="flex:1">
+                <button type="button" class="btn btn-primary btn-sm" id="btnAdicionarPasta">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODO 2: MAPA POR SALA / TURMA                             -->
+    <!-- ========================================================= -->
+    <div class="workspace turmas-grid" id="vistaTurmas" hidden>
+      <!-- ESQUERDA: LISTA DE TURMAS -->
+      <section class="box">
+        <div class="box-head">
+          <h1>Salas / Turmas <span class="count-pill" id="cntTurmasFiltradas">0</span></h1>
+          <button type="button" class="btn btn-primary btn-sm" id="btnNovaTurma">+ Nova turma</button>
+        </div>
+
+        <div class="filter-bar two-col">
+          <input type="search" class="input" id="filtroBuscaTurma" placeholder="Buscar turma, disciplina ou professor...">
+          <select class="select" id="filtroVagasTurma">
+            <option value="TODAS">Todas as turmas</option>
+            <option value="PENDENTES">Com vagas / pendências</option>
+            <option value="COMPLETAS">Completas</option>
+          </select>
+        </div>
+
+        <div class="prof-list" id="listaTurmas"></div>
+      </section>
+
+      <!-- DIREITA: GRADE DA TURMA SELECIONADA -->
+      <aside class="box editor-box" id="painelDetalheTurma">
+        <div id="turmaVaziaMsg" class="empty-state">
+          Selecione uma turma à esquerda para visualizar ou alterar os professores de cada disciplina.
+        </div>
+
+        <div id="turmaDetalheConteudo" hidden style="display:grid;gap:14px">
+          <div class="box-head" style="margin-bottom:0">
+            <div>
+              <h2 id="turmaDetalheNome">Turma</h2>
+              <div id="turmaDetalheResumo" style="font-size:0.8rem;color:var(--muted);margin-top:2px"></div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn btn-soft btn-xs" id="btnCopiarGradeTurma">Copiar disciplinas de outra turma</button>
+            </div>
+          </div>
+
+          <div class="turma-disc-list" id="listaDiscsDaTurma"></div>
+
+          <!-- Adicionar nova disciplina na turma -->
+          <div class="add-box">
+            <div class="add-box-title">
+              <span>+ Adicionar disciplina nesta turma</span>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="selNovaDiscTurma">Disciplina</label>
+                <select class="select" id="selNovaDiscTurma"></select>
+                <input type="text" class="input" id="inpNovaDiscTurmaTexto" placeholder="Nome da nova disciplina" hidden style="margin-top:6px">
+              </div>
+              <div class="field">
+                <label for="selNovoProfTurma">Professor(a)</label>
+                <select class="select" id="selNovoProfTurma"></select>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddDiscNaTurma">Adicionar na turma</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- MODAL: EXCLUIR PROFESSOR -->
+<dialog id="dlgExcluir">
+  <h3>Excluir cadastro permanentemente?</h3>
+  <p>Se este professor apenas saiu da escola, recomendamos desmarcar a opção <b>Ativo</b> para manter o histórico intacto.</p>
+  <p id="dlgAvisoAtribExcluir" style="color:var(--warn);font-weight:600" hidden></p>
+  <p><strong id="dlgNomeProf"></strong></p>
+  <div class="dlg-actions">
+    <button type="button" class="btn btn-ghost" id="dlgCancelar">Cancelar</button>
+    <button type="button" class="btn btn-danger" id="dlgConfirmarExcluir">Sim, excluir</button>
+  </div>
+</dialog>
+
+<!-- MODAL: TRANSFERIR TODAS AS ATRIBUIÇÕES -->
+<dialog id="dlgTransferir">
+  <h3>Transferir todas as atribuições</h3>
+  <p id="dlgTransferirDesc"></p>
+  <div class="field">
+    <label for="selProfDestino">Novo professor titular</label>
+    <select class="select" id="selProfDestino"></select>
+  </div>
+  <div class="dlg-actions">
+    <button type="button" class="btn btn-ghost" id="dlgTransfCancelar">Cancelar</button>
+    <button type="button" class="btn btn-primary" id="dlgTransfConfirmar">Transferir tudo</button>
+  </div>
+</dialog>
+
+<!-- MODAL: NOVA TURMA -->
+<dialog id="dlgNovaTurma">
+  <h3>Criar nova sala / turma</h3>
+  <p>Informe o nome da turma no padrão da escola. Você pode copiar automaticamente a lista de disciplinas de uma turma existente (elas entram como vagas prontas para atribuir).</p>
+  <div class="form-grid">
+    <div class="field">
+      <label for="inpNomeNovaTurma">Nome da turma</label>
+      <input type="text" class="input" id="inpNomeNovaTurma" placeholder="Ex.: 6° Ano D Integral 9H Anual">
+    </div>
+    <div class="field">
+      <label for="selTurmaModeloNova">Copiar disciplinas de</label>
+      <select class="select" id="selTurmaModeloNova"></select>
+    </div>
+    <div class="field" id="boxDiscUnicaNovaTurma" hidden>
+      <label for="inpPrimeiraDiscNovaTurma">Primeira disciplina da turma</label>
+      <input type="text" class="input" id="inpPrimeiraDiscNovaTurma" placeholder="Ex.: LINGUA PORTUGUESA">
+    </div>
+  </div>
+  <div class="dlg-actions">
+    <button type="button" class="btn btn-ghost" id="dlgNovaTurmaCancelar">Cancelar</button>
+    <button type="button" class="btn btn-primary" id="dlgNovaTurmaSalvar">Criar turma</button>
+  </div>
+</dialog>
+
+<!-- MODAL: COPIAR GRADE PARA TURMA ATUAL -->
+<dialog id="dlgCopiarGrade">
+  <h3>Copiar disciplinas de outra turma</h3>
+  <p id="dlgCopiarGradeDesc"></p>
+  <div class="field">
+    <label for="selTurmaOrigemGrade">Turma modelo</label>
+    <select class="select" id="selTurmaOrigemGrade"></select>
+  </div>
+  <div class="dlg-actions">
+    <button type="button" class="btn btn-ghost" id="dlgCopiarGradeCancelar">Cancelar</button>
+    <button type="button" class="btn btn-primary" id="dlgCopiarGradeConfirmar">Copiar disciplinas faltantes</button>
+  </div>
+</dialog>
+
+<!-- MODAL: REMOVER DISCIPLINA DA GRADE -->
+<dialog id="dlgRemoverAtrib">
+  <h3>Remover disciplina da grade da turma?</h3>
+  <p id="dlgRemoverAtribTexto"></p>
+  <p style="font-size:0.82rem">Se a disciplina continua existindo na turma e apenas ficou sem professor, prefira usar <b>Deixar vaga</b>.</p>
+  <div class="dlg-actions">
+    <button type="button" class="btn btn-ghost" id="dlgRemAtribCancelar">Cancelar</button>
+    <button type="button" class="btn btn-warn-soft" id="dlgRemAtribVaga">Apenas deixar vaga</button>
+    <button type="button" class="btn btn-danger" id="dlgRemAtribExcluir">Excluir da turma</button>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/auth-escola.js"></script>
+<script>
+const SUPABASE_URL = "https://atmdgtbczhkpwiybfkak.supabase.co";
+const SUPABASE_KEY = "sb_publishable_K-SXUOa4fOPqH9IuQr0C3w_lWu-3Xga";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+window.sb = sb;
+
+const STORAGE_KEY_THEME = "escola_tema";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* Normalização idêntica ao padrão da tabela atribuicoes no Supabase */
+function normalizarChave(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/* Tema claro/escuro */
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem(STORAGE_KEY_THEME, theme);
+  const ico = $("icoTema");
+  if (!ico) return;
+  if (theme === "dark") {
+    ico.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  } else {
+    ico.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+}
+applyTheme(
+  localStorage.getItem(STORAGE_KEY_THEME) ||
+  localStorage.getItem("jma_theme") ||
+  localStorage.getItem("jma_tema") ||
+  (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+);
+if ($("btnTema")) {
+  $("btnTema").onclick = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+}
+
+const NOMES_PAPEL = {
+  professor: "Professor(a)",
+  coordenacao: "Coordenação",
+  direcao: "Direção",
+  secretaria: "Secretaria"
+};
+
+const LABELS_COLUNAS = {
+  pasta_drive: "Pasta do Google Drive",
+  tutoria_link: "Link da Tutoria",
+  agenda_link: "Link da Agenda Semanal",
+  pasta_url: "Link da Pasta",
+  link_pasta: "Link da Pasta",
+  pasta_planejamento: "Pasta de Planejamento",
+  disciplinas: "Disciplinas",
+  disciplina: "Disciplina",
+  turmas: "Turmas",
+  area: "Área do conhecimento",
+  telefone: "Telefone / WhatsApp",
+  observacoes: "Observações"
+};
+
+const COLUNAS_BASE = new Set([
+  "id", "uid", "user_id", "auth_id", "escola_id", "super_admin",
+  "email", "nome", "papel", "ativo",
+  "criado_em", "created_at", "atualizado_em", "updated_at"
+]);
+const NOVA_OPCAO = "__NOVA__";
+
+let perfilAtual = null;
+let escolaObj = null;
+let escolaId = null;
+
+let listaPerfis = [];
+let listaLinks = [];
+let listaAtribuicoes = [];
+let colunasExtras = [];
+
+let modoAtual = "equipe"; // "equipe" | "turmas"
+let subTabAtual = "atribuicoes"; // "atribuicoes" | "cadastro" | "pastas"
+let emailSelecionado = null; // null = novo cadastro
+let turmaSelecionada = null; // turma_chave selecionada no Modo 2
+let turmasMarcadasProf = new Set(); // turma_chave selecionadas nos chips de atribuição rápida
+let alvoRemoverAtrib = null; // { turma_chave, turma_nome, disc_chave, disc_nome }
+
+function aplicarIdentidadeEscola(escObj) {
+  const sigla = (escObj?.sigla || (escObj?.nome || "ESC").slice(0, 3)).toUpperCase();
+  document.title = `Equipe e Atribuições · Intranet ${sigla}`;
+  $("metaAppTitle")?.setAttribute("content", sigla);
+
+  const mark = $("brandMark");
+  if (mark) {
+    if (escObj?.logo_url) {
+      mark.classList.add("tem-logo");
+      mark.innerHTML = `<img src="${esc(escObj.logo_url)}" alt="${esc(sigla)}">`;
+    } else {
+      mark.classList.remove("tem-logo");
+      mark.textContent = sigla;
+    }
+  }
+
+  if (window.aplicarPaletaEscola) {
+    window.aplicarPaletaEscola(escObj?.tema_cor || "azul");
+  }
+}
+
+/* Helper de upsert em atribuicoes compatível com constraint multi-escola ou legada */
+async function upsertAtribuicoes(registros) {
+  const comEscola = registros.map(r => ({ ...r, escola_id: escolaId }));
+  let res = await sb
+    .from("atribuicoes")
+    .upsert(comEscola, { onConflict: "escola_id,turma_chave,disc_chave" })
+    .select();
+
+  if (res.error && /42P10|no unique or exclusion constraint/i.test(res.error.message || "")) {
+    res = await sb
+      .from("atribuicoes")
+      .upsert(comEscola, { onConflict: "turma_chave,disc_chave" })
+      .select();
+  }
+  return res;
+}
+
+/* Helpers de consulta em memória */
+function mapaPerfisPorEmail() {
+  const m = new Map();
+  listaPerfis.forEach(p => m.set(String(p.email || "").toLowerCase(), p));
+  return m;
+}
+
+function nomeProfessor(email) {
+  const em = String(email || "").toLowerCase();
+  if (!em) return "Sem professor";
+  const p = listaPerfis.find(u => String(u.email || "").toLowerCase() === em);
+  return p ? (p.nome || em) : em;
+}
+
+function obterCatalogoTurmas() {
+  const m = new Map();
+  listaAtribuicoes.forEach(a => {
+    if (!a.turma_chave) return;
+    if (!m.has(a.turma_chave)) {
+      m.set(a.turma_chave, a.turma_nome || a.turma_chave);
+    }
+  });
+  return [...m.entries()]
+    .map(([chave, nome]) => ({ chave, nome }))
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR", { numeric: true }));
+}
+
+function obterCatalogoDisciplinas() {
+  const m = new Map();
+  listaAtribuicoes.forEach(a => {
+    if (!a.disc_chave) return;
+    if (!m.has(a.disc_chave)) {
+      m.set(a.disc_chave, a.disc_nome || a.disc_chave);
+    }
+  });
+  return [...m.entries()]
+    .map(([chave, nome]) => ({ chave, nome }))
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+}
+
+function atribuicoesDoProfessor(email) {
+  const em = String(email || "").toLowerCase();
+  return listaAtribuicoes.filter(a => String(a.professor_email || "").toLowerCase() === em);
+}
+
+function ehVagaOuInativo(atrib, mapaPerfis) {
+  const em = String(atrib.professor_email || "").toLowerCase();
+  if (!em) return "vaga";
+  const p = mapaPerfis.get(em);
+  if (!p || !p.ativo) return "inativo";
+  return "ok";
+}
+
+function mostrarStatus(msg, tipo = "ok") {
+  const el = $("statusMsg");
+  if (!el) return;
+  if (!msg) { el.hidden = true; return; }
+  el.textContent = msg;
+  el.className = "status-msg " + tipo;
+  el.hidden = false;
+  clearTimeout(el._t);
+  if (tipo === "ok") {
+    el._t = setTimeout(() => { el.hidden = true; }, 4800);
+  }
+}
+
+function tratarErroRls(error, tabela) {
+  const msg = error?.message || String(error || "");
+  if (/row-level security|permission denied|42501/i.test(msg)) {
+    return `O Supabase bloqueou a gravação na tabela "${tabela}" (política RLS). Execute o SQL de permissão da Direção no Supabase e tente novamente.`;
+  }
+  return msg;
+}
+
+function alternarTela(nome) {
+  ["Carregando", "Login", "Negado"].forEach(n => {
+    const el = $("tela" + n);
+    if (el) el.hidden = n !== nome;
+  });
+  const ok = nome === "App";
+  if ($("conteudoApp")) $("conteudoApp").hidden = !ok;
+  if ($("chipPerfil")) $("chipPerfil").hidden = !ok;
+  if ($("btnSair")) $("btnSair").hidden = !(ok || nome === "Negado");
+}
+
+if ($("btnEntrar")) {
+  $("btnEntrar").onclick = () => sb.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: location.origin + location.pathname }
+  });
+}
+if ($("btnSair")) {
+  $("btnSair").onclick = async () => { await sb.auth.signOut(); location.href = "/"; };
+}
+
+async function iniciar() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return alternarTela("Login");
+
+  const email = (session.user.email || "").toLowerCase();
+  let p = null;
+
+  if (window.validarLicencaEscola) {
+    try {
+      p = await window.validarLicencaEscola(sb);
+    } catch (_) {
+      return;
+    }
+  } else {
+    const res = await sb.from("perfis").select("*").eq("email", email).maybeSingle();
+    p = res.data;
+  }
+
+  const papelLow = String(p?.papel || "").toLowerCase();
+  const isGestor = papelLow === "direcao" || Boolean(p?.super_admin);
+
+  if (!p || !p.ativo || !isGestor) {
+    if ($("emailNegado")) $("emailNegado").textContent = email;
+    return alternarTela("Negado");
+  }
+
+  if (p.super_admin && !p.escola_id) {
+    location.href = "/gestao/";
+    return;
+  }
+
+  perfilAtual = p;
+  escolaId = p.escola_id;
+
+  const { data: escData } = await sb.from("escolas").select("*").eq("id", escolaId).maybeSingle();
+  escolaObj = escData || { id: escolaId, nome: "Intranet Escolar", sigla: "ESC", tema_cor: "azul", modulos_ativos: ["*"] };
+  aplicarIdentidadeEscola(escolaObj);
+
+  if ($("chipPerfil")) {
+    $("chipPerfil").textContent = p.super_admin ? `Super Admin · ${escolaObj.sigla || "ESC"}` : "Direção";
+  }
+
+  const mods = escolaObj?.modulos_ativos;
+  const moduloLiberado = Boolean(p.super_admin) || !Array.isArray(mods) || !mods.length || mods.includes("*") ||
+    mods.some(m => ["equipe", "atribuicoes", "professores", "equipe_atribuicoes"].includes(String(m).toLowerCase()));
+  if (!moduloLiberado) {
+    if ($("negadoTit")) $("negadoTit").textContent = "Módulo não habilitado";
+    if ($("negadoTxt")) $("negadoTxt").textContent = "O módulo Equipe e Atribuições não está ativo no plano desta escola.";
+    return alternarTela("Negado");
+  }
+
+  alternarTela("App");
+  await carregarDados();
+  if (listaPerfis.length) {
+    const primeiroProf = listaPerfis.find(u => u.ativo && String(u.papel || "").toLowerCase() === "professor") || listaPerfis[0];
+    selecionarProfessor(primeiroProf.email);
+  } else {
+    iniciarNovoCadastro();
+  }
+}
+
+async function carregarDados() {
+  const [perfisRes, linksRes, atribRes] = await Promise.all([
+    sb.from("perfis").select("*").eq("escola_id", escolaId).order("nome", { ascending: true }),
+    sb.from("links_intranet").select("*").eq("escola_id", escolaId).order("ordem", { ascending: true }),
+    sb.from("atribuicoes").select("*").eq("escola_id", escolaId).order("turma_nome", { ascending: true }).order("disc_nome", { ascending: true })
+  ]);
+
+  if (perfisRes.error) {
+    mostrarStatus("Erro ao carregar perfis: " + perfisRes.error.message, "err");
+    return;
+  }
+  if (atribRes.error) {
+    mostrarStatus("Erro ao carregar atribuições: " + atribRes.error.message, "err");
+  }
+
+  listaPerfis = perfisRes.data || [];
+  listaLinks = linksRes.data || [];
+  listaAtribuicoes = atribRes.data || [];
+
+  // Descobre colunas extras que existam na tabela perfis (ignorando campos internos)
+  const extrasSet = new Set();
+  listaPerfis.forEach(row => {
+    Object.keys(row).forEach(k => {
+      if (!COLUNAS_BASE.has(k)) extrasSet.add(k);
+    });
+  });
+  colunasExtras = [...extrasSet];
+
+  // Categorias existentes em links_intranet
+  const catsExistentes = [...new Set(listaLinks.map(l => l.categoria).filter(Boolean))];
+  if (catsExistentes.length) {
+    const sel = $("novaPastaCategoria");
+    const atuais = new Set([...sel.options].map(o => o.value));
+    catsExistentes.forEach(c => {
+      if (!atuais.has(c)) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = `Seção: ${c}`;
+        sel.appendChild(opt);
+      }
+    });
+  }
+
+  atualizarKPIs();
+  renderizarLista();
+  renderizarListaTurmas();
+
+  if (emailSelecionado) {
+    const existe = listaPerfis.find(u => String(u.email || "").toLowerCase() === emailSelecionado);
+    if (existe) preencherEditorProfessor(existe);
+    else iniciarNovoCadastro();
+  }
+
+  const turmas = obterCatalogoTurmas();
+  if (turmaSelecionada && turmas.some(t => t.chave === turmaSelecionada)) {
+    renderizarDetalheTurma();
+  } else if (turmas.length) {
+    turmaSelecionada = turmas[0].chave;
+    renderizarListaTurmas();
+    renderizarDetalheTurma();
+  } else {
+    turmaSelecionada = null;
+    renderizarDetalheTurma();
+  }
+}
+
+function atualizarKPIs() {
+  const mapaP = mapaPerfisPorEmail();
+  const ativos = listaPerfis.filter(u => u.ativo);
+  const profs = ativos.filter(u => String(u.papel || "").toLowerCase() === "professor");
+  const turmas = obterCatalogoTurmas();
+  const discs = obterCatalogoDisciplinas();
+
+  let atribOk = 0;
+  let vagas = 0;
+  let inativosAtrib = 0;
+
+  listaAtribuicoes.forEach(a => {
+    const st = ehVagaOuInativo(a, mapaP);
+    if (st === "ok") atribOk++;
+    else if (st === "vaga") vagas++;
+    else inativosAtrib++;
+  });
+
+  const pendencias = vagas + inativosAtrib;
+
+  $("kpiProfs").textContent = profs.length;
+  $("kpiSubEquipe").textContent = `${ativos.length} ativos · ${listaPerfis.length - ativos.length} inativos`;
+  $("kpiAtrib").textContent = atribOk;
+  $("kpiSubAtrib").textContent = `${listaAtribuicoes.length} registros na grade`;
+  $("kpiTurmas").textContent = turmas.length;
+  $("kpiSubDiscs").textContent = `${discs.length} disciplinas distintas`;
+  $("kpiVagas").textContent = pendencias;
+  $("kpiVagas").style.color = pendencias > 0 ? "var(--warn)" : "var(--ok)";
+  $("kpiSubVagas").textContent = pendencias === 0
+    ? "Todas as aulas atribuídas"
+    : `${vagas} vaga(s) · ${inativosAtrib} prof. inativo`;
+
+  $("cntTabEquipe").textContent = listaPerfis.length;
+  $("cntTabTurmas").textContent = turmas.length;
+}
+
+/* Troca de modo principal */
+function definirModo(modo) {
+  modoAtual = modo;
+  const ehEquipe = modo === "equipe";
+  $("vistaEquipe").hidden = !ehEquipe;
+  $("vistaTurmas").hidden = ehEquipe;
+  $("tabModoEquipe").classList.toggle("active", ehEquipe);
+  $("tabModoEquipe").setAttribute("aria-selected", String(ehEquipe));
+  $("tabModoTurmas").classList.toggle("active", !ehEquipe);
+  $("tabModoTurmas").setAttribute("aria-selected", String(!ehEquipe));
+}
+$("tabModoEquipe").onclick = () => definirModo("equipe");
+$("tabModoTurmas").onclick = () => definirModo("turmas");
+
+/* Troca de sub-aba do editor de professor */
+function definirSubTab(tab) {
+  subTabAtual = tab;
+  $("painelSubAtribuicoes").hidden = tab !== "atribuicoes";
+  $("painelSubCadastro").hidden = tab !== "cadastro";
+  $("painelSubPastas").hidden = tab !== "pastas";
+  $("subTabsProf").querySelectorAll(".sub-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.subtab === tab);
+  });
+}
+$("subTabsProf").addEventListener("click", e => {
+  const btn = e.target.closest(".sub-tab");
+  if (btn) definirSubTab(btn.dataset.subtab);
+});
+
+function iniciais(nome) {
+  const partes = String(nome || "?").trim().split(/\s+/);
+  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+  return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+}
+
+/* ================================================================
+   MODO 1: LISTA DE PROFESSORES E EDITOR
+   ================================================================ */
+function renderizarLista() {
+  const q = $("filtroBusca").value.trim().toLowerCase();
+  const qNorm = normalizarChave(q);
+  const papelFiltro = $("filtroPapel").value;
+  const statusFiltro = $("filtroStatus").value;
+
+  const filtrados = listaPerfis.filter(u => {
+    const em = String(u.email || "").toLowerCase();
+    const minhasAtrib = atribuicoesDoProfessor(em);
+
+    if (statusFiltro === "ATIVOS" && !u.ativo) return false;
+    if (statusFiltro === "INATIVOS" && u.ativo) return false;
+    if (statusFiltro === "COM_ATRIB" && (!u.ativo || minhasAtrib.length === 0)) return false;
+    if (statusFiltro === "SEM_ATRIB" && (!u.ativo || minhasAtrib.length > 0)) return false;
+    if (papelFiltro !== "TODOS" && String(u.papel || "").toLowerCase() !== papelFiltro) return false;
+
+    if (q) {
+      const textoBase = `${u.nome || ""} ${em}`.toLowerCase();
+      const textoAtrib = minhasAtrib.map(a => `${a.turma_nome || ""} ${a.disc_nome || ""} ${a.turma_chave || ""} ${a.disc_chave || ""}`).join(" ").toLowerCase();
+      if (!textoBase.includes(q) && !textoAtrib.includes(q) && !(qNorm && normalizarChave(textoBase + " " + textoAtrib).includes(qNorm))) {
+        return false;
+      }
+    }
+    return true;
+  });
+
+  $("cntFiltrados").textContent = filtrados.length;
+
+  if (!filtrados.length) {
+    $("profList").innerHTML = '<div class="empty-state">Nenhum cadastro encontrado com esse filtro.</div>';
+    return;
+  }
+
+  $("profList").innerHTML = filtrados.map(u => {
+    const em = String(u.email || "").toLowerCase();
+    const sel = em === emailSelecionado;
+    const papel = String(u.papel || "professor").toLowerCase();
+    const qtdPastas = listaLinks.filter(l => String(l.acesso || "").toLowerCase() === em).length;
+    const minhasAtrib = atribuicoesDoProfessor(em);
+    const discsUnicas = [...new Set(minhasAtrib.map(a => a.disc_nome || a.disc_chave))];
+    const turmasUnicas = new Set(minhasAtrib.map(a => a.turma_chave)).size;
+
+    return `
+      <div class="prof-card ${sel ? "selected" : ""} ${!u.ativo ? "inativo" : ""}" data-prof-email="${esc(em)}">
+        <div class="avatar">${esc(iniciais(u.nome || em))}</div>
+        <div class="prof-body">
+          <div class="prof-top">
+            <span class="prof-name">${esc(u.nome || "(Sem nome)")}</span>
+            <span class="tag blue">${esc(NOMES_PAPEL[papel] || papel)}</span>
+            ${!u.ativo ? '<span class="tag off">Inativo</span>' : ""}
+            ${minhasAtrib.length > 0
+              ? `<span class="tag ok">${minhasAtrib.length} atrib. · ${turmasUnicas} ${turmasUnicas === 1 ? "sala" : "salas"}</span>`
+              : (papel === "professor" && u.ativo ? '<span class="tag warn">Sem aulas</span>' : "")}
+            ${qtdPastas > 0 ? `<span class="tag">${qtdPastas} ${qtdPastas === 1 ? "pasta" : "pastas"}</span>` : ""}
+          </div>
+          <div class="prof-email">${esc(em)}</div>
+          ${discsUnicas.length ? `<div class="prof-discs-preview" title="${esc(discsUnicas.join(" · "))}">${esc(discsUnicas.join(" · "))}</div>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+$("profList").addEventListener("click", e => {
+  const card = e.target.closest(".prof-card[data-prof-email]");
+  if (card) selecionarProfessor(card.dataset.profEmail);
+});
+
+function renderizarCamposExtras(dados = {}) {
+  const cont = $("camposExtrasContainer");
+  if (!colunasExtras.length) {
+    cont.innerHTML = "";
+    return;
+  }
+
+  cont.innerHTML = colunasExtras.map(col => {
+    const label = LABELS_COLUNAS[col] || col.replace(/_/g, " ");
+    const rawVal = dados[col];
+    const valStr = Array.isArray(rawVal)
+      ? rawVal.join(", ")
+      : (typeof rawVal === "object" && rawVal !== null ? JSON.stringify(rawVal) : String(rawVal ?? ""));
+    const ehLink = /^https?:\/\//i.test(valStr.trim()) || /pasta|link|url|drive/i.test(col);
+
+    return `
+      <div class="field">
+        <label for="extra_${esc(col)}">
+          <span>${esc(label)}</span>
+          ${/^https?:\/\//i.test(valStr.trim()) ? `<a href="${esc(valStr.trim())}" target="_blank" rel="noopener">Abrir link ↗</a>` : ""}
+        </label>
+        <input type="${ehLink ? "url" : "text"}" class="input" id="extra_${esc(col)}" data-extra-col="${esc(col)}" value="${esc(valStr)}" placeholder="${ehLink ? "https://drive.google.com/..." : ""}">
+      </div>
+    `;
+  }).join("");
+}
+
+function iniciarNovoCadastro() {
+  emailSelecionado = null;
+  turmasMarcadasProf.clear();
+  $("editorTitulo").textContent = "Novo Professor";
+  $("editorSub").textContent = "Preencha os dados para liberar o acesso na intranet";
+  $("editorBadge").textContent = "Novo cadastro";
+  $("editorBadge").className = "tag blue";
+
+  $("inpNome").value = "";
+  $("inpEmail").value = "";
+  $("inpPapel").value = "professor";
+  $("inpAtivo").checked = true;
+  $("lblAtivoTexto").textContent = "Ativo";
+  $("btnExcluirProf").hidden = true;
+
+  renderizarCamposExtras({});
+  renderizarSecaoAtribuicoesProf();
+  renderizarSecaoPastas();
+  definirSubTab("cadastro");
+  renderizarLista();
+  $("inpNome").focus();
+}
+
+function selecionarProfessor(email) {
+  const em = String(email || "").toLowerCase();
+  const u = listaPerfis.find(x => String(x.email || "").toLowerCase() === em);
+  if (!u) return;
+
+  const eraNovo = !emailSelecionado;
+  emailSelecionado = em;
+  turmasMarcadasProf.clear();
+  preencherEditorProfessor(u);
+  if (eraNovo) definirSubTab("atribuicoes");
+  renderizarLista();
+}
+
+function preencherEditorProfessor(u) {
+  const em = String(u.email || "").toLowerCase();
+  $("editorTitulo").textContent = u.nome || em;
+  $("editorSub").textContent = em;
+  $("editorBadge").textContent = u.ativo ? "Ativo" : "Inativo";
+  $("editorBadge").className = u.ativo ? "tag ok" : "tag off";
+
+  $("inpNome").value = u.nome || "";
+  $("inpEmail").value = em;
+  $("inpPapel").value = String(u.papel || "professor").toLowerCase();
+  $("inpAtivo").checked = Boolean(u.ativo);
+  $("lblAtivoTexto").textContent = u.ativo ? "Ativo" : "Inativo";
+  $("btnExcluirProf").hidden = false;
+
+  renderizarCamposExtras(u);
+  renderizarSecaoAtribuicoesProf();
+  renderizarSecaoPastas();
+}
+
+$("inpAtivo").onchange = () => {
+  $("lblAtivoTexto").textContent = $("inpAtivo").checked ? "Ativo" : "Inativo";
+};
+
+$("btnNovoProf").onclick = iniciarNovoCadastro;
+$("btnAtualizar").onclick = async () => {
+  mostrarStatus("");
+  await carregarDados();
+  mostrarStatus("Dados atualizados com sucesso.", "ok");
+};
+$("filtroBusca").oninput = renderizarLista;
+$("filtroPapel").onchange = renderizarLista;
+$("filtroStatus").onchange = renderizarLista;
+
+/* ================================================================
+   SUB-ABA ATRIBUIÇÕES DO PROFESSOR
+   ================================================================ */
+function renderizarSecaoAtribuicoesProf() {
+  const temProf = Boolean(emailSelecionado);
+  $("avisoAtribNovo").hidden = temProf;
+  $("painelAtribAtivo").hidden = !temProf;
+
+  if (!temProf) {
+    $("cntSubAtrib").textContent = "0";
+    return;
+  }
+
+  const minhas = atribuicoesDoProfessor(emailSelecionado);
+  $("cntSubAtrib").textContent = minhas.length;
+
+  // Agrupa por turma
+  const porTurma = new Map();
+  minhas.forEach(a => {
+    if (!porTurma.has(a.turma_chave)) {
+      porTurma.set(a.turma_chave, { turma_chave: a.turma_chave, turma_nome: a.turma_nome || a.turma_chave, itens: [] });
+    }
+    porTurma.get(a.turma_chave).itens.push(a);
+  });
+
+  const grupos = [...porTurma.values()].sort((a, b) =>
+    a.turma_nome.localeCompare(b.turma_nome, "pt-BR", { numeric: true })
+  );
+  const discsDistintas = new Set(minhas.map(a => a.disc_chave)).size;
+
+  $("resumoAtribProf").textContent = `${grupos.length} ${grupos.length === 1 ? "sala" : "salas"} · ${discsDistintas} ${discsDistintas === 1 ? "disciplina" : "disciplinas"} · ${minhas.length} ${minhas.length === 1 ? "vínculo" : "vínculos"}`;
+  $("btnAbrirTransferir").hidden = minhas.length === 0;
+  $("btnDesvincularTodas").hidden = minhas.length === 0;
+
+  if (!grupos.length) {
+    $("listaAtribProf").innerHTML = '<div class="empty-state">Nenhuma sala/disciplina atribuída a este professor ainda. Use o bloco abaixo para incluir.</div>';
+  } else {
+    $("listaAtribProf").innerHTML = grupos.map(g => `
+      <div class="atrib-group">
+        <div class="atrib-group-head">
+          <strong>${esc(g.turma_nome)}</strong>
+          <span class="tag">${g.itens.length} ${g.itens.length === 1 ? "disc." : "discs."}</span>
+        </div>
+        <div class="disc-pills">
+          ${g.itens.map(item => `
+            <span class="disc-pill">
+              <span>${esc(item.disc_nome || item.disc_chave)}</span>
+              <button type="button"
+                data-action="remover-atrib"
+                data-turma-chave="${esc(item.turma_chave)}"
+                data-turma-nome="${esc(item.turma_nome || item.turma_chave)}"
+                data-disc-chave="${esc(item.disc_chave)}"
+                data-disc-nome="${esc(item.disc_nome || item.disc_chave)}"
+                title="Deixar vaga ou remover da turma">×</button>
+            </span>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // Preenche catálogo de disciplinas no select
+  const discs = obterCatalogoDisciplinas();
+  const selDisc = $("selDiscProf");
+  const valorAnterior = selDisc.value;
+  selDisc.innerHTML =
+    '<option value="">— Selecione uma disciplina —</option>' +
+    discs.map(d => `<option value="${esc(d.chave)}" data-nome="${esc(d.nome)}">${esc(d.nome)}</option>`).join("") +
+    `<option value="${NOVA_OPCAO}">+ Digitar nova disciplina...</option>`;
+
+  if (valorAnterior && [...selDisc.options].some(o => o.value === valorAnterior)) {
+    selDisc.value = valorAnterior;
+  }
+  $("inpNovaDiscProf").hidden = selDisc.value !== NOVA_OPCAO;
+
+  // Renderiza chips de turmas
+  renderizarChipsTurmasProf();
+  atualizarAlertaConflitoProf();
+}
+
+function renderizarChipsTurmasProf() {
+  const turmas = obterCatalogoTurmas();
+  const cont = $("chipsTurmasProf");
+  if (!turmas.length) {
+    cont.innerHTML = '<span style="font-size:0.79rem;color:var(--muted)">Nenhuma turma cadastrada ainda. Digite o nome da turma abaixo.</span>';
+  } else {
+    cont.innerHTML = turmas.map(t => `
+      <button type="button"
+        class="turma-chip ${turmasMarcadasProf.has(t.chave) ? "active" : ""}"
+        data-chip-turma="${esc(t.chave)}">
+        ${esc(t.nome)}
+      </button>
+    `).join("");
+  }
+  const novaTxt = $("inpNovaTurmaProf").value.trim();
+  const totalSel = turmasMarcadasProf.size + (novaTxt ? 1 : 0);
+  $("cntTurmasSel").textContent = `${totalSel} ${totalSel === 1 ? "selecionada" : "selecionadas"}`;
+}
+
+$("chipsTurmasProf").addEventListener("click", e => {
+  const btn = e.target.closest(".turma-chip[data-chip-turma]");
+  if (!btn) return;
+  const k = btn.dataset.chipTurma;
+  if (turmasMarcadasProf.has(k)) turmasMarcadasProf.delete(k);
+  else turmasMarcadasProf.add(k);
+  renderizarChipsTurmasProf();
+  atualizarAlertaConflitoProf();
+});
+
+$("btnLimparSelTurmas").onclick = () => {
+  turmasMarcadasProf.clear();
+  $("inpNovaTurmaProf").value = "";
+  renderizarChipsTurmasProf();
+  atualizarAlertaConflitoProf();
+};
+
+$("selDiscProf").onchange = () => {
+  const ehNova = $("selDiscProf").value === NOVA_OPCAO;
+  $("inpNovaDiscProf").hidden = !ehNova;
+  if (ehNova) $("inpNovaDiscProf").focus();
+  atualizarAlertaConflitoProf();
+};
+$("inpNovaDiscProf").oninput = atualizarAlertaConflitoProf;
+$("inpNovaTurmaProf").oninput = () => {
+  renderizarChipsTurmasProf();
+  atualizarAlertaConflitoProf();
+};
+
+function obterDisciplinaSelecionadaProf() {
+  const sel = $("selDiscProf");
+  if (sel.value === NOVA_OPCAO) {
+    const nome = $("inpNovaDiscProf").value.trim().toUpperCase();
+    return nome ? { chave: normalizarChave(nome), nome } : null;
+  }
+  if (!sel.value) return null;
+  const opt = sel.selectedOptions[0];
+  return { chave: sel.value, nome: opt?.dataset.nome || opt?.textContent || sel.value };
+}
+
+function obterTurmasSelecionadasProf() {
+  const cat = new Map(obterCatalogoTurmas().map(t => [t.chave, t.nome]));
+  const result = [];
+  turmasMarcadasProf.forEach(k => {
+    result.push({ chave: k, nome: cat.get(k) || k });
+  });
+  const nova = $("inpNovaTurmaProf").value.trim();
+  if (nova) {
+    const k = normalizarChave(nova);
+    if (k && !result.some(r => r.chave === k)) {
+      result.push({ chave: k, nome: cat.get(k) || nova });
+    }
+  }
+  return result;
+}
+
+function atualizarAlertaConflitoProf() {
+  const box = $("alertaConflitoProf");
+  if (!emailSelecionado) { box.hidden = true; return; }
+
+  const disc = obterDisciplinaSelecionadaProf();
+  const turmas = obterTurmasSelecionadasProf();
+  if (!disc || !turmas.length) {
+    box.hidden = true;
+    return;
+  }
+
+  const conflitos = [];
+  turmas.forEach(t => {
+    const existente = listaAtribuicoes.find(a => a.turma_chave === t.chave && a.disc_chave === disc.chave);
+    if (existente && existente.professor_email && String(existente.professor_email).toLowerCase() !== emailSelecionado) {
+      conflitos.push(`${t.nome} · ${disc.nome} (atualmente com ${nomeProfessor(existente.professor_email)})`);
+    }
+  });
+
+  if (!conflitos.length) {
+    box.hidden = true;
+    return;
+  }
+
+  box.innerHTML =
+    `<div>Atenção — ao salvar, ${conflitos.length === 1 ? "esta aula será transferida" : "estas aulas serão transferidas"} para ${esc(nomeProfessor(emailSelecionado))}:</div>` +
+    conflitos.map(c => `<div style="font-weight:500">• ${esc(c)}</div>`).join("");
+  box.hidden = false;
+}
+
+$("btnSalvarAtribProf").onclick = async () => {
+  if (!emailSelecionado) return;
+  mostrarStatus("");
+
+  const disc = obterDisciplinaSelecionadaProf();
+  const turmas = obterTurmasSelecionadasProf();
+
+  if (!disc || !disc.chave) {
+    mostrarStatus("Selecione ou digite a disciplina.", "err");
+    return;
+  }
+  if (!turmas.length) {
+    mostrarStatus("Selecione pelo menos uma sala/turma ou digite uma nova turma.", "err");
+    return;
+  }
+
+  const registros = turmas.map(t => ({
+    turma_chave: t.chave,
+    turma_nome: t.nome,
+    disc_chave: disc.chave,
+    disc_nome: disc.nome,
+    professor_email: emailSelecionado
+  }));
+
+  $("btnSalvarAtribProf").disabled = true;
+  $("btnSalvarAtribProf").textContent = "Salvando...";
+
+  try {
+    const { data, error } = await upsertAtribuicoes(registros);
+
+    if (error) throw new Error(tratarErroRls(error, "atribuicoes"));
+    if (!data || !data.length) {
+      throw new Error("O Supabase bloqueou a gravação em atribuicoes (verifique a permissão RLS da Direção).");
+    }
+
+    turmasMarcadasProf.clear();
+    $("inpNovaTurmaProf").value = "";
+    if ($("selDiscProf").value === NOVA_OPCAO) {
+      $("inpNovaDiscProf").value = "";
+      $("selDiscProf").value = "";
+      $("inpNovaDiscProf").hidden = true;
+    }
+
+    await carregarDados();
+    mostrarStatus(`${registros.length} ${registros.length === 1 ? "atribuição salva" : "atribuições salvas"} para ${nomeProfessor(emailSelecionado)}!`, "ok");
+  } catch (err) {
+    mostrarStatus(err.message, "err");
+  } finally {
+    $("btnSalvarAtribProf").disabled = false;
+    $("btnSalvarAtribProf").textContent = "Salvar atribuição(ões)";
+  }
+};
+
+/* Clique no × de uma disciplina do professor */
+$("listaAtribProf").addEventListener("click", e => {
+  const btn = e.target.closest('button[data-action="remover-atrib"]');
+  if (!btn) return;
+  abrirModalRemoverAtrib({
+    turma_chave: btn.dataset.turmaChave,
+    turma_nome: btn.dataset.turmaNome,
+    disc_chave: btn.dataset.discChave,
+    disc_nome: btn.dataset.discNome
+  });
+});
+
+function abrirModalRemoverAtrib(alvo) {
+  alvoRemoverAtrib = alvo;
+  $("dlgRemoverAtribTexto").innerHTML = `<b>${esc(alvo.turma_nome)}</b> — <b>${esc(alvo.disc_nome)}</b>`;
+  $("dlgRemoverAtrib").showModal();
+}
+
+$("dlgRemAtribCancelar").onclick = () => $("dlgRemoverAtrib").close();
+
+$("dlgRemAtribVaga").onclick = async () => {
+  if (!alvoRemoverAtrib) return;
+  $("dlgRemAtribVaga").disabled = true;
+  try {
+    const { data, error } = await sb
+      .from("atribuicoes")
+      .update({ professor_email: null })
+      .eq("escola_id", escolaId)
+      .eq("turma_chave", alvoRemoverAtrib.turma_chave)
+      .eq("disc_chave", alvoRemoverAtrib.disc_chave)
+      .select();
+    if (error) throw new Error(tratarErroRls(error, "atribuicoes"));
+    if (!data || !data.length) throw new Error("O Supabase bloqueou a atualização em atribuicoes (verifique RLS).");
+
+    $("dlgRemoverAtrib").close();
+    await carregarDados();
+    mostrarStatus(`${alvoRemoverAtrib.turma_nome} · ${alvoRemoverAtrib.disc_nome} ficou como vaga (sem professor).`, "ok");
+  } catch (err) {
+    $("dlgRemoverAtrib").close();
+    mostrarStatus(err.message, "err");
+  } finally {
+    $("dlgRemAtribVaga").disabled = false;
+  }
+};
+
+$("dlgRemAtribExcluir").onclick = async () => {
+  if (!alvoRemoverAtrib) return;
+  $("dlgRemAtribExcluir").disabled = true;
+  try {
+    const { data, error } = await sb
+      .from("atribuicoes")
+      .delete()
+      .eq("escola_id", escolaId)
+      .eq("turma_chave", alvoRemoverAtrib.turma_chave)
+      .eq("disc_chave", alvoRemoverAtrib.disc_chave)
+      .select();
+    if (error) throw new Error(tratarErroRls(error, "atribuicoes"));
+    if (!data || !data.length) throw new Error("O Supabase bloqueou a exclusão em atribuicoes (verifique RLS).");
+
+    $("dlgRemoverAtrib").close();
+    await carregarDados();
+    mostrarStatus(`${alvoRemoverAtrib.disc_nome} removida da grade de ${alvoRemoverAtrib.turma_nome}.`, "ok");
+  } catch (err) {
+    $("dlgRemoverAtrib").close();
+    mostrarStatus(err.message, "err");
+  } finally {
+    $("dlgRemAtribExcluir").disabled = false;
+  }
+};
+
+/* Transferir todas as atribuições do professor */
+$("btnAbrirTransferir").onclick = () => {
+  if (!emailSelecionado) return;
+  const minhas = atribuicoesDoProfessor(emailSelecionado);
+  const outros = listaPerfis.filter(u => u.ativo && String(u.email || "").toLowerCase() !== emailSelecionado);
+  if (!outros.length) {
+    mostrarStatus("Não há outro usuário ativo cadastrado para receber as atribuições.", "err");
+    return;
+  }
+  $("dlgTransferirDesc").innerHTML = `Transferir todas as <b>${minhas.length}</b> atribuições de <b>${esc(nomeProfessor(emailSelecionado))}</b> para:`;
+  $("selProfDestino").innerHTML = outros.map(u => {
+    const em = String(u.email || "").toLowerCase();
+    return `<option value="${esc(em)}">${esc(u.nome || em)} (${esc(NOMES_PAPEL[String(u.papel || "").toLowerCase()] || u.papel)})</option>`;
+  }).join("");
+  $("dlgTransferir").showModal();
+};
+$("dlgTransfCancelar").onclick = () => $("dlgTransferir").close();
+$("dlgTransfConfirmar").onclick = async () => {
+  const destino = $("selProfDestino").value;
+  if (!emailSelecionado || !destino) return;
+  $("dlgTransfConfirmar").disabled = true;
+  try {
+    const { data, error } = await sb
+      .from("atribuicoes")
+      .update({ professor_email: destino })
+      .eq("escola_id", escolaId)
+      .eq("professor_email", emailSelecionado)
+      .select();
+    if (error) throw new Error(tratarErroRls(error, "atribuicoes"));
+    if (!data || !data.length) throw new Error("O Supabase bloqueou a transferência em atribuicoes (verifique RLS).");
+
+    $("dlgTransferir").close();
+    await carregarDados();
+    mostrarStatus(`${data.length} atribuição(ões) transferida(s) para ${nomeProfessor(destino)}!`, "ok");
+  } catch (err) {
+    $("dlgTransferir").close();
+    mostrarStatus(err.message, "err");
+  } finally {
+    $("dlgTransfConfirmar").disabled = false;
+  }
+};
+
+/* Desvincular todas as atribuições de um professor (deixar vagas) */
+$("btnDesvincularTodas").onclick = async () => {
+  if (!emailSelecionado) return;
+  const minhas = atribuicoesDoProfessor(emailSelecionado);
+  if (!minhas.length) return;
+  if (!confirm(`Deixar todas as ${minhas.length} aulas de ${nomeProfessor(emailSelecionado)} como vagas (sem professor)?`)) return;
+
+  try {
+    const { data, error } = await sb
+      .from("atribuicoes")
+      .update({ professor_email: null })
+      .eq("escola_id", escolaId)
+      .eq("professor_email", emailSelecionado)
+      .select();
+    if (error) throw new Error(tratarErroRls(error, "atribuicoes"));
+    if (!data || !data.length) throw new Error("O Supabase bloqueou a atualização em atribuicoes (verifique RLS).");
+
+    await carregarDados();
+    mostrarStatus(`${data.length} aula(s) desvinculada(s) e marcada(s) como vaga.`, "ok");
+  } catch (err) {
+    mostrarStatus(err.message, "err");
+  }
+};
+
+/* ================================================================
+   SUB-ABA CADASTRO (PERFIS)
+   ================================================================ */
+$("formProf").onsubmit = async e => {
+  e.preventDefault();
+  mostrarStatus("");
+
+  const nome = $("inpNome").value.trim();
+  const emailNovo = $("inpEmail").value.trim().toLowerCase();
+  const papel = $("inpPapel").value;
+  const ativo = $("inpAtivo").checked;
+
+  if (!nome || !emailNovo || !emailNovo.includes("@")) {
+    mostrarStatus("Informe o nome completo e um e-mail válido.", "err");
+    return;
+  }
+
+  const payload = { nome, email: emailNovo, papel, ativo };
+
+  const refAtual = emailSelecionado ? listaPerfis.find(u => String(u.email || "").toLowerCase() === emailSelecionado) : null;
+  colunasExtras.forEach(col => {
+    const inp = $("extra_" + col);
+    if (!inp) return;
+    let v = inp.value.trim();
+    if (v && /pasta|link|url|drive/i.test(col) && !/^https?:\/\//i.test(v)) {
+      v = "https://" + v;
+    }
+    if (refAtual && Array.isArray(refAtual[col])) {
+      payload[col] = v ? v.split(",").map(s => s.trim()).filter(Boolean) : [];
+    } else {
+      payload[col] = v === "" ? null : v;
+    }
+  });
+
+  $("btnSalvarProf").disabled = true;
+  $("btnSalvarProf").textContent = "Salvando...";
+
+  try {
+    if (!emailSelecionado) {
+      const jaExiste = listaPerfis.some(u => String(u.email || "").toLowerCase() === emailNovo);
+      if (jaExiste) {
+        throw new Error("Já existe um cadastro com este e-mail. Clique nele na lista à esquerda para editar.");
+      }
+
+      const { data, error } = await sb
+        .from("perfis")
+        .insert({ ...payload, escola_id: escolaId })
+        .select();
+      if (error) throw new Error(tratarErroRls(error, "perfis"));
+      if (!data || !data.length) {
+        throw new Error("O Supabase bloqueou a criação (verifique a permissão RLS de INSERT na tabela perfis).");
+      }
+
+      emailSelecionado = emailNovo;
+      await carregarDados();
+      definirSubTab("atribuicoes");
+      mostrarStatus(`${nome} cadastrado(a)! Agora você já pode atribuir salas e disciplinas.`, "ok");
+    } else {
+      const { data, error } = await sb
+        .from("perfis")
+        .update(payload)
+        .eq("escola_id", escolaId)
+        .eq("email", emailSelecionado)
+        .select();
+      if (error) throw new Error(tratarErroRls(error, "perfis"));
+      if (!data || !data.length) {
+        throw new Error("O Supabase bloqueou a alteração (verifique a permissão RLS de UPDATE na tabela perfis).");
+      }
+
+      if (emailNovo !== emailSelecionado) {
+        await Promise.all([
+          sb.from("links_intranet").update({ acesso: emailNovo }).eq("escola_id", escolaId).eq("acesso", emailSelecionado),
+          sb.from("atribuicoes").update({ professor_email: emailNovo }).eq("escola_id", escolaId).eq("professor_email", emailSelecionado)
+        ]);
+        emailSelecionado = emailNovo;
+      }
+
+      await carregarDados();
+      mostrarStatus(`Cadastro de ${nome} atualizado com sucesso!`, "ok");
+    }
+  } catch (err) {
+    mostrarStatus(err.message, "err");
+  } finally {
+    $("btnSalvarProf").disabled = false;
+    $("btnSalvarProf").textContent = "Salvar cadastro";
+  }
+};
+
+/* Excluir professor */
+$("btnExcluirProf").onclick = () => {
+  if (!emailSelecionado) return;
+  const u = listaPerfis.find(x => String(x.email || "").toLowerCase() === emailSelecionado);
+  const qtdAtrib = atribuicoesDoProfessor(emailSelecionado).length;
+  $("dlgNomeProf").textContent = `${u?.nome || ""} (${emailSelecionado})`;
+  if (qtdAtrib > 0) {
+    $("dlgAvisoAtribExcluir").textContent = `Atenção: este professor possui ${qtdAtrib} atribuição(ões). Ao excluir o cadastro, essas aulas ficarão marcadas como vagas (sem professor).`;
+    $("dlgAvisoAtribExcluir").hidden = false;
+  } else {
+    $("dlgAvisoAtribExcluir").hidden = true;
+  }
+  $("dlgExcluir").showModal();
+};
+$("dlgCancelar").onclick = () => $("dlgExcluir").close();
+$("dlgConfirmarExcluir").onclick = async () => {
+  $("dlgConfirmarExcluir").disabled = true;
+  try {
+    await sb.from("atribuicoes").update({ professor_email: null }).eq("escola_id", escolaId).eq("professor_email", emailSelecionado);
+    await sb.from("links_intranet").delete().eq("escola_id", escolaId).eq("acesso", emailSelecionado);
+    const { data, error } = await sb
+      .from("perfis")
+      .delete()
+      .eq("escola_id", escolaId)
+      .eq("email", emailSelecionado)
+      .select();
+    if (error) throw new Error(tratarErroRls(error, "perfis"));
+    if (!data || !data.length) {
+      throw new Error("O Supabase bloqueou a exclusão (verifique a permissão RLS de DELETE em perfis).");
+    }
+    $("dlgExcluir").close();
+    emailSelecionado = null;
+    await carregarDados();
+    iniciarNovoCadastro();
+    mostrarStatus("Cadastro removido do sistema.", "ok");
+  } catch (err) {
+    $("dlgExcluir").close();
+    mostrarStatus(err.message, "err");
+  } finally {
+    $("dlgConfirmarExcluir").disabled = false;
+  }
+};
+
+/* ================================================================
+   SUB-ABA PASTAS E LINKS (links_intranet)
+   ================================================================ */
+function renderizarSecaoPastas() {
+  const temProf = Boolean(emailSelecionado);
+  $("avisoSalvarAntes").hidden = temProf;
+  $("painelPastasAtivo").hidden = !temProf;
+
+  if (!temProf) {
+    $("cntPastas").textContent = "0";
+    return;
+  }
+
+  const minhasPastas = listaLinks.filter(l => String(l.acesso || "").toLowerCase() === emailSelecionado);
+  $("cntPastas").textContent = minhasPastas.length;
+
+  if (!minhasPastas.length) {
+    $("listaPastasProf").innerHTML = '<div class="empty-state" style="padding:14px">Nenhuma pasta vinculada ainda. Adicione abaixo ou copie de outro professor.</div>';
+  } else {
+    $("listaPastasProf").innerHTML = minhasPastas.map(l => {
+      const link = l.url || l.acao || "";
+      return `
+        <div class="folder-item">
+          <div class="folder-info">
+            <strong>${esc(l.titulo || "Pasta")} <span class="tag" style="margin-left:4px">${esc(l.categoria || "link")}</span></strong>
+            ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)} ↗</a>` : '<span style="font-size:0.76rem;color:var(--muted)">Sem URL</span>'}
+          </div>
+          <button type="button" class="btn btn-danger-soft btn-sm" data-remover-pasta="${esc(l.id)}" title="Remover este link">Remover</button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const colegasComPastas = listaPerfis.filter(u => {
+    const em = String(u.email || "").toLowerCase();
+    if (em === emailSelecionado) return false;
+    return listaLinks.some(l => String(l.acesso || "").toLowerCase() === em);
+  });
+
+  $("boxCopiarPastas").hidden = colegasComPastas.length === 0;
+  if (colegasComPastas.length) {
+    $("selModeloProf").innerHTML = colegasComPastas.map(u => {
+      const em = String(u.email || "").toLowerCase();
+      const qtd = listaLinks.filter(l => String(l.acesso || "").toLowerCase() === em).length;
+      return `<option value="${esc(em)}">${esc(u.nome || em)} (${qtd} ${qtd === 1 ? "pasta" : "pastas"})</option>`;
+    }).join("");
+  }
+}
+
+$("listaPastasProf").addEventListener("click", async e => {
+  const btn = e.target.closest("button[data-remover-pasta]");
+  if (!btn) return;
+  const raw = btn.dataset.removerPasta;
+  const id = /^\d+$/.test(raw) ? Number(raw) : raw;
+  try {
+    const { error } = await sb.from("links_intranet").delete().eq("escola_id", escolaId).eq("id", id);
+    if (error) throw new Error(tratarErroRls(error, "links_intranet"));
+    await carregarDados();
+    mostrarStatus("Link removido.", "ok");
+  } catch (err) {
+    mostrarStatus(err.message, "err");
+  }
+});
+
+$("btnAdicionarPasta").onclick = async () => {
+  if (!emailSelecionado) return;
+  const titulo = $("novaPastaTitulo").value.trim();
+  let url = $("novaPastaUrl").value.trim();
+  const categoria = $("novaPastaCategoria").value;
+
+  if (!titulo || !url) {
+    mostrarStatus("Preencha o título e o link da pasta.", "err");
+    return;
+  }
+  if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+
+  $("btnAdicionarPasta").disabled = true;
+  try {
+    const maxOrdem = listaLinks.reduce((m, l) => Math.max(m, Number(l.ordem) || 0), 0);
+    const { data, error } = await sb.from("links_intranet").insert({
+      escola_id: escolaId,
+      titulo,
+      url,
+      categoria,
+      acesso: emailSelecionado,
+      icone: "pasta",
+      ordem: maxOrdem + 1
+    }).select();
+
+    if (error) throw new Error(tratarErroRls(error, "links_intranet"));
+    if (!data || !data.length) {
+      throw new Error("O Supabase bloqueou a criação do link (verifique RLS em links_intranet).");
+    }
+
+    $("novaPastaTitulo").value = "";
+    $("novaPastaUrl").value = "";
+    await carregarDados();
+    mostrarStatus(`Pasta "${titulo}" vinculada ao professor!`, "ok");
+  } catch (err) {
+    mostrarStatus(err.message, "err");
+  } finally {
+    $("btnAdicionarPasta").disabled = false;
+  }
+};
+
+$("btnCopiarPastas").onclick = async () => {
+  if (!emailSelecionado) return;
+  const emailModelo = $("selModeloProf").value;
+  const modelos = listaLinks.filter(l => String(l.acesso || "").toLowerCase() === emailModelo);
+  if (!modelos.length) return;
+
+  $("btnCopiarPastas").disabled = true;
+  try {
+    let ordem = listaLinks.reduce((m, l) => Math.max(m, Number(l.ordem) || 0), 0);
+    const novos = modelos.map(m => ({
+      escola_id: escolaId,
+      titulo: m.titulo,
+      url: m.url || "",
+      categoria: m.categoria || "formularios",
+      acesso: emailSelecionado,
+      icone: m.icone || "pasta",
+      ordem: ++ordem
+    }));
+
+    const { error } = await sb.from("links_intranet").insert(novos);
+    if (error) throw new Error(tratarErroRls(error, "links_intranet"));
+
+    await carregarDados();
+    mostrarStatus(`${novos.length} pasta(s) copiada(s)! Atualize os links se necessário.`, "ok");
+  } catch (err) {
+    mostrarStatus(err.message, "err");
+  } finally {
+    $("btnCopiarPastas").disabled = false;
+  }
+};
+
+/* ================================================================
+   MODO 2: MAPA POR SALA / TURMA
+   ================================================================ */
+function renderizarListaTurmas() {
+  const mapaP = mapaPerfisPorEmail();
+  const turmas = obterCatalogoTurmas();
+  const q = $("filtroBuscaTurma").value.trim().toLowerCase();
+  const qNorm = normalizarChave(q);
+  const modoVagas = $("filtroVagasTurma").value;
+
+  const enriquecidas = turmas.map(t => {
+    const linhas = listaAtribuicoes.filter(a => a.turma_chave === t.chave);
+    let vagas = 0;
+    let inativos = 0;
+    linhas.forEach(a => {
+      const st = ehVagaOuInativo(a, mapaP);
+      if (st === "vaga") vagas++;
+      else if (st === "inativo") inativos++;
+    });
+    return { ...t, total: linhas.length, vagas, inativos, pendentes: vagas + inativos, linhas };
+  });
+
+  const filtradas = enriquecidas.filter(t => {
+    if (modoVagas === "PENDENTES" && t.pendentes === 0) return false;
+    if (modoVagas === "COMPLETAS" && t.pendentes > 0) return false;
+    if (q) {
+      const texto = `${t.nome} ${t.linhas.map(a => `${a.disc_nome || ""} ${nomeProfessor(a.professor_email)} ${a.professor_email || ""}`).join(" ")}`.toLowerCase();
+      if (!texto.includes(q) && !(qNorm && normalizarChave(texto).includes(qNorm))) return false;
+    }
+    return true;
+  });
+
+  $("cntTurmasFiltradas").textContent = filtradas.length;
+
+  if (!filtradas.length) {
+    $("listaTurmas").innerHTML = '<div class="empty-state">Nenhuma turma encontrada com esse filtro.</div>';
+    return;
+  }
+
+  $("listaTurmas").innerHTML = filtradas.map(t => {
+    const sel = t.chave === turmaSelecionada;
+    const sigla = t.nome.match(/\d+/) ? (t.nome.match(/\d+°?\s*(?:ano|série)?\s*[A-Z]?/i)?.[0] || t.nome.slice(0, 3)).replace(/ano/i, "").trim().slice(0, 4) : t.nome.slice(0, 3).toUpperCase();
+
+    return `
+      <div class="prof-card ${sel ? "selected" : ""}" data-turma-item="${esc(t.chave)}">
+        <div class="avatar" style="font-size:0.78rem">${esc(sigla)}</div>
+        <div class="prof-body">
+          <div class="prof-top">
+            <span class="prof-name">${esc(t.nome)}</span>
+          </div>
+          <div class="prof-top" style="margin-top:4px">
+            <span class="tag blue">${t.total} ${t.total === 1 ? "disc." : "discs."}</span>
+            ${t.pendentes === 0
+              ? '<span class="tag ok">Completa</span>'
+              : `${t.vagas > 0 ? `<span class="tag warn">${t.vagas} ${t.vagas === 1 ? "vaga" : "vagas"}</span>` : ""}
+                 ${t.inativos > 0 ? `<span class="tag off">${t.inativos} prof. inativo</span>` : ""}`}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+$("listaTurmas").addEventListener("click", e => {
+  const card = e.target.closest(".prof-card[data-turma-item]");
+  if (!card) return;
+  turmaSelecionada = card.dataset.turmaItem;
+  renderizarListaTurmas();
+  renderizarDetalheTurma();
+});
+$("filtroBuscaTurma").oninput = renderizarListaTurmas;
+$("filtroVagasTurma").onchange = renderizarListaTurmas;
+
+function montarOpcoesSelectProfessor(emailAtual) {
+  const atualNorm = String(emailAtual || "").toLowerCase();
+  const ativos = listaPerfis.filter(u => u.ativo);
+  const profsAtivos = ativos.filter(u => String(u.papel || "").toLowerCase() === "professor");
+  const outrosAtivos = ativos.filter(u => String(u.papel || "").toLowerCase() !== "professor");
+
+  let html = '<option value="">— Sem professor (Vaga) —</option>';
+
+  if (atualNorm) {
+    const pAtual = listaPerfis.find(u => String(u.email || "").toLowerCase() === atualNorm);
+    if (!pAtual) {
+      html += `<option value="${esc(atualNorm)}" selected>${esc(atualNorm)} (Fora de perfis)</option>`;
+    } else if (!pAtual.ativo) {
+      html += `<option value="${esc(atualNorm)}" selected>${esc(pAtual.nome || atualNorm)} (Inativo)</option>`;
+    }
+  }
+
+  if (profsAtivos.length) {
+    html += '<optgroup label="Professores ativos">';
+    profsAtivos.forEach(u => {
+      const em = String(u.email || "").toLowerCase();
+      html += `<option value="${esc(em)}" ${em === atualNorm ? "selected" : ""}>${esc(u.nome || em)}</option>`;
+    });
+    html += '</optgroup>';
+  }
+
+  if (outrosAtivos.length) {
+    html += '<optgroup label="Gestão / Outros ativos">';
+    outrosAtivos.forEach(u => {
+      const em = String(u.email || "").toLowerCase();
+      const cargo = NOMES_PAPEL[String(u.papel || "").toLowerCase()] || u.papel;
+      html += `<option value="${esc(em)}" ${em === atualNorm ? "selected" : ""}>${esc(u.nome || em)} (${esc(cargo)})</option>`;
+    });
+    html += '</optgroup>';
+  }
+
+  return html;
+}
+
+function renderizarDetalheTurma() {
+  const temTurma = Boolean(turmaSelecionada);
+  $("turmaVaziaMsg").hidden = temTurma;
+  $("turmaDetalheConteudo").hidden = !temTurma;
+  if (!temTurma) return;
+
+  const mapaP = mapaPerfisPorEmail();
+  const linhas = listaAtribuicoes
+    .filter(a => a.turma_chave === turmaSelecionada)
+    .sort((a, b) => (a.disc_nome || a.disc_chave).localeCompare(b.disc_nome || b.disc_chave, "pt-BR"));
+
+  if (!linhas.length) {
+    $("turmaVaziaMsg").hidden = false;
+    $("turmaDetalheConteudo").hidden = true;
+    return;
+  }
+
+  const turmaNome = linhas[0].turma_nome || turmaSelecionada;
+  const vagas = linhas.filter(a => ehVagaOuInativo(a, mapaP) === "vaga").length;
+  const inativos = linhas.filter(a => ehVagaOuInativo(a, mapaP) === "inativo").length;
+
+  $("turmaDetalheNome").textContent = turmaNome;
+  $("turmaDetalheResumo").textContent = `${linhas.length} disciplina(s) · ${linhas.length - vagas - inativos} atribuída(s) · ${vagas} vaga(s)${inativos ? ` · ${inativos} com prof. inativo` : ""}`;
+
+  $("listaDiscsDaTurma").innerHTML = linhas.map(a => {
+    const st = ehVagaOuInativo(a, mapaP);
+    const cls = st === "vaga" ? "vaga" : (st === "inativo" ? "inativo-prof" : "");
+    return `
+      <div class="turma-disc-row ${cls}" data-row-disc="${esc(a.disc_chave)}">
+        <div class="disc-label">
+          <strong>${esc(a.disc_nome || a.disc_chave)}</strong>
+          <small>
+            ${st === "vaga" ? '<span class="tag warn">Vaga</span>' : ""}
+            ${st === "inativo" ? '<span class="tag off">Prof. inativo</span>' : ""}
+            <span class="saved-flash" data-flash="${esc(a.disc_chave)}" hidden>✓ Salvo</span>
+          </small>
+        </div>
+        <select class="select"
+          data-sel-prof-turma="${esc(a.turma_chave)}"
+          data-sel-prof-disc="${esc(a.disc_chave)}"
+          aria-label="Professor de ${esc(a.disc_nome || a.disc_chave)}">
+          ${montarOpcoesSelectProfessor(a.professor_email)}
+        </select>
+        <button type="button" class="btn btn-danger-soft btn-xs"
+          data-action="excluir-disc-turma"
+          data-turma-chave="${esc(a.turma_chave)}"
+          data-turma-nome="${esc(turmaNome)}"
+          data-disc-chave="${esc(a.disc_chave)}"
+          data-disc-nome="${esc(a.disc_nome || a.disc_chave)}"
+          title="Remover disciplina desta turma">×</button>
+      </div>
+    `;
+  }).join("");
+
+  const discsExistentesNaTurma = new Set(linhas.map(l => l.disc_chave));
+  const todasDiscs = obterCatalogoDisciplinas();
+  const disponiveis = todasDiscs.filter(d => !discsExistentesNaTurma.has(d.chave));
+
+  const selNovaDisc = $("selNovaDiscTurma");
+  selNovaDisc.innerHTML =
+    '<option value="">— Selecione uma disciplina —</option>' +
+    disponiveis.map(d => `<option value="${esc(d.chave)}" data-nome="${esc(d.nome)}">${esc(d.nome)}</option>`).join("") +
+    `<option value="${NOVA_OPCAO}">+ Digitar nova disciplina...</option>`;
+  $("inpNovaDiscTurmaTexto").hidden = true;
+  $("inpNovaDiscTurmaTexto").value = "";
+
+  $("selNovoProfTurma").innerHTML = montarOpcoesSelectProfessor("");
+}
+
+/* Troca imediata de professor na linha da turma */
+$("listaDiscsDaTurma").addEventListener("change", async e => {
+  const sel = e.target.closest("select[data-sel-prof-turma]");
+  if (!sel) return;
+  const tChave = sel.dataset.selProfTurma;
+  const dChave = sel.dataset.selProfDisc;
+  const novoEmail = sel.value || null;
+
+  sel.disabled = true;
+  try {
+    const { data, error } = await sb
+      .from("atribuicoes")
+      .update({ professor_email: novoEmail })
+      .eq("escola_id", escolaId)
+      .eq("turma_chave", tChave)
+      .eq("disc_chave", dChave)
+      .select();
+
+    if (error) throw new Error(tratarErroRls(error, "atribuicoes"));
+    if (!data || !data.length) throw new Error("O Supabase bloqueou a alteração em atribuicoes (verifique RLS).");
+
+    await carregarDados();
+    const flash = $("listaDiscsDaTurma").querySelector(`[data-flash="${CSS.escape(dChave)}"]`);
+    if (flash) {
+      flash.hidden = false;
+      setTimeout(() => { flash.hidden = true; }, 2200);
+    }
+  } catch (err) {
+    mostrarStatus(err.message, "err");
+    await carregarDados();
+  } finally {
+    sel.disabled = false;
+  }
+});
+
+$("listaDiscsDaTurma").addEventListener("click", e => {
+  const btn = e.target.closest('button[data-action="excluir-disc-turma"]');
+  if (!btn) return;
+  abrirModalRemoverAtrib({
+    turma_chave: btn.dataset.turmaChave,
+    turma_nome: btn.dataset.turmaNome,
+    disc_chave: btn.dataset.discChave,
+    disc_nome: btn.dataset.discNome
+  });
+});
+
+$("selNovaDiscTurma").onchange = () => {
+  const ehNova = $("selNovaDiscTurma").value === NOVA_OPCAO;
+  $("inpNovaDiscTurmaTexto").hidden = !ehNova;
+  if (ehNova) $("inpNovaDiscTurmaTexto").focus();
+};
+
+$("btnAddDiscNaTurma").onclick = async () => {
+  if (!turmaSelecionada) return;
+  const sel = $("selNovaDiscTurma");
+  let dChave = "";
+  let dNome = "";
+
+  if (sel.value === NOVA_OPCAO) {
+    dNome = $("inpNovaDiscTurmaTexto").value.trim().toUpperCase();
+    dChave = normalizarChave(dNome);
+  } else if (sel.value) {
+    dChave = sel.value;
+    dNome = sel.selectedOptions[0]?.dataset.nome || sel.value;
+  }
+
+  if (!dChave || !dNome) {
+    mostrarStatus("Selecione ou digite o nome da disciplina.", "err");
+    return;
+  }
+
+  const refTurma = listaAtribuicoes.find(a => a.turma_chave === turmaSelecionada);
+  const tNome = refTurma ? refTurma.turma_nome : turmaSelecionada;
+  const profEmail = $("selNovoProfTurma").value || null;
+
+  $("btnAddDiscNaTurma").disabled = true;
+  try {
+    const { data, error } = await upsertAtribuicoes([{
+      turma_chave: turmaSelecionada,
+      turma_nome: tNome,
+      disc_chave: dChave,
+      disc_nome: dNome,
+      professor_email: profEmail
+    }]);
+
+    if (error) throw new Error(tratarErroRls(error, "atribuicoes"));
+    if (!data || !data.length) throw new Error("O Supabase bloqueou a inclusão em atribuicoes (verifique RLS).");
+
+    await carregarDados();
+    mostrarStatus(`Disciplina ${dNome} adicionada em ${tNome}!`, "ok");
+  } catch (err) {
+    mostrarStatus(err.message, "err");
+  } finally {
+    $("btnAddDiscNaTurma").disabled = false;
+  }
+};
+
+/* Modal: Criar nova turma */
+$("btnNovaTurma").onclick = () => {
+  const turmas = obterCatalogoTurmas();
+  $("inpNomeNovaTurma").value = "";
+  $("inpPrimeiraDiscNovaTurma").value = "";
+  $("selTurmaModeloNova").innerHTML =
+    turmas.map(t => {
+      const qtd = listaAtribuicoes.filter(a => a.turma_chave === t.chave).length;
+      return `<option value="${esc(t.chave)}">${esc(t.nome)} (${qtd} disciplinas)</option>`;
+    }).join("") +
+    `<option value="">Não copiar — informar 1ª disciplina manualmente</option>`;
+  $("boxDiscUnicaNovaTurma").hidden = Boolean($("selTurmaModeloNova").value);
+  $("dlgNovaTurma").showModal();
+  $("inpNomeNovaTurma").focus();
+};
+
+$("selTurmaModeloNova").onchange = () => {
+  $("boxDiscUnicaNovaTurma").hidden = Boolean($("selTurmaModeloNova").value);
+};
+$("dlgNovaTurmaCancelar").onclick = () => $("dlgNovaTurma").close();
+
+$("dlgNovaTurmaSalvar").onclick = async () => {
+  const nome = $("inpNomeNovaTurma").value.trim();
+  const chave = normalizarChave(nome);
+  if (!nome || !chave) {
+    mostrarStatus("Informe o nome da nova turma.", "err");
+    return;
+  }
+
+  const modelo = $("selTurmaModeloNova").value;
+  let novosRegistros = [];
+
+  if (modelo) {
+    const base = listaAtribuicoes.filter(a => a.turma_chave === modelo);
+    novosRegistros = base.map(b => ({
+      turma_chave: chave,
+      turma_nome: nome,
+      disc_chave: b.disc_chave,
+      disc_nome: b.disc_nome,
+      professor_email: null
+    }));
+  } else {
+    const dNome = $("inpPrimeiraDiscNovaTurma").value.trim().toUpperCase();
+    const dChave = normalizarChave(dNome);
+    if (!dNome || !dChave) {
+      mostrarStatus("Informe a primeira disciplina da nova turma ou escolha uma turma modelo.", "err");
+      return;
+    }
+    novosRegistros = [{
+      turma_chave: chave,
+      turma_nome: nome,
+      disc_chave: dChave,
+      disc_nome: dNome,
+      professor_email: null
+    }];
+  }
+
+  $("dlgNovaTurmaSalvar").disabled = true;
+  try {
+    const { data, error } = await upsertAtribuicoes(novosRegistros);
+
+    if (error) throw new Error(tratarErroRls(error, "atribuicoes"));
+    if (!data || !data.length) throw new Error("O Supabase bloqueou a criação da turma em atribuicoes (verifique RLS).");
+
+    $("dlgNovaTurma").close();
+    turmaSelecionada = chave;
+    await carregarDados();
+    mostrarStatus(`Turma "${nome}" criada com ${novosRegistros.length} disciplina(s)!`, "ok");
+  } catch (err) {
+    $("dlgNovaTurma").close();
+    mostrarStatus(err.message, "err");
+  } finally {
+    $("dlgNovaTurmaSalvar").disabled = false;
+  }
+};
+
+/* Modal: Copiar grade de outra turma para a turma atual */
+$("btnCopiarGradeTurma").onclick = () => {
+  if (!turmaSelecionada) return;
+  const outras = obterCatalogoTurmas().filter(t => t.chave !== turmaSelecionada);
+  if (!outras.length) {
+    mostrarStatus("Não há outra turma cadastrada para usar como modelo.", "err");
+    return;
+  }
+  const ref = listaAtribuicoes.find(a => a.turma_chave === turmaSelecionada);
+  $("dlgCopiarGradeDesc").innerHTML = `Copiar disciplinas que ainda não existem em <b>${esc(ref?.turma_nome || turmaSelecionada)}</b> (as já existentes não serão alteradas):`;
+  $("selTurmaOrigemGrade").innerHTML = outras.map(t => {
+    const qtd = listaAtribuicoes.filter(a => a.turma_chave === t.chave).length;
+    return `<option value="${esc(t.chave)}">${esc(t.nome)} (${qtd} disciplinas)</option>`;
+  }).join("");
+  $("dlgCopiarGrade").showModal();
+};
+$("dlgCopiarGradeCancelar").onclick = () => $("dlgCopiarGrade").close();
+$("dlgCopiarGradeConfirmar").onclick = async () => {
+  if (!turmaSelecionada) return;
+  const origem = $("selTurmaOrigemGrade").value;
+  if (!origem) return;
+
+  const existentes = new Set(listaAtribuicoes.filter(a => a.turma_chave === turmaSelecionada).map(a => a.disc_chave));
+  const refAtual = listaAtribuicoes.find(a => a.turma_chave === turmaSelecionada);
+  const tNome = refAtual?.turma_nome || turmaSelecionada;
+
+  const faltantes = listaAtribuicoes
+    .filter(a => a.turma_chave === origem && !existentes.has(a.disc_chave))
+    .map(a => ({
+      escola_id: escolaId,
+      turma_chave: turmaSelecionada,
+      turma_nome: tNome,
+      disc_chave: a.disc_chave,
+      disc_nome: a.disc_nome,
+      professor_email: null
+    }));
+
+  if (!faltantes.length) {
+    $("dlgCopiarGrade").close();
+    mostrarStatus("Esta turma já possui todas as disciplinas da turma modelo.", "warn");
+    return;
+  }
+
+  $("dlgCopiarGradeConfirmar").disabled = true;
+  try {
+    const { data, error } = await sb.from("atribuicoes").insert(faltantes).select();
+    if (error) throw new Error(tratarErroRls(error, "atribuicoes"));
+    if (!data || !data.length) throw new Error("O Supabase bloqueou a gravação em atribuicoes (verifique RLS).");
+
+    $("dlgCopiarGrade").close();
+    await carregarDados();
+    mostrarStatus(`${faltantes.length} disciplina(s) adicionada(s) em ${tNome}!`, "ok");
+  } catch (err) {
+    $("dlgCopiarGrade").close();
+    mostrarStatus(err.message, "err");
+  } finally {
+    $("dlgCopiarGradeConfirmar").disabled = false;
+  }
+};
+
+/* ================================================================
+   EXPORTAR CSV (COMPATÍVEL COM GOOGLE SHEETS / EXCEL)
+   ================================================================ */
+$("btnExportarCsv").onclick = () => {
+  if (!listaAtribuicoes.length) {
+    mostrarStatus("Não há atribuições carregadas para exportar.", "warn");
+    return;
+  }
+  const mapaP = mapaPerfisPorEmail();
+  const csvEsc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+
+  const cabecalho = ["Turma", "Disciplina", "Professor", "E-mail", "Status", "Turma_Chave", "Disc_Chave"];
+  const linhas = listaAtribuicoes.map(a => {
+    const em = String(a.professor_email || "").toLowerCase();
+    const p = em ? mapaP.get(em) : null;
+    const st = !em ? "Vaga" : (!p ? "Fora de perfis" : (p.ativo ? "Ativo" : "Inativo"));
+    return [
+      a.turma_nome || a.turma_chave,
+      a.disc_nome || a.disc_chave,
+      p ? (p.nome || em) : (em || "Sem professor"),
+      em,
+      st,
+      a.turma_chave,
+      a.disc_chave
+    ].map(csvEsc).join(",");
+  });
+
+  const siglaArq = (escolaObj?.sigla || "escola").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const conteudo = "\uFEFF" + [cabecalho.map(csvEsc).join(","), ...linhas].join("\r\n");
+  const blob = new Blob([conteudo], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `atribuicoes-${siglaArq}-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  mostrarStatus("Arquivo CSV exportado! Você pode importar direto no Google Sheets.", "ok");
+};
+
+iniciar();
+</script>
+</body>
+</html>

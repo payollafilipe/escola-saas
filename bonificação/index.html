@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Metas SARESP 2026 · Intranet Escolar</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Intranet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/tema-escola.js"></script>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --bg-mesh-1: rgba(37, 99, 235, 0.11);
+      --bg-mesh-2: rgba(14, 165, 233, 0.09);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --card-hover: #ffffff;
+      --line: rgba(15, 23, 42, 0.09);
+      --line-strong: rgba(15, 23, 42, 0.16);
+      --ink: #0f172a;
+      --muted: #52627a;
+      --b900: #06142e;
+      --b800: #0b2956;
+      --b700: #114488;
+      --b600: #1659b5;
+      --b500: #2b7de9;
+      --b100: #e0edff;
+      --b50: #f2f7ff;
+      --blue-primary: #1456b8;
+      --blue-light: #edf4ff;
+      --blue-border: #c5dafc;
+      --on-primary: #ffffff;
+
+      /* Cores dos 4 status de meta */
+      --st-diamante: #0284c7;
+      --st-diamante-bg: #e0f2fe;
+      --st-diamante-bd: #bae6fd;
+
+      --st-ouro: #b45309;
+      --st-ouro-bg: #fffbeb;
+      --st-ouro-bd: #fde68a;
+
+      --st-base: #15803d;
+      --st-base-bg: #f0fdf4;
+      --st-base-bd: #bbf7d0;
+
+      --st-abaixo: #dc2626;
+      --st-abaixo-bg: #fef2f2;
+      --st-abaixo-bd: #fecaca;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 40px -10px rgba(11, 41, 86, 0.16);
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --text: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #070d18;
+      --bg-mesh-1: rgba(56, 189, 248, 0.12);
+      --bg-mesh-2: rgba(59, 130, 246, 0.12);
+      --card: rgba(15, 25, 44, 0.88);
+      --card-solid: #0f192c;
+      --card-hover: #14223b;
+      --line: rgba(148, 163, 184, 0.14);
+      --line-strong: rgba(148, 163, 184, 0.26);
+      --ink: #eef4fc;
+      --muted: #93a7c2;
+      --blue-primary: #60a5fa;
+      --blue-light: rgba(30, 58, 138, 0.32);
+      --blue-border: rgba(96, 165, 250, 0.34);
+      --on-primary: #06142e;
+
+      --st-diamante: #38bdf8;
+      --st-diamante-bg: rgba(2, 132, 199, 0.22);
+      --st-diamante-bd: rgba(56, 189, 248, 0.38);
+
+      --st-ouro: #fbbf24;
+      --st-ouro-bg: rgba(217, 119, 6, 0.20);
+      --st-ouro-bd: rgba(251, 191, 36, 0.36);
+
+      --st-base: #4ade80;
+      --st-base-bg: rgba(21, 128, 61, 0.22);
+      --st-base-bd: rgba(74, 222, 128, 0.36);
+
+      --st-abaixo: #f87171;
+      --st-abaixo-bg: rgba(220, 38, 38, 0.18);
+      --st-abaixo-bd: rgba(248, 113, 113, 0.35);
+
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(900px 500px at 85% -10%, color-mix(in srgb, var(--b500) 14%, transparent), transparent 60%),
+        radial-gradient(700px 420px at -10% 10%, color-mix(in srgb, var(--blue-primary) 11%, transparent), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    [hidden] { display: none !important; }
+
+    .wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+      display: grid;
+      gap: 18px;
+    }
+
+    /* Topbar padrão Intranet */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      margin: 0 -20px;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand small {
+      display: block;
+      font-family: var(--text);
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0;
+      margin-top: -2px;
+    }
+
+    .voltar {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: 0.18s var(--ease);
+    }
+    .voltar:hover { border-color: var(--blue-primary); color: var(--blue-primary); transform: translateX(-2px); }
+    .voltar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .brand-mark {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--b800), var(--b500));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: -0.02em;
+      box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--blue-primary) 45%, transparent);
+    }
+    .brand-mark.tem-logo {
+      width: 40px;
+      padding: 0;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Botões padrão Intranet */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      font-family: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s var(--ease);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--blue-primary); color: var(--blue-primary); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; transform: none; }
+    .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    .btn-primary {
+      background: var(--blue-primary);
+      border-color: var(--blue-primary);
+      color: var(--on-primary);
+      box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--blue-primary) 45%, transparent);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.07); color: var(--on-primary); border-color: var(--blue-primary); }
+
+    .btn-soft {
+      background: var(--blue-light);
+      border-color: var(--blue-border);
+      color: var(--blue-primary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      cursor: pointer;
+      transition: 0.18s var(--ease);
+    }
+    .icon-btn:hover { border-color: var(--blue-primary); color: var(--blue-primary); }
+    .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Painéis */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Tela de carregamento / autenticação / erro */
+    .gate-card {
+      max-width: 500px;
+      margin: 38px auto;
+      padding: 28px 26px;
+      text-align: center;
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+    }
+    .gate-card h2 {
+      font-family: var(--display);
+      margin: 0;
+      font-size: 1.24rem;
+    }
+    .gate-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--blue-border);
+      border-top-color: var(--blue-primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Faixa de contexto */
+    .context-banner {
+      border: 1px solid var(--blue-border);
+      background: color-mix(in srgb, var(--blue-light) 55%, var(--card-solid));
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .context-info { display: flex; align-items: center; gap: 14px; min-width: 240px; flex: 1; }
+    .context-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--card-solid);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .context-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .context-title { font-family: var(--display); font-weight: 700; font-size: 0.98rem; margin: 0; }
+    .context-meta { font-size: 0.82rem; color: var(--muted); margin: 2px 0 0; }
+    .context-meta strong { color: var(--ink); font-weight: 600; }
+    .context-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .sync-pill.local { color: var(--blue-primary); background: var(--blue-light); border-color: var(--blue-border); }
+    .sync-pill.synced { color: var(--st-base); background: var(--st-base-bg); border-color: var(--st-base-bd); }
+
+    /* Abas */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      padding: 4px;
+      border-radius: 13px;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--text);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 8px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.18s var(--ease);
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      background: var(--blue-primary);
+      color: var(--on-primary);
+      box-shadow: 0 3px 10px -3px color-mix(in srgb, var(--blue-primary) 45%, transparent);
+    }
+    .tab-count {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .tab-btn.active .tab-count { background: rgba(255, 255, 255, 0.22); color: inherit; }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Barra de Filtros */
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(162px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .kbd-hint {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      padding: 0 5px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .input, .select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      font-family: var(--text);
+      font-size: 0.87rem;
+      font-weight: 500;
+      outline: none;
+      transition: 0.16s var(--ease);
+    }
+    .input:focus, .select:focus {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-primary) 16%, transparent);
+    }
+    .select.is-filtered, .input.is-filtered {
+      border-color: var(--blue-primary);
+      background: color-mix(in srgb, var(--blue-light) 40%, var(--card-solid));
+    }
+
+    .search-wrap { position: relative; display: flex; align-items: center; }
+    .search-wrap .search-ico {
+      position: absolute;
+      left: 11px;
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      pointer-events: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .search-wrap .input { padding-left: 33px; padding-right: 32px; }
+    .search-wrap input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 999px;
+      background: var(--line);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: 0.15s var(--ease);
+    }
+    .search-clear:hover { background: var(--blue-light); color: var(--blue-primary); }
+    .search-clear svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+
+    .active-filters-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.81rem;
+    }
+    .filter-summary {
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-summary strong { color: var(--ink); font-family: var(--mono); }
+    .active-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; justify-content: flex-end; }
+    .filter-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--blue-border);
+      background: var(--blue-light);
+      color: var(--blue-primary);
+      font-family: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s var(--ease);
+    }
+    .filter-chip:hover {
+      border-color: var(--blue-primary);
+      background: var(--blue-primary);
+      color: var(--on-primary);
+    }
+    .filter-chip .chip-x { font-size: 0.9rem; line-height: 1; opacity: 0.8; }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (max-width: 920px) { .kpi-grid, .kpi-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .kpi-grid, .kpi-grid.cols-3 { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .kpi-value { font-family: var(--display); font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .kpi-sub { font-size: 0.79rem; color: var(--muted); }
+    .meta-bars { display: grid; gap: 5px; margin-top: 4px; }
+    .meta-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; color: var(--muted); gap: 8px; }
+    .meta-track { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; flex: 1; }
+    .meta-fill { height: 100%; border-radius: 99px; transition: width 0.35s var(--ease); }
+
+    /* Cards clicáveis dos 4 status de meta */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 920px) { .levels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .levels-grid { grid-template-columns: 1fr; } }
+
+    .level-card {
+      border-radius: 15px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: var(--card-solid);
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+    .level-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .level-card.selected { box-shadow: 0 0 0 2px currentColor; }
+    .level-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: currentColor;
+    }
+    .level-card.diamante { color: var(--st-diamante); border-color: var(--st-diamante-bd); background: var(--st-diamante-bg); }
+    .level-card.ouro     { color: var(--st-ouro);     border-color: var(--st-ouro-bd);     background: var(--st-ouro-bg); }
+    .level-card.base     { color: var(--st-base);     border-color: var(--st-base-bd);     background: var(--st-base-bg); }
+    .level-card.abaixo   { color: var(--st-abaixo);   border-color: var(--st-abaixo-bd);   background: var(--st-abaixo-bg); }
+
+    .level-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .level-name { font-family: var(--display); font-weight: 700; font-size: 0.96rem; }
+    .level-range { font-family: var(--mono); font-size: 0.72rem; opacity: 0.88; font-weight: 700; }
+    .level-nums { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; color: var(--ink); }
+    .level-count { font-family: var(--display); font-size: 1.65rem; font-weight: 800; line-height: 1; }
+    .level-pct { font-family: var(--mono); font-size: 0.85rem; font-weight: 700; opacity: 0.8; }
+    .level-bar { height: 5px; border-radius: 99px; background: rgba(15, 23, 42, 0.1); margin-top: 10px; overflow: hidden; }
+    .level-bar > span { display: block; height: 100%; background: currentColor; border-radius: 99px; transition: width 0.35s var(--ease); }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+    .badge.diamante { color: var(--st-diamante); background: var(--st-diamante-bg); border-color: var(--st-diamante-bd); }
+    .badge.ouro     { color: var(--st-ouro);     background: var(--st-ouro-bg);     border-color: var(--st-ouro-bd); }
+    .badge.base     { color: var(--st-base);     background: var(--st-base-bg);     border-color: var(--st-base-bd); }
+    .badge.abaixo   { color: var(--st-abaixo);   background: var(--st-abaixo-bg);   border-color: var(--st-abaixo-bd); }
+    .badge.neutral  { color: var(--muted);       background: var(--line); }
+
+    .turma-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--blue-light);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+    }
+
+    .score-num { font-family: var(--mono); font-weight: 700; font-size: 0.85rem; }
+
+    .base-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      background: color-mix(in srgb, var(--bg) 65%, var(--card-solid));
+      white-space: nowrap;
+    }
+    .base-pill.disc {
+      color: var(--blue-primary);
+      background: var(--blue-light);
+      border-color: var(--blue-border);
+    }
+
+    /* Cabeçalho de seção */
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .chart-head h3 { font-family: var(--display); margin: 0; font-size: 1.04rem; }
+    .chart-head span { font-size: 0.79rem; color: var(--muted); }
+
+    /* Cards expansíveis de Professores */
+    .prof-list { display: grid; gap: 12px; }
+
+    .prof-print-banner {
+      display: none;
+    }
+
+    .prof-card {
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+    }
+    .prof-card:hover { border-color: var(--blue-border); box-shadow: var(--shadow); }
+    .prof-card.open { border-color: var(--blue-primary); box-shadow: var(--shadow); }
+
+    .prof-head {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .prof-head:hover { background: color-mix(in srgb, var(--blue-light) 35%, transparent); }
+
+    .prof-id { display: flex; align-items: center; gap: 12px; min-width: 240px; flex: 1; }
+    .prof-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-primary);
+      display: grid;
+      place-items: center;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .prof-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .prof-name { font-family: var(--display); font-weight: 700; font-size: 1.02rem; }
+    .prof-login { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .prof-meta { font-size: 0.79rem; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .prof-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .prof-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .prof-bar-wrap {
+      width: 108px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+      display: flex;
+      flex-shrink: 0;
+    }
+    .prof-bar-seg { height: 100%; }
+    .prof-bar-seg.diamante { background: var(--st-diamante); }
+    .prof-bar-seg.ouro     { background: var(--st-ouro); }
+    .prof-bar-seg.base     { background: var(--st-base); }
+    .prof-bar-seg.abaixo   { background: var(--st-abaixo); }
+
+    .prof-chev {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 55%, var(--card-solid));
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s var(--ease), color 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .prof-card.open .prof-chev { transform: rotate(180deg); color: var(--blue-primary); border-color: var(--blue-border); }
+    .prof-chev svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+
+    .prof-body {
+      border-top: 1px solid var(--line);
+      padding: 0 18px 16px;
+      background: color-mix(in srgb, var(--bg) 35%, var(--card-solid));
+    }
+    .prof-body .table-wrap { margin-top: 14px; }
+    .prof-foot-note {
+      margin: 10px 2px 0;
+      font-size: 0.77rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Tabelas */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card-solid);
+      position: relative;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--bg) 70%, var(--card-solid));
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      white-space: nowrap;
+    }
+    th.center, td.center { text-align: center; }
+    th.right, td.right { text-align: right; }
+    tbody tr { transition: background 0.14s ease; }
+    tbody tr:hover { background: color-mix(in srgb, var(--blue-light) 45%, transparent); }
+    tbody tr:last-child td { border-bottom: none; }
+    tfoot td { background: var(--blue-light); font-weight: 700; border-top: 2px solid var(--blue-border); }
+
+    tr.serie-summary-row td {
+      background: color-mix(in srgb, var(--bg) 78%, var(--card-solid));
+      font-weight: 700;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    th.sortable { cursor: pointer; user-select: none; white-space: nowrap; transition: color 0.15s var(--ease); }
+    th.sortable:hover, th.sortable:focus-visible { color: var(--blue-primary); outline: none; }
+    th.sortable .sort-ico { font-style: normal; font-size: 0.72em; margin-left: 5px; opacity: 0.35; }
+    th.sortable .sort-ico.on { opacity: 1; color: var(--blue-primary); }
+    th.sortable:hover .sort-ico { opacity: 0.8; }
+
+    /* Célula de mapa de calor */
+    td.heat { font-family: var(--mono); font-weight: 700; }
+    td.heat.diamante { background: var(--st-diamante-bg); color: var(--st-diamante); }
+    td.heat.ouro     { background: var(--st-ouro-bg);     color: var(--st-ouro); }
+    td.heat.base     { background: var(--st-base-bg);     color: var(--st-base); }
+    td.heat.abaixo   { background: var(--st-abaixo-bg);   color: var(--st-abaixo); }
+    td.heat .heat-sub {
+      display: block;
+      font-family: var(--text);
+      font-size: 0.65rem;
+      font-weight: 600;
+      opacity: 0.86;
+      margin-top: 1px;
+    }
+
+    .disc-cell { display: flex; flex-direction: column; gap: 3px; }
+    .disc-title { font-weight: 600; color: var(--ink); }
+    .gap-text { font-family: var(--mono); font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
+    .gap-text.ok { color: var(--st-diamante); }
+    .gap-text.ouro { color: var(--st-ouro); }
+    .gap-text.warn { color: var(--st-abaixo); }
+    .gap-text.mid { color: var(--st-base); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 20, 46, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal {
+      background: var(--card-solid);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      gap: 14px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+    .modal-head h3 { font-family: var(--display); margin: 0; font-size: 1.18rem; }
+    .rule-item {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--bg) 60%, var(--card-solid));
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+    }
+    .rule-item strong { color: var(--ink); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 120;
+      background: var(--b900);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 420px;
+      animation: slideUp 0.25s var(--ease);
+    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .prof-bar-wrap { display: none; }
+      .prof-head { padding: 13px 14px; }
+      .prof-body { padding: 0 12px 12px; }
+    }
+
+    /* Espelha exatamente o layout compacto de @media print para medir altura e aplicar autoajuste */
+    body.is-printing-measure .prof-list { display: block !important; width: 190mm !important; }
+    body.is-printing-measure .prof-print-banner {
+      display: flex !important;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    body.is-printing-measure .prof-card { display: block !important; }
+    body.is-printing-measure .prof-head { padding: 8px 12px !important; }
+    body.is-printing-measure .prof-avatar { width: 32px; height: 32px; font-size: 0.78rem; }
+    body.is-printing-measure .prof-name { font-size: 0.94rem; }
+    body.is-printing-measure .prof-meta { font-size: 0.72rem; }
+    body.is-printing-measure .prof-body { display: block !important; padding: 0 12px 9px !important; }
+    body.is-printing-measure .prof-body .table-wrap { margin-top: 6px !important; }
+    body.is-printing-measure .disc-cell {
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between;
+      gap: 6px !important;
+    }
+    body.is-printing-measure .base-pill { font-size: 0.58rem; padding: 0 5px; }
+    body.is-printing-measure table { font-size: 0.7rem; line-height: 1.25; }
+    body.is-printing-measure th, body.is-printing-measure td { padding: 3.5px 5px; }
+    body.is-printing-measure .turma-pill { font-size: 0.68rem; padding: 1px 6px; }
+    body.is-printing-measure .badge { font-size: 0.65rem; padding: 1.5px 7px; }
+    body.is-printing-measure .score-num { font-size: 0.74rem; }
+    body.is-printing-measure .gap-text { font-size: 0.68rem; }
+    body.is-printing-measure .prof-foot-note { font-size: 0.67rem; margin-top: 6px; }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm 10mm;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .topbar, .no-print, .toast, .prof-chev { display: none !important; }
+
+      body[data-print-tab="professores"] .context-banner,
+      body[data-print-tab="professores"] #kpiGrid {
+        display: none !important;
+      }
+
+      .wrap {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #appContent,
+      #tab-professores:not([hidden]),
+      .prof-list {
+        display: block !important;
+      }
+
+      .panel {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 14px;
+      }
+
+      .prof-print-banner {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        background: #f1f5f9 !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: #334155 !important;
+      }
+
+      .prof-card {
+        display: block !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 10px !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        break-after: page;
+        page-break-after: always;
+      }
+      .prof-card:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .prof-head { padding: 8px 12px !important; }
+      .prof-avatar { width: 32px; height: 32px; font-size: 0.78rem; }
+      .prof-name { font-size: 0.94rem; }
+      .prof-meta { font-size: 0.72rem; }
+
+      .prof-body, .prof-body[hidden] {
+        display: block !important;
+        padding: 0 12px 9px !important;
+        background: #fff !important;
+      }
+      .prof-body .table-wrap { margin-top: 6px !important; }
+
+      .disc-cell {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between;
+        gap: 6px !important;
+      }
+      .base-pill { font-size: 0.58rem; padding: 0 5px; }
+
+      .table-wrap { overflow: visible !important; border: none !important; }
+      table { font-size: 0.7rem; line-height: 1.25; }
+      th, td { padding: 3.5px 5px; position: static !important; }
+      .turma-pill { font-size: 0.68rem; padding: 1px 6px; }
+      .badge { font-size: 0.65rem; padding: 1.5px 7px; }
+      .score-num { font-size: 0.74rem; }
+      .gap-text { font-size: 0.68rem; }
+      .prof-foot-note { font-size: 0.67rem; margin-top: 6px; }
+    }
+  </style>
+</head>
+<body data-print-tab="professores">
+<main class="wrap">
+  <!-- TOPBAR PADRÃO INTRANET -->
+  <header class="topbar">
+    <div class="brand">
+      <a class="voltar" href="/" onclick="if(location.protocol==='file:'){this.href='index.html'}" aria-label="Voltar à intranet" title="Voltar à intranet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <span class="brand-mark" id="brandMark" aria-hidden="true">ESC</span>
+      <div>
+        Metas SARESP 2026
+        <small>Bonificação por Resultados · Metas Ouro e Diamante</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="btn btn-soft" id="btnExportarCsv" title="Baixar atribuições filtradas em CSV (Excel)" disabled>
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar CSV
+      </button>
+      <button type="button" class="btn" id="btnImprimir" title="Imprimir painel (1 página por professor)">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Imprimir
+      </button>
+      <button type="button" class="btn btn-ghost" id="btnRegras" title="Como funciona o cálculo das metas">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Regras
+      </button>
+      <button type="button" class="btn btn-ghost" id="btnTema" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">
+        <svg id="icoTema" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="txtTema">Escuro</span>
+      </button>
+      <div class="user-chip" id="sessaoPill" hidden>
+        <span id="sessaoNome"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnSair">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TELAS DE ESTADO (CARREGANDO / LOGIN / NEGADO / ERRO) -->
+  <section class="panel gate-card" id="gateCarregando">
+    <div class="spinner" aria-hidden="true"></div>
+    <h2>Carregando Metas SARESP…</h2>
+    <p>Sincronizando atribuições, grade horária e resultados da escola.</p>
+  </section>
+
+  <section class="panel gate-card" id="gateLogin" hidden>
+    <h2>Acesso restrito à Intranet Escolar</h2>
+    <p>Entre com sua conta institucional Google cadastrada na intranet para visualizar o acompanhamento das metas.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+      <button type="button" class="btn btn-primary" id="btnEntrarGoogle">Entrar com Google</button>
+      <a class="btn btn-ghost" href="/">Voltar à intranet</a>
+    </div>
+  </section>
+
+  <section class="panel gate-card" id="gateNegado" hidden>
+    <h2>E-mail não autorizado</h2>
+    <p><strong id="emailNegado"></strong> não está ativo na lista de usuários da intranet. Solicite a liberação à direção.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+      <button type="button" class="btn btn-ghost" id="btnSairNegado">Sair</button>
+      <a class="btn btn-ghost" href="/">Voltar à intranet</a>
+    </div>
+  </section>
+
+  <section class="panel gate-card" id="gateErro" hidden>
+    <h2>Não foi possível carregar o painel</h2>
+    <p id="gateErroMsg">Verifique se o script SQL das metas e da função RPC foi executado no Supabase.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+      <button type="button" class="btn btn-primary" id="btnTentarNovamente">Tentar novamente</button>
+      <a class="btn btn-ghost" href="/">Voltar à intranet</a>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div id="appContent" hidden style="display:grid;gap:18px;">
+    <!-- FAIXA DE CONTEXTO -->
+    <section class="context-banner">
+      <div class="context-info">
+        <div class="context-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div>
+          <div class="title-row">
+            <p class="context-title" id="contextTitle">Termômetro do 1º Bimestre 2026 vs. Metas SARESP</p>
+            <span class="sync-pill synced" id="contextPill">Supabase · Base SARESP 2025</span>
+          </div>
+          <p class="context-meta" id="contextMeta">
+            Escola: base <strong>7,2</strong> → Ouro <strong>7,6</strong> · Diamante <strong>7,9</strong> (SARESP: <strong>—</strong>) ·
+            Disciplinas do SARESP usam a nota da <strong>turma</strong> no SARESP; demais componentes usam a média da <strong>escola</strong>.
+          </p>
+        </div>
+      </div>
+      <div class="context-actions no-print" id="acoesExpandir">
+        <button type="button" class="btn btn-sm btn-soft" id="btnExpandirTodos">Expandir todos</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="btnRecolherTodos">Recolher todos</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="btnRecarregar" title="Atualizar dados do Supabase">Atualizar</button>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO + FILTROS -->
+    <section class="panel no-print" style="display:grid;gap:14px;">
+      <div class="nav-row">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tabBtnProf" data-tab="professores" role="tab">
+            <span id="lblTabProf">Professores</span> <span class="tab-count" id="cntProfTab">0</span>
+          </button>
+          <button type="button" class="tab-btn" id="tabBtnTurmas" data-tab="turmas" role="tab" hidden>
+            Turmas e Metas <span class="tab-count" id="cntTurmasTab">0</span>
+          </button>
+        </div>
+
+        <div class="legend-inline">
+          <span class="badge diamante">Diamante: ≥ meta Diamante</span>
+          <span class="badge ouro">Ouro: ≥ meta Ouro</span>
+          <span class="badge base">Na base: ≥ base 2025</span>
+          <span class="badge abaixo">Abaixo da base</span>
+        </div>
+      </div>
+
+      <div class="filters" id="barraFiltros">
+        <div class="field">
+          <label for="filtroBusca">
+            <span id="lblFiltroBusca">Buscar professor, turma ou disciplina</span>
+            <span class="kbd-hint" title="Pressione / para focar">/</span>
+          </label>
+          <div class="search-wrap">
+            <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+            <input type="search" id="filtroBusca" class="input" placeholder="Ex.: Graziela, 7A, Inglês…" autocomplete="off">
+            <button type="button" class="search-clear" id="btnLimparBusca" aria-label="Limpar busca" title="Limpar busca (Esc)" hidden>
+              <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="filtroStatus">Situação da meta</label>
+          <select id="filtroStatus" class="select">
+            <option value="TODOS">Todas as situações</option>
+            <option value="diamante">Diamante</option>
+            <option value="ouro">Ouro</option>
+            <option value="base">Na base</option>
+            <option value="abaixo">Abaixo da base</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filtroBase">Tipo de base</label>
+          <select id="filtroBase" class="select">
+            <option value="TODAS">Todas as bases</option>
+            <option value="DISCIPLINA-SÉRIE">Disciplina-Série (SARESP)</option>
+            <option value="ESCOLA">Escola (demais componentes)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filtroTurma">Turma</label>
+          <select id="filtroTurma" class="select"></select>
+        </div>
+
+        <div class="field" id="campoOrdem">
+          <label for="filtroOrdem">Ordenar professores</label>
+          <select id="filtroOrdem" class="select">
+            <option value="nome_asc">Nome (A–Z)</option>
+            <option value="meta_desc">Maior % na meta (Ouro + Dia.)</option>
+            <option value="abaixo_desc">Mais aulas abaixo da base</option>
+            <option value="ha_desc">Maior carga horária (HA)</option>
+          </select>
+        </div>
+
+        <div class="field" style="display:flex;">
+          <button type="button" class="btn btn-ghost" id="btnLimparFiltros" style="width:100%;justify-content:center;" disabled>
+            Limpar filtros <span class="tab-count" id="cntFiltrosAtivos" hidden>0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="active-filters-bar" id="activeFiltersBar">
+        <div class="filter-summary" id="filterSummary"></div>
+        <div class="active-chips" id="activeChips"></div>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- DISTRIBUIÇÃO POR SITUAÇÃO (CLICÁVEL PARA FILTRAR) -->
+    <section class="panel no-print" style="display:grid;gap:12px;">
+      <div class="chart-head" style="margin-bottom:0;">
+        <h3>Distribuição das Aulas-Semana (HA) por Situação</h3>
+        <span>Clique em um cartão para filtrar</span>
+      </div>
+      <div class="levels-grid" id="statusCards"></div>
+    </section>
+
+    <!-- ABA 1: PROFESSORES -->
+    <section id="tab-professores" style="display:grid;gap:12px;">
+      <div class="prof-list" id="profList"></div>
+    </section>
+
+    <!-- ABA 2: TURMAS E METAS (SOMENTE PERFIL DIRECAO) -->
+    <section id="tab-turmas" hidden style="display:grid;gap:18px;">
+      <div class="panel">
+        <div class="chart-head">
+          <div>
+            <h3>Mapa de Calor · SARESP por Turma e Disciplina</h3>
+            <span id="subMapaTurmas">Cores comparam a nota da turma com a meta da respectiva série · clique no título de uma coluna para ordenar</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="tabelaMapaTurmas">
+            <thead></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="chart-head">
+          <div>
+            <h3>Quadro Oficial de Metas por Série e Disciplina</h3>
+            <span>Metas oficiais por série e disciplina (Base SARESP 2025 → Metas 2026)</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="tabelaMetasSerie">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- MODAL: REGRAS DE CÁLCULO -->
+<div class="modal-backdrop" id="modalRegras" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloRegras">
+    <div class="modal-head">
+      <div>
+        <h3 id="tituloRegras">Regras da Bonificação por Resultados</h3>
+        <p style="margin:2px 0 0;font-size:0.81rem;color:var(--muted);">Critérios de leitura deste termômetro SARESP 2026.</p>
+      </div>
+      <button type="button" class="icon-btn" id="fecharRegras" aria-label="Fechar">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="rule-item">
+      <strong>1. Disciplinas avaliadas no SARESP (Base: Disciplina-Série)</strong><br>
+      Língua Portuguesa, Matemática, Ciências, Geografia, História e Língua Inglesa são comparadas pela <strong>nota da própria turma</strong> frente à base 2025 e às metas Ouro e Diamante da respectiva série.
+    </div>
+    <div class="rule-item" id="regraEscolaTexto">
+      <strong>2. Demais componentes curriculares (Base: Escola)</strong><br>
+      Arte, Educação Física, Eletivas, Esporte-Música-Arte, Educação Financeira, Orientação de Estudo, Práticas Experimentais, Projeto de Vida, Redação e Leitura, Robótica e Tecnologia e Inovação utilizam a <strong>média geral da escola</strong> (base 7,2 · Ouro 7,6 · Diamante 7,9).
+    </div>
+    <div class="rule-item">
+      <strong>3. Peso por aulas-semana (HA)</strong><br>
+      Cada atribuição é ponderada pela quantidade semanal de aulas (HA) na grade. Os indicadores do topo mostram tanto a quantidade de atribuições quanto a proporção da carga horária total atingindo cada faixa.
+    </div>
+    <div class="rule-item">
+      <strong>4. Status de acompanhamento</strong><br>
+      <span class="badge diamante" style="margin-top:4px;">Diamante</span> nota ≥ meta Diamante &nbsp;
+      <span class="badge ouro" style="margin-top:4px;">Ouro</span> nota ≥ meta Ouro &nbsp;
+      <span class="badge base" style="margin-top:4px;">Na base</span> nota ≥ base 2025 &nbsp;
+      <span class="badge abaixo" style="margin-top:4px;">Abaixo</span> nota &lt; base 2025
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" class="btn btn-primary btn-sm" id="btnFecharRegras2">Entendi</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/auth-escola.js"></script>
+<script>
+// =====================================================================
+//  Metas SARESP 2026 · Intranet Escolar Multi-Escola (Supabase via RPC)
+// =====================================================================
+const SUPABASE_URL = 'https://atmdgtbczhkpwiybfkak.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_K-SXUOa4fOPqH9IuQr0C3w_lWu-3Xga';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+window.sb = sb;
+
+const ANO_METAS = 2026;
+const STORAGE_KEY_THEME = 'escola_tema';
+const PAPEIS_GESTAO = new Set(['direcao', 'coordenacao', 'vice_direcao', 'admin', 'gestao']);
+
+let escolaId = null;
+let escolaObj = null;
+let D = null;
+let PERFIL = null;
+let IS_DIRECAO = false;
+let IS_GESTOR = false;
+let ALL_TURMAS = [];
+let ESCOLA_METAS = { base: 7.2, ouro: 7.6, dia: 7.9 };
+
+const STATUS_ORDER = ['diamante', 'ouro', 'base', 'abaixo'];
+const STATUS_META = {
+  diamante: { key: 'diamante', label: 'Diamante',       short: 'Diamante', desc: '≥ meta Diamante' },
+  ouro:     { key: 'ouro',     label: 'Ouro',           short: 'Ouro',     desc: '≥ meta Ouro' },
+  base:     { key: 'base',     label: 'Na base',        short: 'Na base',  desc: '≥ base 2025' },
+  abaixo:   { key: 'abaixo',   label: 'Abaixo da base', short: 'Abaixo',   desc: '< base 2025' }
+};
+
+const DISC_PRETTY = {
+  'ARTE': 'Arte',
+  'CIENCIAS': 'Ciências',
+  'CIÊNCIAS': 'Ciências',
+  'EDUCACAO FISICA': 'Educação Física',
+  'EDUCAÇÃO FINANCEIRA': 'Educação Financeira',
+  'ELETIVAS': 'Eletivas',
+  'ESPORTE-MÚSICA-ARTE': 'Esporte-Música-Arte',
+  'GEOGRAFIA': 'Geografia',
+  'HISTORIA': 'História',
+  'HISTÓRIA': 'História',
+  'INGLES': 'Inglês',
+  'INGLÊS': 'Inglês',
+  'LINGUA INGLESA': 'Língua Inglesa',
+  'LÍNGUA INGLESA': 'Língua Inglesa',
+  'LINGUA PORTUGUESA': 'Língua Portuguesa',
+  'LÍNGUA PORTUGUESA': 'Língua Portuguesa',
+  'MATEMATICA': 'Matemática',
+  'MATEMÁTICA': 'Matemática',
+  'ORIENTAÇÃO DE ESTUDO – LÍNGUA PORTUGUESA': 'Orientação de Estudo – Língua Portuguesa',
+  'ORIENTAÇÃO DE ESTUDO – MATEMÁTICA': 'Orientação de Estudo – Matemática',
+  'ORIENTACAO DE ESTUDO - LINGUA PORTUGUESA': 'Orientação de Estudo – Língua Portuguesa',
+  'ORIENTACAO DE ESTUDO - MATEMATICA': 'Orientação de Estudo – Matemática',
+  'PRATICAS EXPERIMENTAIS': 'Práticas Experimentais',
+  'PROJETO DE VIDA': 'Projeto de Vida',
+  'REDAÇÃO E LEITURA': 'Redação e Leitura',
+  'REDACAO E LEITURA': 'Redação e Leitura',
+  'ROBOTICA': 'Robótica',
+  'TECNOLOGIA E INOVACAO': 'Tecnologia e Inovação'
+};
+
+const DISC_SHORT = {
+  'LÍNGUA PORTUGUESA': 'Português',
+  'GEOGRAFIA': 'Geografia',
+  'HISTÓRIA': 'História',
+  'MATEMÁTICA': 'Matemática',
+  'CIÊNCIAS': 'Ciências',
+  'INGLÊS': 'Inglês'
+};
+
+const $ = id => document.getElementById(id);
+
+const state = {
+  tab: 'professores',
+  busca: '',
+  status: 'TODOS',
+  base: 'TODAS',
+  turma: 'TODAS',
+  ordem: 'nome_asc',
+  expanded: new Set(),
+  sortMapa: null
+};
+
+let toastTimer = null;
+
+function norm(s) {
+  return String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function fmt1(v) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
+  return Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+function fmt2(v) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
+  return Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtPct(part, total) {
+  if (!total) return '0,0%';
+  return ((part / total) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+}
+
+function fmtHa(v) {
+  return Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+}
+
+function prettyDisc(d) {
+  return DISC_PRETTY[d] || d;
+}
+
+function initials(name) {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '?';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function statusFromTarget(nota, nb, ouro, dia) {
+  if (nota === null || nota === undefined || Number.isNaN(Number(nota))) return 'abaixo';
+  if (nota >= dia) return 'diamante';
+  if (nota >= ouro) return 'ouro';
+  if (nota >= nb) return 'base';
+  return 'abaixo';
+}
+
+function showToast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3800);
+}
+
+function showGate(name) {
+  $('gateCarregando').hidden = name !== 'Carregando';
+  $('gateLogin').hidden = name !== 'Login';
+  $('gateNegado').hidden = name !== 'Negado';
+  $('gateErro').hidden = name !== 'Erro';
+  $('appContent').hidden = name !== 'App';
+  $('btnExportarCsv').disabled = name !== 'App';
+}
+
+function siglaEscola() {
+  return (escolaObj?.sigla || (escolaObj?.nome || 'ESC').slice(0, 3)).toUpperCase();
+}
+
+/* Identidade visual multi-escola */
+function aplicarIdentidadeEscola(escData) {
+  const sigla = (escData?.sigla || (escData?.nome || 'ESC').slice(0, 3)).toUpperCase();
+  document.title = `Metas SARESP ${ANO_METAS} · Intranet ${sigla}`;
+  const appMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+  if (appMeta) appMeta.setAttribute('content', sigla);
+
+  const mark = $('brandMark');
+  if (mark) {
+    if (escData?.logo_url) {
+      mark.classList.add('tem-logo');
+      mark.innerHTML = `<img src="${escapeHtml(escData.logo_url)}" alt="${escapeHtml(sigla)}">`;
+    } else {
+      mark.classList.remove('tem-logo');
+      mark.textContent = sigla;
+    }
+  }
+  if (window.aplicarPaletaEscola) {
+    window.aplicarPaletaEscola(escData?.tema_cor || 'azul');
+  }
+}
+
+function pertenceAoUsuarioLogado(r, email) {
+  if (IS_GESTOR) return true;
+  const loginEmail = norm(email.split('@')[0]);
+  return loginEmail && norm(r.p) === loginEmail;
+}
+
+// =====================================================================
+//  Autoajuste de impressão: garante 1 página A4 por professor
+// =====================================================================
+let printPrepared = false;
+
+function fitCardsForPrint() {
+  if (printPrepared) return;
+  if (state.tab !== 'professores' && IS_DIRECAO) return;
+
+  const cards = document.querySelectorAll('#profList .prof-card');
+  if (!cards.length) return;
+
+  printPrepared = true;
+
+  const bodiesToHide = [];
+  cards.forEach(card => {
+    card.style.zoom = '';
+    const body = card.querySelector('.prof-body');
+    if (body && body.hidden) {
+      body.hidden = false;
+      bodiesToHide.push(body);
+    }
+  });
+
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;left:-9999px;top:0;height:271mm;width:1px;visibility:hidden;pointer-events:none;';
+  document.body.appendChild(probe);
+  const maxPageH = probe.offsetHeight || 1020;
+  probe.remove();
+
+  document.body.classList.add('is-printing-measure');
+
+  cards.forEach(card => {
+    const h = card.offsetHeight;
+    if (h > maxPageH) {
+      const scale = Math.max(0.5, maxPageH / h);
+      card.style.zoom = scale.toFixed(4);
+    }
+  });
+
+  document.body.classList.remove('is-printing-measure');
+  bodiesToHide.forEach(body => { body.hidden = true; });
+}
+
+function resetCardsAfterPrint() {
+  document.body.classList.remove('is-printing-measure');
+  document.querySelectorAll('#profList .prof-card').forEach(card => {
+    card.style.zoom = '';
+  });
+  printPrepared = false;
+}
+
+// =====================================================================
+//  Carregamento de dados do Supabase via RPC + validação multi-escola
+// =====================================================================
+async function carregarDashboard(silent = false) {
+  if (!silent) showGate('Carregando');
+
+  try {
+    const { data: sessData, error: sessErr } = await sb.auth.getSession();
+    if (sessErr) throw sessErr;
+    if (!sessData?.session) {
+      $('sessaoPill').hidden = true;
+      showGate('Login');
+      return;
+    }
+
+    const email = (sessData.session.user.email || '').toLowerCase().trim();
+
+    let perfilData = null;
+    if (window.validarLicencaEscola) {
+      perfilData = await window.validarLicencaEscola(sb);
+      if (!perfilData) return;
+    } else {
+      const { data: pData, error: perfilErr } = await sb
+        .from('perfis')
+        .select('*')
+        .eq('email', email)
+        .maybeSingle();
+      if (perfilErr) throw perfilErr;
+      perfilData = pData;
+    }
+
+    if (!perfilData || !perfilData.ativo || !perfilData.escola_id) {
+      $('emailNegado').textContent = email;
+      $('sessaoPill').hidden = true;
+      showGate('Negado');
+      return;
+    }
+
+    PERFIL = perfilData;
+    escolaId = perfilData.escola_id;
+
+    const primeiroNome = (PERFIL.nome || email).trim().split(/\s+/)[0];
+    $('sessaoNome').textContent = `Olá, ${primeiroNome}!`;
+    $('sessaoPill').hidden = false;
+
+    const { data: escData } = await sb.from('escolas').select('*').eq('id', escolaId).maybeSingle();
+    escolaObj = escData || { id: escolaId, nome: 'Intranet Escolar', sigla: 'ESC', tema_cor: 'azul' };
+    aplicarIdentidadeEscola(escolaObj);
+
+    // Tenta passar p_escola_id na RPC multi-escola; se a RPC no banco só aceitar p_ano (derivando escola_id via auth.email()), faz fallback automaticamente
+    let rpcRes = await sb.rpc('get_metas_saresp_dashboard', { p_ano: ANO_METAS, p_escola_id: escolaId });
+    if (rpcRes.error && (rpcRes.error.code === 'PGRST202' || /get_metas_saresp_dashboard/i.test(rpcRes.error.message || ''))) {
+      rpcRes = await sb.rpc('get_metas_saresp_dashboard', { p_ano: ANO_METAS });
+    }
+    if (rpcRes.error) throw rpcRes.error;
+    const data = rpcRes.data;
+    if (!data) throw new Error('A consulta ao banco retornou vazia.');
+
+    D = data;
+    const papelNorm = norm(PERFIL.papel);
+    const ehSuperAdmin = Boolean(PERFIL.super_admin);
+    IS_DIRECAO = (papelNorm === 'direcao' || ehSuperAdmin) && (typeof D.isDirecao !== 'boolean' || D.isDirecao);
+    IS_GESTOR = typeof D.isGestor === 'boolean'
+      ? (D.isGestor || ehSuperAdmin)
+      : (PAPEIS_GESTAO.has(papelNorm) || ehSuperAdmin);
+
+    $('tabBtnTurmas').hidden = !IS_DIRECAO;
+    if (!IS_DIRECAO) {
+      state.tab = 'professores';
+      $('tab-turmas').hidden = true;
+      $('tab-professores').hidden = false;
+      $('tabBtnProf').classList.add('active');
+      $('tabBtnTurmas').classList.remove('active');
+    }
+    document.body.dataset.printTab = state.tab;
+
+    D.escola = Number(D.escola ?? 0);
+    if (D.escolaMeta) {
+      ESCOLA_METAS = {
+        base: Number(D.escolaMeta.base ?? 7.2),
+        ouro: Number(D.escolaMeta.ouro ?? 7.6),
+        dia:  Number(D.escolaMeta.dia ?? 7.9)
+      };
+    }
+
+    D.rows = (D.rows || [])
+      .filter(r => pertenceAoUsuarioLogado(r, email))
+      .map(r => {
+        const row = {
+          ...r,
+          ha: Number(r.ha ?? 1),
+          nb: Number(r.nb),
+          ouro: Number(r.ouro),
+          dia: Number(r.dia),
+          nota: r.nota !== null && r.nota !== undefined ? Number(r.nota) : null,
+          nt: r.nt !== null && r.nt !== undefined ? Number(r.nt) : null
+        };
+        if (row.nt !== null) row.nota = row.nt;
+        row.st = statusFromTarget(row.nota, row.nb, row.ouro, row.dia);
+        row._discPretty = prettyDisc(row.d);
+        row._search = norm(`${row.n} ${row.p} ${row.t} ${row.d} ${row._discPretty} ${row.base}`);
+        return row;
+      });
+
+    if (!IS_GESTOR) {
+      D.rows.forEach(r => state.expanded.add(r.p));
+      $('btnExpandirTodos').hidden = true;
+      $('btnRecolherTodos').hidden = true;
+      $('campoOrdem').hidden = true;
+      $('lblTabProf').textContent = 'Minhas Turmas';
+      $('lblFiltroBusca').textContent = 'Buscar turma ou disciplina';
+      $('filtroBusca').placeholder = 'Ex.: 7A, Inglês…';
+    } else {
+      $('btnExpandirTodos').hidden = state.tab !== 'professores';
+      $('btnRecolherTodos').hidden = state.tab !== 'professores';
+      $('campoOrdem').hidden = false;
+      $('lblTabProf').textContent = 'Professores';
+      $('lblFiltroBusca').textContent = 'Buscar professor, turma ou disciplina';
+      $('filtroBusca').placeholder = 'Ex.: Graziela, 7A, Inglês…';
+    }
+
+    ALL_TURMAS = IS_DIRECAO
+      ? Object.keys(D.turmas || {}).sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }))
+      : [];
+
+    const turmasDropdown = IS_DIRECAO
+      ? ALL_TURMAS
+      : [...new Set(D.rows.map(r => r.t))].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
+
+    const avalTitulo = D.avaliacao?.titulo || `1º Bimestre ${ANO_METAS}`;
+    $('contextTitle').textContent = `Termômetro · ${avalTitulo} vs. Metas SARESP`;
+    $('contextPill').textContent = IS_GESTOR
+      ? `Gestão · ${siglaEscola()} · Base SARESP ${ANO_METAS - 1}`
+      : `${PERFIL.nome} · ${siglaEscola()} · Base SARESP ${ANO_METAS - 1}`;
+    $('contextMeta').innerHTML =
+      `Escola: base <strong>${fmt1(ESCOLA_METAS.base)}</strong> → Ouro <strong>${fmt1(ESCOLA_METAS.ouro)}</strong> · Diamante <strong>${fmt1(ESCOLA_METAS.dia)}</strong> (SARESP: <strong>${fmt2(D.escola)}</strong>) · ` +
+      `Disciplinas do SARESP usam a nota da <strong>turma</strong> no SARESP; demais componentes usam a média da <strong>escola</strong>.`;
+
+    $('regraEscolaTexto').innerHTML =
+      `<strong>2. Demais componentes curriculares (Base: Escola)</strong><br>` +
+      `Arte, Educação Física, Eletivas, Esporte-Música-Arte, Educação Financeira, Orientação de Estudo, Práticas Experimentais, Projeto de Vida, Redação e Leitura, Robótica e Tecnologia e Inovação utilizam a <strong>média geral da escola</strong> (base ${fmt1(ESCOLA_METAS.base)} · Ouro ${fmt1(ESCOLA_METAS.ouro)} · Diamante ${fmt1(ESCOLA_METAS.dia)} · SARESP ${fmt2(D.escola)}).`;
+
+    $('cntTurmasTab').textContent = ALL_TURMAS.length;
+
+    const prevTurma = state.turma;
+    $('filtroTurma').innerHTML =
+      `<option value="TODAS">Todas as turmas (${turmasDropdown.length})</option>` +
+      turmasDropdown.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+    if (prevTurma !== 'TODAS' && turmasDropdown.includes(prevTurma)) {
+      $('filtroTurma').value = prevTurma;
+    } else {
+      state.turma = 'TODAS';
+    }
+
+    showGate('App');
+    renderAll();
+    if (silent) showToast('Dados atualizados com sucesso.');
+  } catch (err) {
+    console.error(err);
+    $('gateErroMsg').textContent = err?.message || 'Erro desconhecido ao consultar o Supabase.';
+    showGate('Erro');
+  }
+}
+
+function getFilteredRows() {
+  if (!D) return [];
+  const q = norm(state.busca);
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  return D.rows.filter(r => {
+    if (state.status !== 'TODOS' && r.st !== state.status) return false;
+    if (state.base !== 'TODAS' && r.base !== state.base) return false;
+    if (state.turma !== 'TODAS' && r.t !== state.turma) return false;
+    if (tokens.length) {
+      for (const tk of tokens) {
+        if (!r._search.includes(tk)) return false;
+      }
+    }
+    return true;
+  });
+}
+
+function groupByProfessor(rows) {
+  const map = new Map();
+  for (const r of rows) {
+    if (!map.has(r.p)) {
+      map.set(r.p, {
+        p: r.p,
+        n: r.n,
+        rows: [],
+        haTotal: 0,
+        haBySt: { diamante: 0, ouro: 0, base: 0, abaixo: 0 },
+        cntBySt: { diamante: 0, ouro: 0, base: 0, abaixo: 0 },
+        discs: new Set(),
+        turmas: new Set()
+      });
+    }
+    const g = map.get(r.p);
+    g.rows.push(r);
+    g.haTotal += r.ha;
+    g.haBySt[r.st] += r.ha;
+    g.cntBySt[r.st] += 1;
+    g.discs.add(r._discPretty);
+    g.turmas.add(r.t);
+  }
+  const list = Array.from(map.values());
+  for (const g of list) {
+    g.rows.sort((a, b) => a.t.localeCompare(b.t, 'pt-BR', { numeric: true }) || a._discPretty.localeCompare(b._discPretty, 'pt-BR'));
+    g.haMeta = g.haBySt.diamante + g.haBySt.ouro;
+    g.pctMeta = g.haTotal ? (g.haMeta / g.haTotal) * 100 : 0;
+  }
+
+  if (state.ordem === 'nome_asc') {
+    list.sort((a, b) => a.n.localeCompare(b.n, 'pt-BR'));
+  } else if (state.ordem === 'meta_desc') {
+    list.sort((a, b) => (b.pctMeta - a.pctMeta) || (b.haMeta - a.haMeta) || a.n.localeCompare(b.n, 'pt-BR'));
+  } else if (state.ordem === 'abaixo_desc') {
+    list.sort((a, b) => (b.haBySt.abaixo - a.haBySt.abaixo) || a.n.localeCompare(b.n, 'pt-BR'));
+  } else if (state.ordem === 'ha_desc') {
+    list.sort((a, b) => (b.haTotal - a.haTotal) || a.n.localeCompare(b.n, 'pt-BR'));
+  }
+  return list;
+}
+
+// =====================================================================
+//  Renderização de KPIs, Filtros e Cartões de Status
+// =====================================================================
+function renderKPIs(filteredRows) {
+  const escVal = D.escola;
+  const pctOuro = Math.min(100, (escVal / ESCOLA_METAS.ouro) * 100);
+  const pctDia = Math.min(100, (escVal / ESCOLA_METAS.dia) * 100);
+  const diffOuro = escVal - ESCOLA_METAS.ouro;
+  const diffDia = escVal - ESCOLA_METAS.dia;
+  const escSt = statusFromTarget(escVal, ESCOLA_METAS.base, ESCOLA_METAS.ouro, ESCOLA_METAS.dia);
+
+  let dsTotal = 0, dsDia = 0, dsOuro = 0;
+  if (IS_DIRECAO) {
+    for (const [key, [nb, ouro, dia]] of Object.entries(D.meta || {})) {
+      const [ser, disc] = key.split('|');
+      const val = D.series?.[ser]?.[disc];
+      dsTotal++;
+      const st = statusFromTarget(val, nb, ouro, dia);
+      if (st === 'diamante') dsDia++;
+      else if (st === 'ouro') dsOuro++;
+    }
+  }
+  const dsMeta = dsDia + dsOuro;
+
+  let haTotal = 0, haDia = 0, haOuro = 0, haBase = 0, haAbaixo = 0, cntAbaixo = 0;
+  for (const r of filteredRows) {
+    haTotal += r.ha;
+    if (r.st === 'diamante') haDia += r.ha;
+    else if (r.st === 'ouro') haOuro += r.ha;
+    else if (r.st === 'base') haBase += r.ha;
+    else { haAbaixo += r.ha; cntAbaixo++; }
+  }
+  const haMeta = haDia + haOuro;
+
+  const grid = $('kpiGrid');
+  grid.classList.toggle('cols-3', !IS_DIRECAO);
+
+  const cardDisciplinasSerie = IS_DIRECAO ? `
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>Disciplinas-série na Meta</span>
+        <span class="badge diamante">${fmtPct(dsMeta, dsTotal)}</span>
+      </div>
+      <div class="kpi-value" style="color:var(--blue-primary);">${dsMeta}<span style="font-size:1.05rem;color:var(--muted);font-weight:600;"> / ${dsTotal}</span></div>
+      <div class="kpi-sub">${dsDia} em Diamante · ${dsOuro} em Ouro</div>
+    </div>
+  ` : '';
+
+  grid.innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>Média Geral (Escola)</span>
+        <span class="badge ${escSt}">${STATUS_META[escSt].short}</span>
+      </div>
+      <div class="kpi-value">${fmt2(escVal)}</div>
+      <div class="meta-bars">
+        <div class="meta-row">
+          <span>Ouro (${fmt1(ESCOLA_METAS.ouro)})</span>
+          <div class="meta-track"><div class="meta-fill" style="width:${pctOuro}%;background:${diffOuro >= 0 ? 'var(--st-ouro)' : 'var(--st-abaixo)'};"></div></div>
+          <span style="font-family:var(--mono);font-weight:700;">${diffOuro >= 0 ? '+' : ''}${fmt2(diffOuro)}</span>
+        </div>
+        <div class="meta-row">
+          <span>Diamante (${fmt1(ESCOLA_METAS.dia)})</span>
+          <div class="meta-track"><div class="meta-fill" style="width:${pctDia}%;background:var(--st-diamante);"></div></div>
+          <span style="font-family:var(--mono);font-weight:700;">${diffDia >= 0 ? '+' : ''}${fmt2(diffDia)}</span>
+        </div>
+      </div>
+    </div>
+
+    ${cardDisciplinasSerie}
+
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>${IS_GESTOR ? 'Aulas na Meta (Ouro + Dia.)' : 'Suas Aulas na Meta'}</span>
+        <span class="badge ouro">${fmtPct(haMeta, haTotal)}</span>
+      </div>
+      <div class="kpi-value" style="color:var(--st-diamante);">${fmtHa(haMeta)}<span style="font-size:1.05rem;color:var(--muted);font-weight:600;"> / ${fmtHa(haTotal)} HA</span></div>
+      <div class="kpi-sub">${fmtHa(haDia)} HA Diamante · ${fmtHa(haOuro)} HA Ouro</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>${IS_GESTOR ? 'Aulas Abaixo da Base' : 'Suas Aulas Abaixo da Base'}</span>
+        <span class="badge abaixo">${fmtPct(haAbaixo, haTotal)}</span>
+      </div>
+      <div class="kpi-value" style="color:var(--st-abaixo);">${fmtHa(haAbaixo)}<span style="font-size:1.05rem;color:var(--muted);font-weight:600;"> HA</span></div>
+      <div class="kpi-sub">${cntAbaixo} atribuição(ões) abaixo da base ${ANO_METAS - 1} · ${fmtHa(haBase)} HA na base</div>
+    </div>
+  `;
+}
+
+function renderStatusCards() {
+  const q = norm(state.busca);
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const baseRows = D.rows.filter(r => {
+    if (state.base !== 'TODAS' && r.base !== state.base) return false;
+    if (state.turma !== 'TODAS' && r.t !== state.turma) return false;
+    if (tokens.length) {
+      for (const tk of tokens) {
+        if (!r._search.includes(tk)) return false;
+      }
+    }
+    return true;
+  });
+
+  const haTotal = baseRows.reduce((s, r) => s + r.ha, 0);
+  const bySt = { diamante: { ha: 0, cnt: 0 }, ouro: { ha: 0, cnt: 0 }, base: { ha: 0, cnt: 0 }, abaixo: { ha: 0, cnt: 0 } };
+  for (const r of baseRows) {
+    bySt[r.st].ha += r.ha;
+    bySt[r.st].cnt += 1;
+  }
+
+  $('statusCards').innerHTML = STATUS_ORDER.map(key => {
+    const info = bySt[key];
+    const pct = haTotal ? (info.ha / haTotal) * 100 : 0;
+    const sel = state.status === key ? 'selected' : '';
+    return `
+      <button type="button" class="level-card ${key} ${sel}" data-pick-status="${key}">
+        <div class="level-top">
+          <span class="level-name">${STATUS_META[key].label}</span>
+          <span class="level-range">${info.cnt} atrib.</span>
+        </div>
+        <div class="level-nums">
+          <span class="level-count">${fmtHa(info.ha)} HA</span>
+          <span class="level-pct">${fmtPct(info.ha, haTotal)}</span>
+        </div>
+        <div class="level-bar"><span style="width:${pct.toFixed(1)}%"></span></div>
+      </button>
+    `;
+  }).join('');
+}
+
+function renderFilterBar(filteredRows, profs) {
+  const chips = [];
+  if (state.busca.trim()) chips.push({ key: 'busca', label: `Busca: "${state.busca.trim()}"` });
+  if (state.status !== 'TODOS') chips.push({ key: 'status', label: `Situação: ${STATUS_META[state.status].label}` });
+  if (state.base !== 'TODAS') chips.push({ key: 'base', label: `Base: ${state.base === 'ESCOLA' ? 'Escola' : 'Disciplina-Série'}` });
+  if (state.turma !== 'TODAS') chips.push({ key: 'turma', label: `Turma: ${state.turma}` });
+
+  $('filtroBusca').classList.toggle('is-filtered', !!state.busca.trim());
+  $('filtroStatus').classList.toggle('is-filtered', state.status !== 'TODOS');
+  $('filtroBase').classList.toggle('is-filtered', state.base !== 'TODAS');
+  $('filtroTurma').classList.toggle('is-filtered', state.turma !== 'TODAS');
+  $('btnLimparBusca').hidden = !state.busca;
+
+  const totalAtivos = chips.length;
+  const btn = $('btnLimparFiltros');
+  const cnt = $('cntFiltrosAtivos');
+  btn.disabled = totalAtivos === 0 && !state.sortMapa;
+  btn.classList.toggle('btn-soft', totalAtivos > 0);
+  btn.classList.toggle('btn-ghost', totalAtivos === 0);
+  cnt.hidden = totalAtivos === 0;
+  cnt.textContent = totalAtivos;
+
+  const totalHa = filteredRows.reduce((s, r) => s + r.ha, 0);
+  $('cntProfTab').textContent = IS_GESTOR ? profs.length : filteredRows.length;
+  $('filterSummary').innerHTML = IS_GESTOR
+    ? `Exibindo <strong>${profs.length}</strong> professor(es) · <strong>${filteredRows.length}</strong> atribuição(ões) · <strong>${fmtHa(totalHa)}</strong> aulas/semana`
+    : `Suas atribuições: <strong>${filteredRows.length}</strong> turma(s)/componente(s) · <strong>${fmtHa(totalHa)}</strong> aulas/semana`;
+
+  $('activeChips').innerHTML = chips.map(c =>
+    `<button type="button" class="filter-chip" data-clear-filter="${c.key}" title="Remover filtro">${escapeHtml(c.label)} <span class="chip-x" aria-hidden="true">×</span></button>`
+  ).join('');
+}
+
+// =====================================================================
+//  Aba 1: Professores
+// =====================================================================
+function gapHelper(r) {
+  if (r.st === 'diamante') {
+    const plus = Math.max(0, r.nota - r.dia);
+    return plus < 0.005
+      ? `<span class="gap-text ok">Na meta Dia.</span>`
+      : `<span class="gap-text ok">+${fmt2(plus)} acima Dia.</span>`;
+  }
+  if (r.st === 'ouro') {
+    const falta = Math.max(0, r.dia - r.nota);
+    return `<span class="gap-text ouro">Falta ${fmt2(falta)} p/ Dia.</span>`;
+  }
+  const faltaOuro = Math.max(0, r.ouro - r.nota);
+  const cls = r.st === 'base' ? 'mid' : 'warn';
+  return `<span class="gap-text ${cls}">Falta ${fmt2(faltaOuro)} p/ Ouro</span>`;
+}
+
+function renderProfessores(profs) {
+  const container = $('profList');
+  if (!profs.length) {
+    container.innerHTML = `<div class="panel empty-state">${
+      IS_GESTOR
+        ? 'Nenhum professor ou atribuição encontrado para os filtros aplicados.'
+        : 'Nenhuma atribuição encontrada para o seu usuário com os filtros aplicados.'
+    }</div>`;
+    return;
+  }
+
+  const avalTitulo = D.avaliacao?.titulo || `1º Bimestre ${ANO_METAS}`;
+  const sigla = siglaEscola();
+
+  container.innerHTML = profs.map(g => {
+    const isOpen = state.expanded.has(g.p);
+    const discList = Array.from(g.discs).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    const discPreview = discList.length <= 3 ? discList.join(' · ') : discList.slice(0, 3).join(' · ') + ` +${discList.length - 3}`;
+
+    const badgesHtml = STATUS_ORDER
+      .filter(k => g.haBySt[k] > 0)
+      .map(k => `<span class="badge ${k}">${fmtHa(g.haBySt[k])} HA ${STATUS_META[k].short}</span>`)
+      .join('');
+
+    const barSegs = STATUS_ORDER
+      .filter(k => g.haBySt[k] > 0)
+      .map(k => `<span class="prof-bar-seg ${k}" style="width:${((g.haBySt[k] / g.haTotal) * 100).toFixed(2)}%" title="${STATUS_META[k].label}: ${fmtHa(g.haBySt[k])} HA"></span>`)
+      .join('');
+
+    const rowsHtml = g.rows.map(r => {
+      const isDisc = r.base !== 'ESCOLA';
+      const baseTag = isDisc
+        ? `<span class="base-pill disc">Disciplina-Série</span>`
+        : `<span class="base-pill">Escola</span>`;
+      return `
+        <tr>
+          <td><span class="turma-pill">${escapeHtml(r.t)}</span></td>
+          <td>
+            <div class="disc-cell">
+              <span class="disc-title">${escapeHtml(r._discPretty)}</span>
+              <div>${baseTag}</div>
+            </div>
+          </td>
+          <td class="center"><span class="score-num">${fmtHa(r.ha)}</span></td>
+          <td class="center"><span class="score-num" style="color:var(--muted);">${fmt1(r.nb)}</span></td>
+          <td class="center"><span class="score-num" style="color:var(--st-ouro);">${fmt1(r.ouro)}</span></td>
+          <td class="center"><span class="score-num" style="color:var(--st-diamante);">${fmt1(r.dia)}</span></td>
+          <td class="center"><span class="score-num"${r.nt === null ? ' style="color:var(--muted);" title="Média geral da escola (SARESP)"' : ''}>${fmt2(r.nota)}</span></td>
+          <td class="center"><span class="badge ${r.st}">${STATUS_META[r.st].label}</span></td>
+          <td class="right">${gapHelper(r)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    return `
+      <article class="prof-card ${isOpen ? 'open' : ''}" data-prof="${escapeHtml(g.p)}">
+        <div class="prof-print-banner">
+          <span>Intranet ${escapeHtml(sigla)} · Metas SARESP ${ANO_METAS} (${escapeHtml(avalTitulo)})</span>
+          <span>Média Geral da Escola: ${fmt2(D.escola)}</span>
+        </div>
+        <button type="button" class="prof-head" aria-expanded="${isOpen ? 'true' : 'false'}" data-toggle-prof="${escapeHtml(g.p)}">
+          <div class="prof-id">
+            <div class="prof-avatar" aria-hidden="true">${escapeHtml(initials(g.n))}</div>
+            <div>
+              <div class="prof-name-row">
+                <span class="prof-name">${escapeHtml(g.n)}</span>
+                <span class="prof-login">@${escapeHtml(g.p)}</span>
+              </div>
+              <div class="prof-meta">
+                <span><strong>${fmtHa(g.haTotal)} HA</strong> · ${g.rows.length} atrib. · ${g.turmas.size} turma(s)</span>
+                <span>· ${escapeHtml(discPreview)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="prof-right">
+            <div class="prof-badges">${badgesHtml}</div>
+            <div class="prof-bar-wrap" aria-hidden="true">${barSegs}</div>
+            <span class="prof-chev" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </div>
+        </button>
+
+        <div class="prof-body" ${isOpen ? '' : 'hidden'}>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Turma</th>
+                  <th>Disciplina e Base</th>
+                  <th class="center">HA</th>
+                  <th class="center">Base 25</th>
+                  <th class="center">Ouro</th>
+                  <th class="center">Diamante</th>
+                  <th class="center">SARESP</th>
+                  <th class="center">Situação</th>
+                  <th class="right">Distância da Meta</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          <div class="prof-foot-note">
+            <span>Na meta (Ouro + Diamante): <strong>${fmtHa(g.haMeta)} / ${fmtHa(g.haTotal)} HA (${fmtPct(g.haMeta, g.haTotal)})</strong></span>
+            <span>SARESP: nota da turma (Disciplina-Série) ou média geral da escola (demais componentes).</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+// =====================================================================
+//  Aba 2: Turmas e Metas (exclusivo perfil = 'direcao')
+// =====================================================================
+function cmpVal(a, b, dir) {
+  if (a === b) return 0;
+  if (a === null || a === undefined) return 1;
+  if (b === null || b === undefined) return -1;
+  const r = typeof a === 'string' ? a.localeCompare(b, 'pt-BR', { numeric: true }) : a - b;
+  return dir === 'asc' ? r : -r;
+}
+
+function thSort(key, label, { center = true, first = 'desc' } = {}) {
+  const cur = state.sortMapa;
+  const on = !!cur && cur.key === key;
+  const ico = on ? (cur.dir === 'desc' ? '▼' : '▲') : '↕';
+  return `<th class="sortable${center ? ' center' : ''}" tabindex="0" data-map-sort="${escapeHtml(key)}" data-map-first="${first}"><span>${label}</span><i class="sort-ico${on ? ' on' : ''}" aria-hidden="true">${ico}</i></th>`;
+}
+
+function renderTurmasTab() {
+  if (!IS_DIRECAO) return;
+
+  const discs = D.disc || ['LÍNGUA PORTUGUESA', 'GEOGRAFIA', 'HISTÓRIA', 'MATEMÁTICA', 'CIÊNCIAS', 'INGLÊS'];
+  const tbl = $('tabelaMapaTurmas');
+
+  tbl.querySelector('thead').innerHTML = `<tr>
+    ${thSort('turma', 'Turma', { center: false, first: 'asc' })}
+    ${discs.map(d => thSort(d, escapeHtml(DISC_SHORT[d] || d))).join('')}
+    ${thSort('MÉDIA GERAL', 'Média Geral')}
+  </tr>`;
+
+  const heatCell = (val, nb, ouro, dia, extraTip) => {
+    const st = statusFromTarget(val, nb, ouro, dia);
+    const tip = `${extraTip} · Base ${fmt1(nb)} | Ouro ${fmt1(ouro)} | Dia. ${fmt1(dia)}`;
+    return `<td class="center heat ${st}" title="${escapeHtml(tip)}">${fmt2(val)}<span class="heat-sub">${STATUS_META[st].short}</span></td>`;
+  };
+
+  let bodyHtml = '';
+  const cur = state.sortMapa;
+
+  if (cur) {
+    const rows = ALL_TURMAS.map(t => ({ turma: t, ...(D.turmas[t] || {}) }));
+    rows.sort((a, b) => cmpVal(a[cur.key], b[cur.key], cur.dir) || a.turma.localeCompare(b.turma, 'pt-BR', { numeric: true }));
+    bodyHtml = rows.map(r => {
+      const ser = (r.turma.match(/^\d+/) || [''])[0];
+      return `<tr>
+        <td><span class="turma-pill">${escapeHtml(r.turma)}</span></td>
+        ${discs.map(d => {
+          const [nb, ouro, dia] = D.meta?.[`${ser}|${d}`] || [ESCOLA_METAS.base, ESCOLA_METAS.ouro, ESCOLA_METAS.dia];
+          return heatCell(r[d], nb, ouro, dia, `${r.turma} · ${DISC_SHORT[d] || d}`);
+        }).join('')}
+        ${heatCell(r['MÉDIA GERAL'], ESCOLA_METAS.base, ESCOLA_METAS.ouro, ESCOLA_METAS.dia, `${r.turma} · Média Geral`)}
+      </tr>`;
+    }).join('');
+    const colName = cur.key === 'turma' ? 'Turma' : (cur.key === 'MÉDIA GERAL' ? 'Média Geral' : (DISC_SHORT[cur.key] || cur.key));
+    $('subMapaTurmas').textContent = `Ordenado por ${colName} (${cur.dir === 'desc' ? 'maior → menor' : 'menor → maior'}) · clique novamente no título para restaurar o agrupamento por série`;
+  } else {
+    const seriesKeys = Object.keys(D.series || {}).sort((a, b) => Number(a) - Number(b));
+    for (const ser of seriesKeys) {
+      const turmasSer = ALL_TURMAS.filter(t => t.startsWith(ser));
+      for (const t of turmasSer) {
+        const scores = D.turmas[t] || {};
+        bodyHtml += `<tr>
+          <td><span class="turma-pill">${escapeHtml(t)}</span></td>
+          ${discs.map(d => {
+            const [nb, ouro, dia] = D.meta?.[`${ser}|${d}`] || [ESCOLA_METAS.base, ESCOLA_METAS.ouro, ESCOLA_METAS.dia];
+            return heatCell(scores[d], nb, ouro, dia, `${t} · ${DISC_SHORT[d] || d}`);
+          }).join('')}
+          ${heatCell(scores['MÉDIA GERAL'], ESCOLA_METAS.base, ESCOLA_METAS.ouro, ESCOLA_METAS.dia, `${t} · Média Geral`)}
+        </tr>`;
+      }
+      const sScores = D.series[ser] || {};
+      bodyHtml += `<tr class="serie-summary-row">
+        <td><strong>Média ${ser}º Ano</strong></td>
+        ${discs.map(d => {
+          const [nb, ouro, dia] = D.meta?.[`${ser}|${d}`] || [ESCOLA_METAS.base, ESCOLA_METAS.ouro, ESCOLA_METAS.dia];
+          return heatCell(sScores[d], nb, ouro, dia, `Série ${ser}º Ano · ${DISC_SHORT[d] || d}`);
+        }).join('')}
+        ${heatCell(sScores['MÉDIA GERAL'], ESCOLA_METAS.base, ESCOLA_METAS.ouro, ESCOLA_METAS.dia, `Série ${ser}º Ano · Média Geral`)}
+      </tr>`;
+    }
+    $('subMapaTurmas').textContent = 'Cores comparam cada nota com a meta da respectiva série · clique no título de uma coluna para ordenar';
+  }
+
+  tbl.querySelector('tbody').innerHTML = bodyHtml;
+
+  const avgDiscEscola = d => {
+    const vals = ALL_TURMAS.map(t => D.turmas[t]?.[d]).filter(v => v !== null && v !== undefined && !Number.isNaN(Number(v)));
+    if (!vals.length) return null;
+    return vals.reduce((a, b) => a + Number(b), 0) / vals.length;
+  };
+  tbl.querySelector('tfoot').innerHTML = `<tr>
+    <td><strong>Média Escola</strong></td>
+    ${discs.map(d => `<td class="center"><span class="score-num">${fmt2(avgDiscEscola(d))}</span></td>`).join('')}
+    ${heatCell(D.escola, ESCOLA_METAS.base, ESCOLA_METAS.ouro, ESCOLA_METAS.dia, 'Escola · Média Geral')}
+  </tr>`;
+
+  const tblMetas = $('tabelaMetasSerie');
+  tblMetas.querySelector('thead').innerHTML = `<tr>
+    <th>Série</th>
+    <th>Disciplina</th>
+    <th class="center">Base ${ANO_METAS - 1}</th>
+    <th class="center">Meta Ouro</th>
+    <th class="center">Meta Diamante</th>
+    <th class="center">SARESP (Série)</th>
+    <th class="center">Situação</th>
+    <th class="right">Diferença p/ Ouro</th>
+  </tr>`;
+
+  const metaRows = [];
+  const seriesList = Object.keys(D.series || {}).length
+    ? Object.keys(D.series).sort((a, b) => Number(a) - Number(b))
+    : ['6', '7', '8', '9'];
+
+  for (const ser of seriesList) {
+    for (const d of discs) {
+      const mArr = D.meta?.[`${ser}|${d}`];
+      if (!mArr) continue;
+      const [nb, ouro, dia] = mArr;
+      const nota = D.series?.[ser]?.[d] ?? null;
+      const st = statusFromTarget(nota, nb, ouro, dia);
+      const diff = nota !== null ? Number(nota) - Number(ouro) : null;
+      metaRows.push(`<tr>
+        <td><span class="turma-pill">${ser}º Ano</span></td>
+        <td><strong>${escapeHtml(DISC_SHORT[d] || d)}</strong></td>
+        <td class="center"><span class="score-num" style="color:var(--muted);">${fmt1(nb)}</span></td>
+        <td class="center"><span class="score-num" style="color:var(--st-ouro);">${fmt1(ouro)}</span></td>
+        <td class="center"><span class="score-num" style="color:var(--st-diamante);">${fmt1(dia)}</span></td>
+        <td class="center"><span class="score-num">${fmt2(nota)}</span></td>
+        <td class="center"><span class="badge ${st}">${STATUS_META[st].label}</span></td>
+        <td class="right">${diff === null ? '—' : `<span class="gap-text ${diff >= 0 ? 'ok' : 'warn'}">${diff >= 0 ? '+' : ''}${fmt2(diff)}</span>`}</td>
+      </tr>`);
+    }
+  }
+  tblMetas.querySelector('tbody').innerHTML = metaRows.join('');
+}
+
+// =====================================================================
+//  Orquestração Geral + Exportação CSV + Tema
+// =====================================================================
+function renderAll() {
+  if (!D) return;
+  if (!IS_DIRECAO && state.tab === 'turmas') state.tab = 'professores';
+  document.body.dataset.printTab = state.tab;
+
+  const filteredRows = getFilteredRows();
+  const profs = groupByProfessor(filteredRows);
+
+  renderKPIs(filteredRows);
+  renderStatusCards();
+  renderFilterBar(filteredRows, profs);
+
+  if (state.tab === 'professores' || !IS_DIRECAO) {
+    renderProfessores(profs);
+  } else {
+    renderTurmasTab();
+  }
+}
+
+function setTab(tab) {
+  if (tab === 'turmas' && !IS_DIRECAO) return;
+  state.tab = tab;
+  document.body.dataset.printTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  $('tab-professores').hidden = tab !== 'professores';
+  $('tab-turmas').hidden = !IS_DIRECAO || tab !== 'turmas';
+  $('btnExpandirTodos').hidden = !IS_GESTOR || tab !== 'professores';
+  $('btnRecolherTodos').hidden = !IS_GESTOR || tab !== 'professores';
+  renderAll();
+}
+
+function csvCell(v) {
+  let s = String(v ?? '');
+  if (/^[\s\u0000-\u001f]*[=+@-]/.test(s)) s = "'" + s;
+  return `"${s.replace(/"/g, '""')}"`;
+}
+
+function exportCsv() {
+  if (!D) return;
+  const rows = getFilteredRows();
+  const sep = ';';
+  const header = ['Professor', 'Login', 'Turma', 'Disciplina', 'Tipo Base', 'HA', `Base ${ANO_METAS - 1}`, 'Meta Ouro', 'Meta Diamante', 'Nota SARESP', 'Situacao'];
+  const lines = [header.join(sep)];
+  for (const r of rows) {
+    const cols = [
+      csvCell(r.n),
+      csvCell(r.p),
+      csvCell(r.t),
+      csvCell(r._discPretty),
+      csvCell(r.base),
+      String(r.ha).replace('.', ','),
+      String(r.nb).replace('.', ','),
+      String(r.ouro).replace('.', ','),
+      String(r.dia).replace('.', ','),
+      r.nota === null ? '' : String(r.nota).replace('.', ','),
+      csvCell(STATUS_META[r.st].label)
+    ];
+    lines.push(cols.join(sep));
+  }
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const sigla = siglaEscola().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  const sufixo = IS_GESTOR ? 'geral' : (rows[0]?.p || 'professor');
+  a.download = `metas-saresp-${ANO_METAS}-${sigla}-${sufixo}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  showToast(`CSV exportado com ${rows.length} atribuição(ões).`);
+}
+
+function applyTheme(theme, persist = true) {
+  document.documentElement.setAttribute('data-theme', theme);
+  if (persist) {
+    try { localStorage.setItem(STORAGE_KEY_THEME, theme); } catch (_) {}
+  }
+  const ico = $('icoTema');
+  const txt = $('txtTema');
+  if (theme === 'dark') {
+    ico.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+    if (txt) txt.textContent = 'Claro';
+  } else {
+    ico.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    if (txt) txt.textContent = 'Escuro';
+  }
+}
+
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE_KEY_THEME) || localStorage.getItem('jma_tema') || localStorage.getItem('jma_theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+}
+
+// =====================================================================
+//  Inicialização e Eventos
+// =====================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+
+  window.addEventListener('beforeprint', fitCardsForPrint);
+  window.addEventListener('afterprint', resetCardsAfterPrint);
+
+  $('btnImprimir').addEventListener('click', () => {
+    fitCardsForPrint();
+    window.print();
+  });
+
+  $('btnTema').addEventListener('click', () => {
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  $('btnEntrarGoogle').addEventListener('click', async () => {
+    await sb.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin + window.location.pathname }
+    });
+  });
+
+  const logout = async () => { await sb.auth.signOut(); location.reload(); };
+  $('btnSair').addEventListener('click', logout);
+  $('btnSairNegado').addEventListener('click', logout);
+
+  $('btnTentarNovamente').addEventListener('click', () => carregarDashboard(false));
+  $('btnRecarregar').addEventListener('click', () => carregarDashboard(true));
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => setTab(btn.dataset.tab));
+  });
+
+  $('filtroBusca').addEventListener('input', e => {
+    state.busca = e.target.value;
+    renderAll();
+  });
+  $('btnLimparBusca').addEventListener('click', () => {
+    state.busca = '';
+    $('filtroBusca').value = '';
+    renderAll();
+    $('filtroBusca').focus();
+  });
+  $('filtroStatus').addEventListener('change', e => { state.status = e.target.value; renderAll(); });
+  $('filtroBase').addEventListener('change', e => { state.base = e.target.value; renderAll(); });
+  $('filtroTurma').addEventListener('change', e => { state.turma = e.target.value; renderAll(); });
+  $('filtroOrdem').addEventListener('change', e => { state.ordem = e.target.value; renderAll(); });
+
+  $('btnLimparFiltros').addEventListener('click', () => {
+    state.busca = '';
+    state.status = 'TODOS';
+    state.base = 'TODAS';
+    state.turma = 'TODAS';
+    state.sortMapa = null;
+    $('filtroBusca').value = '';
+    $('filtroStatus').value = 'TODOS';
+    $('filtroBase').value = 'TODAS';
+    $('filtroTurma').value = 'TODAS';
+    renderAll();
+  });
+
+  $('activeChips').addEventListener('click', e => {
+    const chip = e.target.closest('[data-clear-filter]');
+    if (!chip) return;
+    const k = chip.dataset.clearFilter;
+    if (k === 'busca') { state.busca = ''; $('filtroBusca').value = ''; }
+    if (k === 'status') { state.status = 'TODOS'; $('filtroStatus').value = 'TODOS'; }
+    if (k === 'base') { state.base = 'TODAS'; $('filtroBase').value = 'TODAS'; }
+    if (k === 'turma') { state.turma = 'TODAS'; $('filtroTurma').value = 'TODAS'; }
+    renderAll();
+  });
+
+  $('statusCards').addEventListener('click', e => {
+    const btn = e.target.closest('[data-pick-status]');
+    if (!btn) return;
+    const k = btn.dataset.pickStatus;
+    state.status = (state.status === k) ? 'TODOS' : k;
+    $('filtroStatus').value = state.status;
+    renderAll();
+  });
+
+  $('profList').addEventListener('click', e => {
+    const btn = e.target.closest('[data-toggle-prof]');
+    if (!btn) return;
+    const p = btn.dataset.toggleProf;
+    if (state.expanded.has(p)) state.expanded.delete(p);
+    else state.expanded.add(p);
+    const card = btn.closest('.prof-card');
+    const body = card.querySelector('.prof-body');
+    const open = state.expanded.has(p);
+    card.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    body.hidden = !open;
+  });
+
+  $('btnExpandirTodos').addEventListener('click', () => {
+    const profs = groupByProfessor(getFilteredRows());
+    profs.forEach(g => state.expanded.add(g.p));
+    renderAll();
+  });
+  $('btnRecolherTodos').addEventListener('click', () => {
+    state.expanded.clear();
+    renderAll();
+  });
+
+  const toggleMapSort = th => {
+    if (!th || !IS_DIRECAO) return;
+    const key = th.dataset.mapSort;
+    const first = th.dataset.mapFirst || 'desc';
+    const second = first === 'desc' ? 'asc' : 'desc';
+    if (!state.sortMapa || state.sortMapa.key !== key) state.sortMapa = { key, dir: first };
+    else if (state.sortMapa.dir === first) state.sortMapa = { key, dir: second };
+    else state.sortMapa = null;
+    renderAll();
+  };
+  $('tabelaMapaTurmas').addEventListener('click', e => toggleMapSort(e.target.closest('th[data-map-sort]')));
+  $('tabelaMapaTurmas').addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const th = e.target.closest('th[data-map-sort]');
+      if (th) { e.preventDefault(); toggleMapSort(th); }
+    }
+  });
+
+  $('btnExportarCsv').addEventListener('click', exportCsv);
+
+  const closeRegras = () => { $('modalRegras').hidden = true; };
+  $('btnRegras').addEventListener('click', () => { $('modalRegras').hidden = false; });
+  $('fecharRegras').addEventListener('click', closeRegras);
+  $('btnFecharRegras2').addEventListener('click', closeRegras);
+  $('modalRegras').addEventListener('click', e => { if (e.target.id === 'modalRegras') closeRegras(); });
+
+  document.addEventListener('keydown', e => {
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    const inInput = tag === 'input' || tag === 'textarea' || tag === 'select';
+    if (e.key === '/' && !inInput) {
+      e.preventDefault();
+      $('filtroBusca').focus();
+    } else if (e.key === 'Escape') {
+      closeRegras();
+      if (document.activeElement === $('filtroBusca') && state.busca) {
+        state.busca = '';
+        $('filtroBusca').value = '';
+        renderAll();
+      }
+    }
+  });
+
+  carregarDashboard(false);
+});
+</script>
+</body>
+</html>

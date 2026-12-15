@@ -269,26 +269,81 @@ $("enviar").onclick = async () => {
 
 /* ---------- Push ---------- */
 const pushOk = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-const b64 = s => { const r = atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); };
+const b64 = s => {
+  const r = atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from([...r].map(c => c.charCodeAt(0)));
+};
+const toB64Url = buf => btoa(String.fromCharCode(...new Uint8Array(buf)))
+  .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
 async function assinar() {
   try {
-    const reg = await navigator.serviceWorker.register("/avisos/push-sw.js"); await navigator.serviceWorker.ready;
-    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID_PUBLIC) });
-    const j = sub.toJSON();
-    const { error } = await sb.from("push_inscricoes").upsert({ endpoint: j.endpoint, email: perfil.email, p256dh: j.keys.p256dh, auth: j.keys.auth });
-    return !error;
-  } catch (_) { return false; }
-}
-async function iniciarPush() {
-  const t = $("pushTxt"); $("pushBtn").hidden = true;
-  if (!pushOk) { t.textContent = /iphone|ipad/i.test(navigator.userAgent) ? "No iPhone: toque em Compartilhar, depois em “Adicionar à Tela de Início”, abra o site por esse ícone e ative aqui." : "Este navegador não suporta notificações."; return; }
-  if (Notification.permission === "denied") { t.textContent = "Bloqueadas neste navegador. Libere nas configurações do site para receber alertas."; return; }
-  if (Notification.permission === "granted") { t.textContent = (await assinar()) ? "Ativadas neste aparelho ✓" : "Não foi possível registrar este aparelho. Tente recarregar."; return; }
-  t.textContent = "Receba um alerta quando chegar um aviso novo."; $("pushBtn").hidden = false;
-}
-$("pushBtn").onclick = async () => { await Notification.requestPermission(); iniciarPush(); };
+    const reg = await navigator.serviceWorker.register("push-sw.js");
+    await navigator.serviceWorker.ready;
 
-iniciar();
+    let sub = await reg.pushManager.getSubscription();
+    if (sub && sub.options?.applicationServerKey) {
+      const chaveAtual = toB64Url(sub.options.applicationServerKey);
+      if (chaveAtual !== VAPID_PUBLIC.trim()) {
+        await sub.unsubscribe();
+        sub = null;
+      }
+    }
+
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: b64(VAPID_PUBLIC.trim())
+      });
+    }
+
+    const j = sub.toJSON();
+    const { error } = await sb.from("push_inscricoes").upsert(
+      {
+        endpoint: j.endpoint,
+        email: perfil.email,
+        escola_id: escolaId,
+        p256dh: j.keys.p256dh,
+        auth: j.keys.auth
+      },
+      { onConflict: "endpoint" }
+    );
+
+    if (error) return { ok: false, motivo: error.message };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, motivo: err?.message || String(err) };
+  }
+}
+
+async function iniciarPush() {
+  const t = $("pushTxt");
+  $("pushBtn").hidden = true;
+  if (!pushOk) {
+    t.textContent = /iphone|ipad/i.test(navigator.userAgent)
+      ? "No iPhone: toque em Compartilhar, depois em “Adicionar à Tela de Início”, abra o site por esse ícone e ative aqui."
+      : "Este navegador não suporta notificações.";
+    return;
+  }
+  if (Notification.permission === "denied") {
+    t.textContent = "Bloqueadas neste navegador. Libere nas configurações do site para receber alertas.";
+    return;
+  }
+  if (Notification.permission === "granted") {
+    const res = await assinar();
+    t.textContent = res.ok
+      ? "Ativadas neste aparelho ✓"
+      : `Não foi possível registrar este aparelho (${res.motivo}).`;
+    return;
+  }
+  t.textContent = "Receba um alerta quando chegar um aviso novo.";
+  $("pushBtn").hidden = false;
+}
+
+$("pushBtn").onclick = async () => {
+  await Notification.requestPermission();
+  iniciarPush();
+};
 </script>
 </body>
 </html>

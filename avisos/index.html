@@ -272,7 +272,7 @@ const pushOk = "serviceWorker" in navigator && "PushManager" in window && "Notif
 const b64 = s => { const r = atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); };
 async function assinar() {
   try {
-    const reg = await navigator.serviceWorker.register("push-sw.js"); await navigator.serviceWorker.ready;
+    const reg = await navigator.serviceWorker.register("/avisos/push-sw.js"); await navigator.serviceWorker.ready;
     const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID_PUBLIC) });
     const j = sub.toJSON();
     const { error } = await sb.from("push_inscricoes").upsert({ endpoint: j.endpoint, email: perfil.email, p256dh: j.keys.p256dh, auth: j.keys.auth });

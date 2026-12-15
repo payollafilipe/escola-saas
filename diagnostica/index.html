@@ -1234,7 +1234,10 @@
     <p><strong id="vazioEscolaNome"></strong></p>
     <p id="vazioTextoLeitura">A direção ainda não publicou a planilha do SARESP para esta escola. Volte em breve.</p>
     <p id="vazioTextoEditor" hidden>Carregue a planilha .xlsx do SARESP para começar. Ela fica salva no Supabase desta escola e alimenta automaticamente o painel de metas e o perfil dos estudantes.</p>
-    <button type="button" class="btn btn-primary" id="btnVazioUpload" hidden>Carregar planilha (.xlsx)</button>
+   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" id="btnVazioUpload" hidden>Carregar planilha (.xlsx)</button>
+      <button type="button" class="btn btn-soft" id="btnVazioModelo" hidden>Baixar planilha modelo (.xlsx)</button>
+    </div>
   </section>
   <section class="panel gate" id="gateErro" hidden>
     <h2>Não foi possível abrir o painel</h2>
@@ -1265,6 +1268,12 @@
         <span id="txtSalvarRapido">Gerenciar avaliações</span>
       </button>
       <button type="button" class="btn btn-sm btn-primary" id="btnSelecionarArquivo">Escolher arquivo</button>
+      <button type="button" class="btn btn-sm btn-primary" id="btnSelecionarArquivo">Escolher arquivo</button>
+      <button type="button" class="btn btn-sm btn-soft" id="btnBaixarModelo" title="Baixar planilha Excel modelo limpa para preenchimento">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Baixar modelo (.xlsx)
+      </button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btnRestaurarPadrao" hidden>Ir para a padrão</button>
       <button type="button" class="btn btn-sm btn-ghost" id="btnRestaurarPadrao" hidden>Ir para a padrão</button>
     </div>
   </section>
@@ -2166,6 +2175,8 @@ function aplicarPermissoes() {
   $('vazioTextoLeitura').hidden = podeEditar;
   $('vazioTextoEditor').hidden = !podeEditar;
   $('saveBoxAtivo').hidden = !podeEditar;
+  $('btnBaixarModelo').hidden = !podeEditar;
+  $('btnVazioModelo').hidden = !podeEditar;
 }
 
 function mensagemDeErro(err) {
@@ -4165,6 +4176,110 @@ function exportClassifiedXlsx() {
   const wsResumo = XLSX.utils.aoa_to_sheet(resumoRows);
   XLSX.utils.book_append_sheet(wb, wsResumo, 'RESUMO');
 
+  function downloadTemplateXlsx() {
+  if (typeof XLSX === 'undefined') {
+    alert('A biblioteca Excel ainda está carregando. Aguarde um instante e tente novamente.');
+    return;
+  }
+
+  const TURMAS_MODELO = ['6A', '6B', '6C', '7A', '7B', '8A', '8B', '9A', '9B'];
+  const DISCIPLINAS_MODELO = [
+    'LÍNGUA PORTUGUESA',
+    'GEOGRAFIA',
+    'HISTÓRIA',
+    'MATEMÁTICA',
+    'CIÊNCIAS',
+    'INGLÊS'
+  ];
+  const TOTAL_LINHAS_ALUNOS = 40; // Linhas 3 a 42
+  const ultimaLinha = 2 + TOTAL_LINHAS_ALUNOS;
+
+  const wb = XLSX.utils.book_new();
+
+  // 1. Abas das turmas (limpas e com fórmulas prontas)
+  const colLetras = ['C', 'D', 'E', 'F', 'G', 'H'];
+  for (const turma of TURMAS_MODELO) {
+    const aoa = [];
+
+    // Linha 1: Cabeçalhos
+    aoa.push(['N°', 'NOME', ...DISCIPLINAS_MODELO, 'MÉDIA GERAL']);
+
+    // Linha 2: Médias da turma por disciplina e geral
+    const linhaMediaTurma = [null, null];
+    for (const letra of colLetras) {
+      linhaMediaTurma.push({
+        f: `IFERROR(AVERAGE(${letra}3:${letra}${ultimaLinha}),"")`,
+        z: '0.0'
+      });
+    }
+    linhaMediaTurma.push({
+      f: 'IFERROR(AVERAGE(C2:H2),"")',
+      z: '0.0'
+    });
+    aoa.push(linhaMediaTurma);
+
+    // Linhas 3 a 42: Espaços limpos para preenchimento + fórmula de média individual
+    for (let r = 3; r <= ultimaLinha; r++) {
+      aoa.push([
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        { f: `IFERROR(AVERAGE(C${r}:H${r}),"")`, z: '0.0' }
+      ]);
+    }
+
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!merges'] = [
+      { s: { r: 0, c: 0 }, e: { r: 1, c: 0 } }, // A1:A2
+      { s: { r: 0, c: 1 }, e: { r: 1, c: 1 } }  // B1:B2
+    ];
+    ws['!cols'] = [
+      { wch: 6 },  // N°
+      { wch: 42 }, // NOME
+      { wch: 20 }, // LÍNGUA PORTUGUESA
+      { wch: 14 }, // GEOGRAFIA
+      { wch: 14 }, // HISTÓRIA
+      { wch: 15 }, // MATEMÁTICA
+      { wch: 14 }, // CIÊNCIAS
+      { wch: 12 }, // INGLÊS
+      { wch: 15 }  // MÉDIA GERAL
+    ];
+
+    XLSX.utils.book_append_sheet(wb, ws, turma);
+  }
+
+  // 2. Aba de metas (lida automaticamente pelo painel)
+  const metaOuro = state?.data?.metas?.ouro ?? 7.6;
+  const metaDiamante = state?.data?.metas?.diamante ?? 7.9;
+  const wsMetas = XLSX.utils.aoa_to_sheet([
+    ['CONFIGURAÇÃO', 'OURO', 'DIAMANTE'],
+    ['META DA ESCOLA', metaOuro, metaDiamante]
+  ]);
+  wsMetas['!cols'] = [{ wch: 24 }, { wch: 14 }, { wch: 14 }];
+  XLSX.utils.book_append_sheet(wb, wsMetas, 'METAS');
+
+  // 3. Aba de instruções (ignorada na importação)
+  const wsInstrucoes = XLSX.utils.aoa_to_sheet([
+    ['INSTRUÇÕES DE PREENCHIMENTO — MODELO SARESP'],
+    ['1. Preencha os dados a partir da linha 3 em cada aba de turma (6A a 9B).'],
+    ['2. Não altere os títulos da linha 1 nem as fórmulas da linha 2 e da coluna I (MÉDIA GERAL).'],
+    ['3. Informe notas de 0 a 10. Linhas sem preenchimento são ignoradas automaticamente na importação.'],
+    ['4. Você pode duplicar, renomear ou adicionar abas de turmas seguindo exatamente o mesmo cabeçalho.'],
+    ['5. Ajuste as metas Ouro e Diamante na aba METAS, se necessário.']
+  ]);
+  wsInstrucoes['!cols'] = [{ wch: 95 }];
+  XLSX.utils.book_append_sheet(wb, wsInstrucoes, 'INSTRUCOES');
+
+  const outName = 'MODELO-SARESP-2026.xlsx';
+  XLSX.writeFile(wb, outName);
+  showToast(`Planilha modelo baixada: ${outName}`);
+}
+
   function buildStudentSheetRows(list) {
     const header = ['TURMA', 'N°', 'NOME'];
     for (const d of state.data.disciplinas) {
@@ -4493,6 +4608,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('btnExportarXlsx').addEventListener('click', exportClassifiedXlsx);
   $('btnExportarCsv').addEventListener('click', exportFilteredCsv);
+  $('btnBaixarModelo').addEventListener('click', downloadTemplateXlsx);
+  $('btnVazioModelo').addEventListener('click', downloadTemplateXlsx);
 
   const closeBoletim = () => { $('modalBoletim').hidden = true; };
   $('fecharBoletim').addEventListener('click', closeBoletim);

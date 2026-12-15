@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/tema-escola.js"></script>
   <style>
     :root {
       --bg:#f0f5fb; --card:#fff; --line:#d9e4f1; --ink:#0c1b33; --muted:#566b85;
@@ -46,7 +47,7 @@
     }
     a { color: inherit; }
 
-    /* Telas Centralizadas (Carregando / Login / Negado / Nova Senha) */
+    /* Telas Centralizadas */
     .panel-center {
       max-width:480px; margin:56px auto; text-align:center; background:var(--card);
       border:1px solid var(--line); border-radius:24px; padding:32px 24px; box-shadow:var(--shadow);
@@ -75,7 +76,7 @@
       flex:none; min-width:42px; height:42px; padding:0 8px; border-radius:13px;
       display:grid; place-items:center; color:#fff; font-family:var(--display);
       font-size:.92rem; font-weight:800; background:linear-gradient(135deg, var(--b800), var(--b500));
-      box-shadow:0 6px 16px rgba(11,92,171,.3);
+      box-shadow:0 6px 16px color-mix(in srgb, var(--blue-primary) 30%, transparent);
     }
     .brand-txt { min-width:0; }
     .brand-txt strong {
@@ -119,7 +120,7 @@
     .nav-item:hover { background:var(--b50); color:var(--ink); }
     .nav-item.active {
       background:var(--blue-primary); color:var(--on-primary);
-      box-shadow:0 6px 16px rgba(11,92,171,.24);
+      box-shadow:0 6px 16px color-mix(in srgb, var(--blue-primary) 26%, transparent);
     }
     .nav-badge {
       margin-left:auto; font-size:.74rem; font-weight:700; padding:1px 8px; border-radius:999px;
@@ -130,9 +131,7 @@
     .side-foot {
       margin-top:auto; padding-top:14px; border-top:1px solid var(--line); display:grid; gap:10px;
     }
-    .user-card {
-      display:flex; align-items:center; gap:10px; padding:6px;
-    }
+    .user-card { display:flex; align-items:center; gap:10px; padding:6px; }
     .avatar {
       width:34px; height:34px; border-radius:50%; flex:none;
       background:linear-gradient(135deg, var(--b500), var(--b700)); color:#fff;
@@ -245,6 +244,18 @@
     .b-off { background:var(--danger-bg); color:var(--danger); }
     .b-warn { background:var(--warn-bg); color:var(--warn); }
 
+    /* Paletas de Cor */
+    .paleta-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:10px; }
+    .paleta-opt {
+      display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px;
+      border:1.5px solid var(--line); background:var(--bg); color:var(--ink);
+      font:inherit; font-size:.86rem; font-weight:600; cursor:pointer; text-align:left;
+    }
+    .paleta-opt.sel { border-color:var(--blue-primary); background:var(--blue-light); }
+    .paleta-bolas { display:flex; align-items:center; flex:none; }
+    .paleta-bolas i { width:18px; height:18px; border-radius:50%; display:block; border:2px solid var(--card); }
+    .paleta-bolas i + i { margin-left:-6px; }
+
     /* Módulos & Ícones */
     .mod-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:8px; }
     .mod-item {
@@ -285,7 +296,7 @@
     .toast {
       position:fixed; bottom:20px; right:20px; z-index:90; padding:12px 18px; border-radius:14px;
       background:var(--b900); color:#fff; font-weight:600; font-size:.9rem; box-shadow:0 12px 30px rgba(0,0,0,.28);
-      max-width:min(400px, calc(100% - 40px));
+      max-width:min(420px, calc(100% - 40px));
     }
     .toast.err { background:var(--danger); }
     .toast.ok { background:var(--ok); }
@@ -363,7 +374,7 @@
         </div>
       </a>
 
-      <!-- Seletor de Escola (visível para Super Admin) -->
+      <!-- Seletor de Escola na Sidebar (Super Admin) -->
       <div class="school-box" id="boxSwitchEscola" hidden>
         <label for="selectEscolaAtiva">Escola em edição</label>
         <select id="selectEscolaAtiva"></select>
@@ -496,20 +507,23 @@
           <div class="panel-top">
             <div>
               <h2>Links da Intranet</h2>
-              <p>Atalhos exibidos nos quadros Drive, Formulários, Dashboards, Sistemas e Subsistemas da página inicial.</p>
+              <p>Atalhos exibidos nos quadros Subsistemas, Drive, Formulários, Dashboards e Sistemas da página inicial.</p>
             </div>
-            <button type="button" class="btn btn-primary" id="btnNovoLink">+ Novo link</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost" id="btnSyncModulos" title="Cria automaticamente os atalhos dos módulos liberados para esta escola">Sincronizar módulos</button>
+              <button type="button" class="btn btn-primary" id="btnNovoLink">+ Novo link</button>
+            </div>
           </div>
 
           <div class="toolbar">
             <input class="in" type="search" id="buscaLinks" placeholder="Buscar por título ou endereço...">
             <select class="in" id="filtroCatLink">
               <option value="">Todas as seções</option>
+              <option value="modulos">Subsistemas da Escola</option>
               <option value="drive">Drive da Escola</option>
               <option value="formularios">Formulários e serviços</option>
               <option value="dashboards">Dashboards e resultados</option>
               <option value="sistemas">Sistemas da SEDUC</option>
-              <option value="modulos">Subsistemas da Escola</option>
             </select>
           </div>
 
@@ -595,7 +609,7 @@
           <div class="panel-top">
             <div>
               <h2>Identidade e Configurações da Escola</h2>
-              <p>Define como a marca e o título aparecem para todos os professores que fizerem login nesta escola.</p>
+              <p>Define marca, cores e banner exibidos para todos os usuários desta escola.</p>
             </div>
           </div>
 
@@ -611,6 +625,12 @@
                 <label for="escSigla">Sigla (aparece no topo e no ícone)</label>
                 <input class="in" id="escSigla" maxlength="8" required placeholder="Ex: JMA">
               </div>
+            </div>
+
+            <div class="field" id="boxPaletaEscola">
+              <label>Paleta de cores do site</label>
+              <div class="paleta-grid" id="pickerPaleta"></div>
+              <small>Aplica-se à Intranet, ao painel de gestão e a todos os módulos que carregarem <code>/tema-escola.js</code>.</small>
             </div>
 
             <div id="camposExtrasEscola" hidden style="display:grid;gap:14px">
@@ -650,7 +670,7 @@
           <div class="panel-top">
             <div>
               <h2>Escolas e Licenças (Super Admin)</h2>
-              <p>Crie novas escolas, controle validade de licenças, habilite módulos e cadastre o diretor responsável.</p>
+              <p>Ao criar ou atualizar os módulos de uma escola, os links dos subsistemas são criados e sincronizados automaticamente.</p>
             </div>
             <button type="button" class="btn btn-primary" id="btnNovaEscolaSA">+ Nova escola</button>
           </div>
@@ -774,11 +794,11 @@
           <div class="field">
             <label for="lCategoria">Seção da Intranet *</label>
             <select class="in" id="lCategoria" required>
+              <option value="modulos">Subsistemas da Escola</option>
               <option value="drive">Drive da Escola</option>
               <option value="formularios">Formulários e serviços</option>
               <option value="dashboards">Dashboards e resultados</option>
               <option value="sistemas">Sistemas da SEDUC</option>
-              <option value="modulos">Subsistemas da Escola</option>
             </select>
           </div>
         </div>
@@ -956,7 +976,7 @@
           </div>
         </div>
         <div class="field">
-          <label>Módulos habilitados</label>
+          <label>Módulos habilitados (gera os links na Intranet automaticamente)</label>
           <label class="check-row" style="margin-bottom:6px">
             <input type="checkbox" id="saTodosModulos" checked>
             Liberar todos os módulos (*)
@@ -966,7 +986,7 @@
       </div>
       <div class="dlg-foot">
         <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
-        <button type="submit" class="btn btn-primary">Salvar escola</button>
+        <button type="submit" class="btn btn-primary">Salvar e sincronizar links</button>
       </div>
     </form>
   </dialog>
@@ -1005,31 +1025,32 @@
     sistemas: "Sistemas SEDUC"
   };
 
-  const TODOS_MODULOS = {
-    agenda: "Agenda Semanal",
-    atestados: "Atestados",
-    atribuicoes: "Atribuições",
-    avisos: "Avisos e Comunicados",
-    banco: "Banco de Aulas / Questões",
-    bonus: "Bônus",
-    cargasemanal: "Carga Semanal",
-    cobranca: "Cobrança de Registros",
-    "dashboard-alunos": "Dashboard de Alunos",
-    diagnostica: "Avaliação Diagnóstica / SARESP",
-    faltas: "Controle de Faltas",
-    horarioespecial: "Horário Especial",
-    horarios: "Grade de Horários",
-    links: "Links da Intranet",
-    ocorrencias: "Ocorrências",
-    pedidos: "Pedidos de Material",
-    professores: "Professores",
-    provas: "Calendário de Provas",
-    recuperacao: "Recuperação",
-    responsaveis: "Portal dos Responsáveis",
-    saida: "Saída Antecipada",
-    "senhas-alunos": "Senhas de Alunos",
-    substituicoes: "Substituições",
-    tarefas: "Tarefas"
+  /* Catálogo padrão dos módulos: ao liberar para a escola, cria automaticamente o card correspondente em links_intranet */
+  const CATALOGO_MODULOS = {
+    agenda:             { titulo: "Agenda Semanal",                 url: "/agenda/",             icone: "calendario",    categoria: "modulos", ordem: 10 },
+    avisos:             { titulo: "Avisos e Comunicados",           url: "/avisos/",             icone: "sino",          categoria: "modulos", ordem: 20 },
+    faltas:             { titulo: "Controle de Faltas",             url: "/faltas/",             icone: "faltas",        categoria: "modulos", ordem: 30 },
+    ocorrencias:        { titulo: "Ocorrências",                    url: "/ocorrencias/",        icone: "alerta",        categoria: "modulos", ordem: 40 },
+    saida:              { titulo: "Saída Antecipada",               url: "/saida/",              icone: "saida",         categoria: "modulos", ordem: 50 },
+    substituicoes:      { titulo: "Substituições",                  url: "/substituicoes/",      icone: "troca",         categoria: "modulos", ordem: 60 },
+    horarios:           { titulo: "Grade de Horários",              url: "/horarios/",           icone: "relogio",       categoria: "modulos", ordem: 70 },
+    horarioespecial:    { titulo: "Horário Especial",               url: "/horarioespecial/",    icone: "cronometro",    categoria: "modulos", ordem: 80 },
+    tarefas:            { titulo: "Tarefas",                        url: "/tarefas/",            icone: "tarefas",       categoria: "modulos", ordem: 90 },
+    provas:             { titulo: "Calendário de Provas",           url: "/provas/",             icone: "prova",         categoria: "modulos", ordem: 100 },
+    diagnostica:        { titulo: "Avaliação Diagnóstica / SARESP", url: "/diagnostica/",        icone: "grafico",       categoria: "modulos", ordem: 110 },
+    recuperacao:        { titulo: "Recuperação",                    url: "/recuperacao/",        icone: "boia",          categoria: "modulos", ordem: 120 },
+    banco:              { titulo: "Banco de Aulas / Questões",      url: "/banco/",              icone: "livro",         categoria: "modulos", ordem: 130 },
+    pedidos:            { titulo: "Pedidos de Material",            url: "/pedidos/",            icone: "pacote",        categoria: "modulos", ordem: 140 },
+    atestados:          { titulo: "Atestados",                      url: "/atestados/",          icone: "justificativa", categoria: "modulos", ordem: 150 },
+    atribuicoes:        { titulo: "Atribuições",                    url: "/atribuicoes/",        icone: "grade",         categoria: "modulos", ordem: 160 },
+    cargasemanal:       { titulo: "Carga Semanal",                  url: "/cargasemanal/",       icone: "planilha",      categoria: "modulos", ordem: 170 },
+    cobranca:           { titulo: "Cobrança de Registros",          url: "/cobranca/",           icone: "cobranca",      categoria: "modulos", ordem: 180 },
+    bonus:              { titulo: "Bônus",                          url: "/bonus/",              icone: "estrela",       categoria: "modulos", ordem: 190 },
+    "dashboard-alunos": { titulo: "Dashboard de Alunos",            url: "/dashboard-alunos/",   icone: "tendencia",     categoria: "dashboards", ordem: 200 },
+    professores:        { titulo: "Professores",                    url: "/professores/",        icone: "usuarios",      categoria: "modulos", ordem: 210 },
+    responsaveis:       { titulo: "Portal dos Responsáveis",        url: "/responsaveis/",       icone: "mensagem",      categoria: "modulos", ordem: 220 },
+    "senhas-alunos":    { titulo: "Senhas de Alunos",               url: "/senhas-alunos/",      icone: "escudo",        categoria: "modulos", ordem: 230 },
+    links:              { titulo: "Links Úteis",                    url: "/links/",              icone: "link",          categoria: "modulos", ordem: 240 }
   };
 
   const ICONES = {
@@ -1044,11 +1065,22 @@
     escola: '<path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-5h4v5"/>',
     bussola: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
     relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    cronometro: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/>',
     calendario: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     faltas: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 8l5 5M22 8l-5 5"/>',
     alerta: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
     saida: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
     troca: '<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    tarefas: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+    justificativa: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/>',
+    grade: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11M15 9v11"/>',
+    planilha: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+    cobranca: '<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 7a7 7 0 0 1 0 10"/>',
+    estrela: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
+    usuarios: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    mensagem: '<path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8 11h8M8 14.5h5"/>',
+    escudo: '<path d="M12 3l8 3.5v5.5c0 5-3.4 8.3-8 9.5-4.6-1.2-8-4.5-8-9.5V6.5z"/><path d="M9.5 12l2 2 3.5-4"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7L11 7.3"/><path d="M14 10a4 4 0 0 0-5.7 0L5.5 12.8a4 4 0 0 0 5.7 5.7L13 16.7"/>',
     caixa: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
     frasco: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9"/>',
     boia: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>'
@@ -1059,6 +1091,7 @@
   let escolaAtivaId = null;
   let escolaObj = null;
   let todasEscolas = [];
+  let paletaSelecionada = "azul";
 
   let dadosEquipe = [];
   let contatosMap = new Map();
@@ -1081,7 +1114,7 @@
     el.className = "toast " + tipo;
     el.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.hidden = true, 3800);
+    toastTimer = setTimeout(() => el.hidden = true, 4000);
   }
 
   function mostrarTela(nome) {
@@ -1142,6 +1175,73 @@
     });
   });
 
+  /* ===== SINCRONIZAÇÃO AUTOMÁTICA DE LINKS DOS MÓDULOS ===== */
+  function extrairSlugUrl(url) {
+    if (!url || /^https?:\/\//i.test(url)) return "";
+    return String(url).replace(/^\/+/, "").split(/[/?#]/)[0].replace(/\.html$/i, "").toLowerCase();
+  }
+
+  async function sincronizarLinksModulos(escolaId, modulosAtivos) {
+    if (!escolaId) return { adicionados: 0, removidos: 0 };
+
+    const listaAtivos = (!Array.isArray(modulosAtivos) || !modulosAtivos.length || modulosAtivos.includes("*"))
+      ? Object.keys(CATALOGO_MODULOS)
+      : modulosAtivos.filter(slug => Boolean(CATALOGO_MODULOS[slug]));
+    const setAtivos = new Set(listaAtivos);
+
+    const { data: existentes, error: errSel } = await sb
+      .from("links_intranet")
+      .select("id, url")
+      .eq("escola_id", escolaId);
+
+    if (errSel) throw errSel;
+
+    const slugsExistentes = new Set();
+    const idsParaRemover = [];
+
+    for (const item of (existentes || [])) {
+      const slug = extrairSlugUrl(item.url);
+      if (!slug || !CATALOGO_MODULOS[slug]) continue; // Preserva links manuais (Drive, SEDUC, Formulários)
+      if (setAtivos.has(slug)) {
+        slugsExistentes.add(slug);
+      } else {
+        idsParaRemover.push(item.id);
+      }
+    }
+
+    const paraInserir = listaAtivos
+      .filter(slug => !slugsExistentes.has(slug))
+      .map(slug => {
+        const cfg = CATALOGO_MODULOS[slug];
+        return {
+          escola_id: escolaId,
+          titulo: cfg.titulo,
+          categoria: cfg.categoria,
+          acao: null,
+          url: cfg.url,
+          icone: cfg.icone,
+          ordem: cfg.ordem,
+          destaque: false
+        };
+      });
+
+    if (paraInserir.length) {
+      const { error: errIns } = await sb.from("links_intranet").insert(paraInserir);
+      if (errIns) throw errIns;
+    }
+
+    if (idsParaRemover.length) {
+      const { error: errDel } = await sb
+        .from("links_intranet")
+        .delete()
+        .eq("escola_id", escolaId)
+        .in("id", idsParaRemover);
+      if (errDel) throw errDel;
+    }
+
+    return { adicionados: paraInserir.length, removidos: idsParaRemover.length };
+  }
+
   /* ===== INICIALIZAÇÃO ===== */
   async function iniciar() {
     if (location.hash.includes("type=recovery")) {
@@ -1166,7 +1266,6 @@
       p = res.data;
     }
 
-    // Verifica super_admin tanto na coluna perfis.super_admin quanto na RPC sou_super_admin (se existir)
     let rpcSuper = false;
     try {
       const { data: saFlag } = await sb.rpc("sou_super_admin");
@@ -1485,6 +1584,24 @@
     $("boxLinkUrl").hidden = Boolean($("lAcao").value);
   };
 
+  $("btnSyncModulos").onclick = async () => {
+    if (!escolaAtivaId) return avisar("Selecione uma escola primeiro.", "err");
+    $("btnSyncModulos").disabled = true;
+    try {
+      const r = await sincronizarLinksModulos(escolaAtivaId, escolaObj?.modulos_ativos);
+      await carregarDadosEscola(escolaAtivaId);
+      if (r.adicionados || r.removidos) {
+        avisar(`Sincronizado: ${r.adicionados} link(s) criado(s) e ${r.removidos} removido(s).`);
+      } else {
+        avisar("Todos os módulos liberados já estão cadastrados nos links.");
+      }
+    } catch (err) {
+      avisar("Erro ao sincronizar links: " + (err.message || err), "err");
+    } finally {
+      $("btnSyncModulos").disabled = false;
+    }
+  };
+
   function renderLinks() {
     const q = $("buscaLinks").value.trim().toLowerCase();
     const cat = $("filtroCatLink").value;
@@ -1496,7 +1613,7 @@
     });
 
     if (!filtrados.length) {
-      $("tbLinks").innerHTML = `<tr><td colspan="5" class="empty">Nenhum link cadastrado nesta seção.</td></tr>`;
+      $("tbLinks").innerHTML = `<tr><td colspan="5" class="empty">Nenhum link cadastrado. Clique em <b>Sincronizar módulos</b> para criar os atalhos dos módulos liberados.</td></tr>`;
       return;
     }
 
@@ -1783,12 +1900,42 @@
   };
 
   /* =========================================================
-     5. IDENTIDADE DA ESCOLA
+     5. IDENTIDADE DA ESCOLA + PALETA DE CORES
      ========================================================= */
+  function renderPickerPaleta(atual = "azul") {
+    paletaSelecionada = atual || "azul";
+    const lista = window.PALETAS_ESCOLA || [];
+    if (!lista.length) {
+      $("boxPaletaEscola").hidden = true;
+      return;
+    }
+    $("boxPaletaEscola").hidden = false;
+    $("pickerPaleta").innerHTML = lista.map(p => `
+      <button type="button" class="paleta-opt ${p.id === paletaSelecionada ? "sel" : ""}" data-paleta="${p.id}">
+        <span class="paleta-bolas">
+          <i style="background:${p.cor}"></i>
+          <i style="background:${p.acento}"></i>
+        </span>
+        <span>${esc(p.nome)}</span>
+      </button>
+    `).join("");
+
+    $("pickerPaleta").querySelectorAll(".paleta-opt").forEach(btn => {
+      btn.onclick = () => {
+        paletaSelecionada = btn.dataset.paleta;
+        if (window.aplicarPaletaEscola) window.aplicarPaletaEscola(paletaSelecionada, false);
+        $("pickerPaleta").querySelectorAll(".paleta-opt").forEach(b => b.classList.toggle("sel", b === btn));
+      };
+    });
+  }
+
   function preencherFormEscola() {
     if (!escolaObj) return;
     $("escNome").value = escolaObj.nome || "";
     $("escSigla").value = escolaObj.sigla || "";
+
+    if (window.aplicarPaletaEscola) window.aplicarPaletaEscola(escolaObj.tema_cor || "azul");
+    renderPickerPaleta(escolaObj.tema_cor || "azul");
 
     const temExtras = ["logo_url", "banner_data", "banner_titulo", "banner_texto"].some(k => k in escolaObj);
     $("camposExtrasEscola").hidden = !temExtras;
@@ -1809,7 +1956,7 @@
       : ["*"];
     $("listaModulosAtivos").innerHTML = mods.includes("*")
       ? `<span class="badge b-ok">Todos os módulos liberados</span>`
-      : mods.map(m => `<span class="badge b-blue">${esc(TODOS_MODULOS[m] || m)}</span>`).join("");
+      : mods.map(m => `<span class="badge b-blue">${esc(CATALOGO_MODULOS[m]?.titulo || m)}</span>`).join("");
   }
 
   $("formEscola").onsubmit = async (e) => {
@@ -1819,6 +1966,7 @@
       nome: $("escNome").value.trim(),
       sigla: $("escSigla").value.trim().toUpperCase()
     };
+    if ("tema_cor" in escolaObj) payload.tema_cor = paletaSelecionada;
     if ("logo_url" in escolaObj) payload.logo_url = $("escLogo").value.trim() || null;
     if ("banner_data" in escolaObj) payload.banner_data = $("escBannerData").value || null;
     if ("banner_titulo" in escolaObj) payload.banner_titulo = $("escBannerTitulo").value.trim() || null;
@@ -1826,7 +1974,8 @@
 
     const { error } = await sb.from("escolas").update(payload).eq("id", escolaAtivaId);
     if (error) return avisar("Erro ao atualizar escola: " + error.message, "err");
-    avisar("Dados da escola salvos!");
+    if (window.aplicarPaletaEscola) window.aplicarPaletaEscola(paletaSelecionada, true);
+    avisar("Dados e cores da escola salvos!");
     if (isSuperAdmin) await carregarTodasEscolas();
     await carregarDadosEscola(escolaAtivaId);
   };
@@ -1835,10 +1984,10 @@
      6. SUPER ADMIN (ESCOLAS)
      ========================================================= */
   function montarCheckboxesModulosSA() {
-    $("saModGrid").innerHTML = Object.entries(TODOS_MODULOS).map(([slug, label]) =>
+    $("saModGrid").innerHTML = Object.entries(CATALOGO_MODULOS).map(([slug, cfg]) =>
       `<label class="mod-item">
         <input type="checkbox" name="saMod" value="${slug}">
-        <span>${esc(label)}</span>
+        <span>${esc(cfg.titulo)}</span>
       </label>`
     ).join("");
 
@@ -1939,15 +2088,30 @@
     };
 
     const res = editEscolaSAId
-      ? await sb.from("escolas").update(payload).eq("id", editEscolaSAId)
+      ? await sb.from("escolas").update(payload).eq("id", editEscolaSAId).select().single()
       : await sb.from("escolas").insert(payload).select().single();
 
     if (res.error) return avisar("Erro ao salvar escola: " + res.error.message, "err");
+
+    const idAlvo = editEscolaSAId || res.data?.id;
+    let msgSync = "";
+    try {
+      const r = await sincronizarLinksModulos(idAlvo, modulos_ativos);
+      if (r.adicionados || r.removidos) {
+        msgSync = ` (${r.adicionados} link(s) criado(s), ${r.removidos} removido(s))`;
+      }
+    } catch (err) {
+      avisar("Escola salva, mas falhou ao criar links: " + (err.message || err), "err");
+      $("dlgEscolaSA").close();
+      await carregarTodasEscolas();
+      return;
+    }
+
     $("dlgEscolaSA").close();
-    avisar(editEscolaSAId ? "Escola atualizada!" : "Nova escola criada!");
+    avisar((editEscolaSAId ? "Escola atualizada!" : "Nova escola criada!") + msgSync);
     await carregarTodasEscolas();
-    if (!editEscolaSAId && res.data?.id) {
-      escolaAtivaId = res.data.id;
+    if (idAlvo) {
+      escolaAtivaId = idAlvo;
       $("selectEscolaAtiva").value = escolaAtivaId;
     }
     await carregarDadosEscola(escolaAtivaId);

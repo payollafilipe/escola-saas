@@ -3,226 +3,841 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gestão Escolar · Portal Central</title>
+<title>Gestão Escolar · Painel Administrativo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f0f5fb;--card:#fff;--line:#d9e4f1;--ink:#0c1b33;--muted:#566b85;--b900:#071e3d;--b800:#0b2f5c;--b700:#0b4a8f;--b500:#2f80d8;
-  --blue:#0b5cab;--on:#fff;--light:#edf4fc;--bb:#bfd5ed;--danger:#c5221f;--ok:#137333;--okbg:#e6f4ea;--warn:#b25205;--warnbg:#fff4e5;
-  --shadow:0 1px 2px rgba(15,30,54,.05),0 8px 24px rgba(11,47,92,.07);
-  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--text:"Public Sans","Segoe UI",system-ui,sans-serif;color-scheme:light;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root{--bg:#07111d;--card:#0e1d32;--line:#21344f;--ink:#e6eefa;--muted:#93a6bf;--blue:#5aa2ec;--on:#06101c;
-  --light:#12253f;--bb:#26456f;--danger:#f28b82;--ok:#81c995;--okbg:#10301c;--warn:#ffb573;--warnbg:#4a2808;color-scheme:dark}}
+:root{
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --card:#ffffff;
+  --sidebar:#0b172a;
+  --sidebar-ink:#e2e8f0;
+  --sidebar-muted:#94a3b8;
+  --sidebar-line:rgba(255,255,255,.08);
+  --sidebar-hover:rgba(255,255,255,.06);
+  --sidebar-active:rgba(59,130,246,.18);
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --blue:#1d4ed8;
+  --blue-hover:#1e40af;
+  --blue-soft:#eff6ff;
+  --bb:#bfdbfe;
+  --on:#ffffff;
+  --light:#f8fafc;
+  --ok:#15803d;
+  --okbg:#dcfce7;
+  --warn:#b45309;
+  --warnbg:#fef3c7;
+  --danger:#dc2626;
+  --dangerbg:#fee2e2;
+  --purple:#6d28d9;
+  --purplebg:#ede9fe;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04);
+  --shadow:0 1px 3px rgba(15,23,42,.06),0 10px 28px -8px rgba(15,23,42,.08);
+  --shadow-lg:0 20px 50px -12px rgba(15,23,42,.25);
+  --radius:16px;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --text:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#09111f;
+  --surface:#0f1b2e;
+  --card:#0f1b2e;
+  --sidebar:#060c17;
+  --line:#1e2d45;
+  --line-strong:#2b4060;
+  --ink:#f1f5f9;
+  --muted:#94a3b8;
+  --blue:#3b82f6;
+  --blue-hover:#60a5fa;
+  --blue-soft:rgba(59,130,246,.14);
+  --bb:#1e3a8a;
+  --on:#ffffff;
+  --light:#132238;
+  --ok:#4ade80;
+  --okbg:rgba(22,163,74,.18);
+  --warn:#fbbf24;
+  --warnbg:rgba(217,119,6,.2);
+  --danger:#f87171;
+  --dangerbg:rgba(220,38,38,.18);
+  --purple:#a78bfa;
+  --purplebg:rgba(124,58,237,.2);
+  --shadow:0 1px 3px rgba(0,0,0,.25),0 12px 30px -8px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;color:var(--ink);font-family:var(--text);line-height:1.5;
-  background:radial-gradient(900px 500px at 85% -10%,rgba(47,128,216,.18),transparent 60%),radial-gradient(700px 400px at -10% 10%,rgba(34,184,230,.12),transparent 60%),var(--bg);background-attachment:fixed}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--text);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
 [hidden]{display:none!important}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px 48px;display:grid;gap:22px}
-.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;margin:0 -20px;
-  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:1.15rem}
-.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;background:linear-gradient(135deg,var(--b800),var(--b500));box-shadow:0 6px 16px rgba(11,92,171,.35)}
-.brand small{display:block;font-family:var(--text);font-weight:500;font-size:.8rem;color:var(--muted)}
-.voltar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);text-decoration:none}
-.voltar:hover{color:var(--ink);border-color:var(--blue)}
-.voltar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.session{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 5px 5px 16px;box-shadow:var(--shadow);font-size:.9rem}
-.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--b500),var(--b700));color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
-.btn{font:inherit;font-size:.88rem;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
-.btn-primary{background:var(--blue);color:var(--on)}.btn-primary:hover{background:var(--b500)}
-.btn-ghost{background:transparent;color:var(--muted);border-color:var(--line)}.btn-ghost:hover{color:var(--ink);border-color:var(--bb)}
-.btn-danger{background:transparent;color:var(--danger);border-color:color-mix(in srgb,var(--danger) 35%,transparent)}.btn-danger:hover{background:color-mix(in srgb,var(--danger) 10%,transparent)}
-.btn.sm{padding:5px 12px;font-size:.8rem}
-.btn:disabled{opacity:.6;cursor:wait}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
-.panel h2{margin:0;font-family:var(--display);font-weight:700;font-size:1.22rem;display:flex;align-items:center;gap:10px}
-.panel h2::before{content:"";width:6px;height:1.1em;border-radius:3px;background:linear-gradient(var(--b500),var(--b700))}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.sub{margin:2px 0 0 16px;font-size:.86rem;color:var(--muted)}
-.center{max-width:460px;margin:40px auto;text-align:center}.center p{color:var(--muted)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tab{font:inherit;font-size:.9rem;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
-.tab.ativo{background:var(--blue);border-color:var(--blue);color:var(--on)}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.full{grid-column:1/-1}
-label.f{display:grid;gap:5px;font-size:.84rem;font-weight:600;color:var(--muted)}
-.in{font:inherit;font-size:.94rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
-textarea.in{min-height:90px;resize:vertical}
-.msg{font-size:.88rem;margin:0;color:var(--danger)}.msg.ok{color:var(--ok)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.kpi{background:var(--light);border:1px solid var(--bb);border-radius:16px;padding:14px 16px}
-.kpi b{font-family:var(--display);font-size:1.5rem;display:block}
-.kpi span{font-size:.82rem;color:var(--muted)}
-.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
-.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-.tbl th{font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:var(--bg)}
-.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
-.b-ok{background:var(--okbg);color:var(--ok)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-off{background:color-mix(in srgb,var(--danger) 15%,transparent);color:var(--danger)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
-.card-mini{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
+a{color:inherit}
+
+/* ========== TELAS DE ACESSO / LOADING ========== */
+.auth-shell{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  background:
+    radial-gradient(800px 420px at 85% -5%, rgba(37,99,235,.16), transparent 60%),
+    radial-gradient(700px 420px at 5% 100%, rgba(14,165,233,.12), transparent 60%),
+    var(--bg);
+}
+.auth-card{
+  width:100%;
+  max-width:440px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:32px 28px;
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+.auth-logo{
+  width:52px;height:52px;border-radius:15px;margin:0 auto 16px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#1d4ed8,#0ea5e9);
+  color:#fff;font-family:var(--display);font-weight:800;font-size:1.1rem;
+  box-shadow:0 10px 24px -6px rgba(29,78,216,.45);
+}
+.auth-card h2{margin:0 0 6px;font-family:var(--display);font-size:1.35rem;font-weight:700}
+.auth-card p{color:var(--muted);margin:0 0 16px;font-size:.92rem}
+.spinner{
+  width:34px;height:34px;border-radius:50%;margin:0 auto 14px;
+  border:3px solid var(--line);border-top-color:var(--blue);
+  animation:spin .75s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ========== APP SHELL (SIDEBAR + MAIN) ========== */
+.app-shell{
+  display:grid;
+  grid-template-columns:268px minmax(0,1fr);
+  min-height:100vh;
+}
+.sidebar{
+  position:sticky;top:0;height:100vh;
+  background:var(--sidebar);
+  color:var(--sidebar-ink);
+  border-right:1px solid var(--sidebar-line);
+  display:flex;flex-direction:column;
+  z-index:60;
+  transition:transform .24s ease;
+}
+.sb-head{
+  padding:20px 18px 16px;
+  border-bottom:1px solid var(--sidebar-line);
+  display:flex;align-items:center;gap:12px;
+}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;flex:0 0 42px;
+  display:grid;place-items:center;
+  font-family:var(--display);font-weight:800;font-size:.95rem;color:#fff;
+  background:linear-gradient(135deg,#2563eb,#06b6d4);
+  box-shadow:0 8px 18px -4px rgba(37,99,235,.55);
+}
+.sb-title{min-width:0}
+.sb-title strong{
+  display:block;font-family:var(--display);font-size:1rem;font-weight:700;
+  color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sb-title small{
+  display:block;font-size:.76rem;color:var(--sidebar-muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sb-nav{
+  flex:1;overflow-y:auto;padding:14px 12px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.sb-section{
+  font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--sidebar-muted);padding:12px 10px 6px;
+}
+.nav-item{
+  width:100%;display:flex;align-items:center;gap:11px;
+  padding:10px 12px;border-radius:11px;border:0;background:transparent;
+  color:var(--sidebar-ink);font:inherit;font-size:.88rem;font-weight:500;
+  text-decoration:none;cursor:pointer;text-align:left;
+  transition:background .15s,color .15s;
+}
+.nav-item svg{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.nav-item:hover{background:var(--sidebar-hover);color:#fff}
+.nav-item.ativo{background:var(--sidebar-active);color:#93c5fd;font-weight:600}
+.nav-item.ativo svg{opacity:1;stroke:#60a5fa}
+.nav-pill{
+  margin-left:auto;font-size:.72rem;font-weight:700;padding:2px 8px;
+  border-radius:999px;background:rgba(255,255,255,.1);color:#cbd5e1;
+}
+.sb-lic-card{
+  margin:0 12px 12px;padding:12px;border-radius:12px;
+  background:rgba(255,255,255,.04);border:1px solid var(--sidebar-line);
+  font-size:.78rem;
+}
+.sb-lic-card .lic-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.sb-lic-card strong{color:#fff;font-size:.82rem}
+.sb-lic-card span{color:var(--sidebar-muted)}
+.sb-foot{
+  padding:14px 14px 16px;
+  border-top:1px solid var(--sidebar-line);
+  display:flex;align-items:center;gap:10px;
+}
+.avatar{
+  width:34px;height:34px;border-radius:10px;flex:0 0 34px;
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+  color:#fff;display:grid;place-items:center;font-weight:700;font-size:.88rem;
+}
+.sb-user{min-width:0;flex:1}
+.sb-user strong{display:block;color:#fff;font-size:.83rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-user small{display:block;color:var(--sidebar-muted);font-size:.73rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn-dark{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--sidebar-line);
+  background:transparent;color:var(--sidebar-muted);display:grid;place-items:center;cursor:pointer;
+}
+.icon-btn-dark:hover{background:rgba(239,68,68,.15);color:#fca5a5;border-color:rgba(239,68,68,.3)}
+.icon-btn-dark svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ========== ÁREA PRINCIPAL ========== */
+.main-col{display:flex;flex-direction:column;min-width:0}
+.topbar{
+  position:sticky;top:0;z-index:40;
+  height:66px;padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.tb-left{display:flex;align-items:center;gap:12px;min-width:0}
+.menu-toggle{
+  display:none;width:38px;height:38px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  place-items:center;cursor:pointer;
+}
+.menu-toggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.page-heading{min-width:0}
+.page-heading h1{
+  margin:0;font-family:var(--display);font-size:1.2rem;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.page-heading p{
+  margin:0;font-size:.8rem;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tb-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.content{
+  padding:24px 28px 48px;
+  max-width:1360px;width:100%;margin:0 auto;
+  display:grid;gap:22px;
+}
+
+/* ========== COMPONENTES UI ========== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font:inherit;font-size:.86rem;font-weight:600;
+  padding:9px 16px;border-radius:10px;border:1px solid transparent;
+  cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s,transform .08s;
+}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-primary{background:var(--blue);color:var(--on);box-shadow:0 2px 6px rgba(29,78,216,.24)}
+.btn-primary:hover{background:var(--blue-hover)}
+.btn-soft{background:var(--blue-soft);color:var(--blue);border-color:var(--bb)}
+.btn-soft:hover{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--line-strong);background:var(--light)}
+.btn-danger{background:transparent;color:var(--danger);border-color:color-mix(in srgb,var(--danger) 35%,transparent)}
+.btn-danger:hover{background:var(--dangerbg)}
+.btn-ok{background:var(--okbg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 25%,transparent)}
+.btn.sm{padding:6px 11px;font-size:.79rem;border-radius:8px}
+.btn.icon-only{width:38px;height:38px;padding:0}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow-sm);
+}
+.panel-head{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:14px;flex-wrap:wrap;margin-bottom:18px;
+}
+.panel-head h2{margin:0;font-family:var(--display);font-size:1.1rem;font-weight:700}
+.panel-head .sub{margin:3px 0 0;font-size:.83rem;color:var(--muted)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow-sm);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.kpi-val{font-family:var(--display);font-size:1.75rem;font-weight:800;line-height:1.15;display:block}
+.kpi-lbl{font-size:.8rem;color:var(--muted);font-weight:500;margin-top:4px;display:block}
+.kpi-sub{font-size:.74rem;color:var(--muted);margin-top:6px;display:block}
+.kpi-ico{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:0 0 40px;
+}
+.kpi-ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico-blue{background:var(--blue-soft);color:var(--blue)}
+.ico-ok{background:var(--okbg);color:var(--ok)}
+.ico-warn{background:var(--warnbg);color:var(--warn)}
+.ico-danger{background:var(--dangerbg);color:var(--danger)}
+.ico-purple{background:var(--purplebg);color:var(--purple)}
+
+/* Formulários */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.full{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.in{
+  font:inherit;font-size:.9rem;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.in:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+textarea.in{min-height:86px;resize:vertical}
+.msg{font-size:.85rem;margin:0;color:var(--danger);font-weight:500}
+.msg.ok{color:var(--ok)}
+
+/* Barra de filtros & Busca */
+.toolbar{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;margin-bottom:14px;
+}
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{
+  font:inherit;font-size:.8rem;font-weight:600;padding:6px 12px;
+  border-radius:999px;border:1px solid var(--line);background:var(--bg);
+  color:var(--muted);cursor:pointer;transition:all .15s;
+}
+.pill:hover{border-color:var(--line-strong);color:var(--ink)}
+.pill.ativo{background:var(--blue);border-color:var(--blue);color:#fff}
+.search-wrap{position:relative;min-width:230px;flex:1;max-width:320px}
+.search-wrap svg{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none;
+}
+.search-wrap .in{padding-left:34px}
+
+/* Tabelas */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);
+}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+.tbl th,.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{
+  font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--muted);background:var(--light);white-space:nowrap;
+}
+.tbl tbody tr:hover{background:color-mix(in srgb,var(--blue) 3%,transparent)}
+.cell-main{font-weight:600;color:var(--ink);display:block}
+.cell-sub{font-size:.78rem;color:var(--muted);display:block}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* Badges */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap;
+}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.no-dot::before{display:none}
+.b-ok{background:var(--okbg);color:var(--ok)}
+.b-warn{background:var(--warnbg);color:var(--warn)}
+.b-off{background:var(--dangerbg);color:var(--danger)}
+.b-blue{background:var(--blue-soft);color:var(--blue)}
+.b-purple{background:var(--purplebg);color:var(--purple)}
+.b-neutral{background:var(--light);color:var(--muted);border:1px solid var(--line)}
+
+/* Seletor de Módulos (Presets + Categorias) */
+.mod-box{
+  background:var(--light);border:1px solid var(--line);border-radius:14px;padding:16px;
+  display:grid;gap:14px;
+}
+.mod-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.mod-presets{display:flex;gap:6px;flex-wrap:wrap}
+.preset-btn{
+  font:inherit;font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:8px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;
+}
+.preset-btn:hover{border-color:var(--blue);color:var(--blue)}
+.preset-btn.ativo{background:var(--blue);border-color:var(--blue);color:#fff}
+.mod-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.mod-cat{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;
+  display:grid;gap:8px;align-content:start;
+}
+.mod-cat-title{
+  font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.mod-check{
+  display:flex;align-items:center;gap:8px;font-size:.83rem;color:var(--ink);
+  cursor:pointer;user-select:none;padding:3px 4px;border-radius:6px;
+}
+.mod-check:hover{background:var(--light)}
+.mod-check input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer;margin:0}
+.mod-check code{font-size:.71rem;color:var(--muted);margin-left:auto}
+.mod-all-banner{
+  padding:10px 14px;border-radius:10px;background:var(--blue-soft);color:var(--blue);
+  font-size:.82rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Parâmetros & Cards */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card-mini{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;
+  display:grid;gap:12px;align-content:start;
+}
+.card-mini-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-mini-head strong{font-size:.94rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.tag-item{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--bb);font-size:.84rem}
-.tag-item button{border:0;background:none;color:var(--danger);font-weight:700;cursor:pointer;padding:0 2px}
-dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(640px,calc(100% - 28px));max-height:90vh;background:var(--card);color:var(--ink);overflow:hidden}
+.tag-item{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;
+  background:var(--light);border:1px solid var(--line);font-size:.82rem;font-weight:500;
+}
+.tag-item button{
+  border:0;background:none;color:var(--muted);font-weight:700;cursor:pointer;
+  padding:0 2px;font-size:.95rem;line-height:1;
+}
+.tag-item button:hover{color:var(--danger)}
+
+/* Modais */
+dialog{
+  border:1px solid var(--line);border-radius:18px;padding:0;
+  width:min(780px,calc(100% - 24px));max-height:92vh;
+  background:var(--card);color:var(--ink);box-shadow:var(--shadow-lg);overflow:hidden;
+}
+dialog.sm-dlg{width:min(540px,calc(100% - 24px))}
 dialog[open]{display:flex;flex-direction:column}
-dialog::backdrop{background:rgba(7,17,29,.6);backdrop-filter:blur(4px)}
-.d-head,.d-foot{padding:14px 20px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.d-head{border-bottom:1px solid var(--line)}.d-foot{border-top:1px solid var(--line);justify-content:flex-end}
-.d-body{padding:20px;overflow:auto;display:grid;gap:14px}
-@media(max-width:640px){.wrap{padding:0 14px 32px}.panel{padding:18px}}
+dialog::backdrop{background:rgba(6,12,23,.65);backdrop-filter:blur(4px)}
+.d-head,.d-foot{
+  padding:16px 22px;background:var(--light);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.d-head{border-bottom:1px solid var(--line)}
+.d-head h3{margin:0;font-family:var(--display);font-size:1.08rem}
+.d-foot{border-top:1px solid var(--line);justify-content:flex-end}
+.d-body{padding:20px 22px;overflow:auto;display:grid;gap:16px}
+
+/* Quick renew strip */
+.quick-strip{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.quick-strip span{font-size:.78rem;color:var(--muted);font-weight:600;margin-right:4px}
+
+/* Toast Notifications */
+.toasts{
+  position:fixed;right:20px;bottom:20px;z-index:200;
+  display:grid;gap:10px;max-width:360px;width:calc(100% - 40px);pointer-events:none;
+}
+.toast{
+  pointer-events:auto;padding:12px 16px;border-radius:12px;
+  background:#0f172a;color:#f8fafc;font-size:.85rem;font-weight:500;
+  box-shadow:0 12px 28px rgba(0,0,0,.25);border-left:4px solid #3b82f6;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  animation:toastIn .2s ease;
+}
+.toast.ok{border-left-color:#22c55e}
+.toast.err{border-left-color:#ef4444}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Backdrop mobile */
+.sb-backdrop{
+  display:none;position:fixed;inset:0;background:rgba(6,12,23,.55);z-index:55;
+}
+
+@media(max-width:960px){
+  .app-shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:272px;transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .sb-backdrop.open{display:block}
+  .menu-toggle{display:grid}
+  .topbar{padding:0 16px}
+  .content{padding:18px 16px 40px}
+}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header class="topbar">
-    <div class="brand">
-      <a class="voltar" id="btnVoltar" href="/" title="Voltar à Intranet"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
-      <span class="brand-mark">JMA</span>
-      <div><span id="titTop">GESTÃO ESCOLAR</span><small id="subTop">Cadastros, equipe e configurações</small></div>
-    </div>
-    <div class="session" id="sessao" hidden>
-      <span class="avatar" id="avatar">?</span><span id="olaNome"></span>
-      <button class="btn btn-ghost" id="btnSair">Sair</button>
-    </div>
-  </header>
 
-  <section class="panel center" id="telaCarregando"><p>Carregando…</p></section>
-  <section class="panel center" id="telaLogin" hidden></section>
-  <section class="panel center" id="telaNegado" hidden>
-    <h2 style="justify-content:center">Acesso restrito</h2>
-    <p>A conta <strong id="emailNegado"></strong> não tem permissão de gestão.</p>
-    <button class="btn btn-ghost" id="btnSair2">Usar outra conta</button>
+<!-- ==================== TELA DE AUTENTICAÇÃO / ESTADOS ==================== -->
+<div class="auth-shell" id="authShell">
+  <section class="auth-card" id="telaCarregando">
+    <div class="spinner"></div>
+    <h2>Carregando painel</h2>
+    <p>Verificando sessão e permissões de acesso…</p>
   </section>
 
-  <!-- ÁREA MASTER (SUPER ADMIN: CONTROLE DE ESCOLAS E LICENÇAS) -->
-  <div id="areaMaster" hidden style="display:grid;gap:22px">
-    <div class="kpis" id="kpisMaster"></div>
+  <section class="auth-card" id="telaLogin" hidden></section>
 
-    <section class="panel">
-      <div class="head"><div><h2>Nova Escola / Cliente</h2><p class="sub">Cria a escola isolada, define a validade da licença e habilita o acesso do diretor(a)</p></div></div>
-      <form class="form" id="formNovaEscola">
-        <label class="f">Nome da Escola *<input class="in" id="neNome" required placeholder="Ex.: Colégio Modelo"></label>
-        <label class="f">Sigla (3 letras) *<input class="in" id="neSigla" maxlength="6" required placeholder="Ex.: MOD"></label>
-        <label class="f">Plano<select class="in" id="nePlano"><option value="mensal">Mensal</option><option value="trimestral">Trimestral</option><option value="semestral">Semestral</option><option value="anual" selected>Anual</option></select></label>
-        <label class="f">Validade da Licença<input class="in" type="date" id="neValidade"></label>
-        <label class="f">Nome do(a) Gestor(a) *<input class="in" id="neGestor" required placeholder="Nome completo"></label>
-        <label class="f">E-mail de Login do Gestor *<input class="in" type="email" id="neEmail" required placeholder="direcao@escola.com.br"></label>
-        <label class="f">Telefone / WhatsApp<input class="in" id="neTel" placeholder="(11) 99999-9999"></label>
-        <label class="f">Observações<input class="in" id="neObs" placeholder="Valor, contrato, detalhes"></label>
-        <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-          <button type="submit" class="btn btn-primary" id="btnCriarEsc">Cadastrar Escola e Liberar Acesso</button>
-          <p class="msg" id="msgMaster"></p>
-        </div>
-      </form>
-    </section>
+  <section class="auth-card" id="telaNegado" hidden>
+    <div class="auth-logo" style="background:linear-gradient(135deg,#dc2626,#f97316)">!</div>
+    <h2>Acesso restrito</h2>
+    <p>A conta <strong id="emailNegado"></strong> não possui permissão de gestão para esta área.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="/">Voltar ao Portal</a>
+      <button class="btn btn-ghost" id="btnSair2">Usar outra conta</button>
+    </div>
+  </section>
+</div>
 
-    <section class="panel">
-      <div class="head">
-        <div><h2>Escolas Cadastradas & Assinaturas</h2><p class="sub">Ative, suspenda ou renove a validade da licença em tempo real</p></div>
-        <input class="in" id="buscaEsc" style="max-width:260px" placeholder="Filtrar escola ou gestor…">
+<!-- ==================== SHELL PRINCIPAL DO PAINEL ==================== -->
+<div class="app-shell" id="appShell" hidden>
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <span class="brand-mark" id="sbMark">JMA</span>
+      <div class="sb-title">
+        <strong id="titTop">GESTÃO ESCOLAR</strong>
+        <small id="subTop">Painel Administrativo</small>
       </div>
-      <div style="overflow-x:auto">
-        <table class="tbl">
-          <thead><tr><th>Escola</th><th>Gestor / Contato</th><th>Plano</th><th>Validade</th><th>Status</th><th>Ações</th></tr></thead>
-          <tbody id="tbEscolas"></tbody>
-        </table>
+    </div>
+
+    <nav class="sb-nav" id="sbNav"></nav>
+
+    <div class="sb-lic-card" id="sbLicCard" hidden>
+      <div class="lic-row">
+        <strong id="sbLicPlano">Plano Anual</strong>
+        <span class="badge b-ok" id="sbLicBadge">Ativa</span>
       </div>
-    </section>
+      <span id="sbLicVal">Validade: —</span>
+    </div>
+
+    <div class="sb-foot">
+      <span class="avatar" id="avatar">?</span>
+      <div class="sb-user">
+        <strong id="olaNome">Usuário</strong>
+        <small id="olaPapel">—</small>
+      </div>
+      <button class="icon-btn-dark" id="btnSair" title="Sair da conta">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <div class="main-col">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="menu-toggle" id="btnMenu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="page-heading">
+          <h1 id="pageTitle">Visão Geral</h1>
+          <p id="pageSub">Administração centralizada</p>
+        </div>
+      </div>
+      <div class="tb-right">
+        <a class="btn btn-ghost sm" id="btnVoltar" href="/">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Intranet
+        </a>
+        <button class="btn btn-ghost icon-only" id="btnTema" title="Alternar tema claro/escuro">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ==================== ÁREA MASTER: ESCOLAS & ASSINATURAS ==================== -->
+      <div id="secMasterLista" hidden style="display:grid;gap:20px">
+        <div class="kpis" id="kpisMaster"></div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Escolas Cadastradas & Assinaturas</h2>
+              <p class="sub">Gerencie validades, status de licença e módulos liberados em tempo real</p>
+            </div>
+            <button class="btn btn-primary" onclick="irSecaoMaster('MasterNova')">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Nova Escola
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-pills" id="filtroEscPills">
+              <button class="pill ativo" data-f="todas">Todas</button>
+              <button class="pill" data-f="ativas">Ativas</button>
+              <button class="pill" data-f="vencendo">Vencendo (15d)</button>
+              <button class="pill" data-f="inativas">Suspensas / Vencidas</button>
+            </div>
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input class="in" id="buscaEsc" placeholder="Filtrar escola, sigla, gestor ou e-mail…">
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Instituição</th>
+                  <th>Gestor / Contato</th>
+                  <th>Plano & Módulos</th>
+                  <th>Validade</th>
+                  <th>Status</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbEscolas"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== ÁREA MASTER: NOVA ESCOLA ==================== -->
+      <div id="secMasterNova" hidden style="display:grid;gap:20px">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Cadastrar Nova Escola / Cliente</h2>
+              <p class="sub">Provisiona a escola isolada no banco, configura o pacote de módulos e libera o acesso do(a) gestor(a)</p>
+            </div>
+            <button class="btn btn-ghost sm" onclick="irSecaoMaster('MasterLista')">Voltar à lista</button>
+          </div>
+
+          <form id="formNovaEscola" style="display:grid;gap:18px">
+            <div class="form-grid">
+              <label class="f">Nome da Escola *<input class="in" id="neNome" required placeholder="Ex.: Colégio Estadual Modelo"></label>
+              <label class="f">Sigla (até 6 letras) *<input class="in" id="neSigla" maxlength="6" required placeholder="Ex.: MOD"></label>
+              <label class="f">Plano de Assinatura
+                <select class="in" id="nePlano">
+                  <option value="trial">Teste / Trial</option>
+                  <option value="mensal">Mensal</option>
+                  <option value="trimestral">Trimestral</option>
+                  <option value="semestral">Semestral</option>
+                  <option value="anual" selected>Anual</option>
+                </select>
+              </label>
+              <label class="f">Validade da Licença
+                <input class="in" type="date" id="neValidade">
+              </label>
+              <label class="f">Nome do(a) Gestor(a) *<input class="in" id="neGestor" required placeholder="Nome completo"></label>
+              <label class="f">E-mail de Login do Gestor *<input class="in" type="email" id="neEmail" required placeholder="direcao@escola.com.br"></label>
+              <label class="f">Telefone / WhatsApp<input class="in" id="neTel" placeholder="(11) 99999-9999"></label>
+              <label class="f">Observações Comerciais<input class="in" id="neObs" placeholder="Valor, contrato, detalhes"></label>
+            </div>
+
+            <div class="mod-box" id="modBoxNova"></div>
+
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <button type="submit" class="btn btn-primary" id="btnCriarEsc">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                Cadastrar Escola e Liberar Acesso
+              </button>
+              <button type="button" class="btn btn-ghost" id="btnResetNova">Limpar</button>
+              <p class="msg" id="msgMaster"></p>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- ==================== ÁREA ESCOLA: VISÃO GERAL & EQUIPE ==================== -->
+      <div id="secEquipe" hidden style="display:grid;gap:20px">
+        <div class="kpis" id="kpisEscola"></div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Equipe & Usuários da Escola</h2>
+              <p class="sub">Cadastre docentes e equipe administrativa. O usuário define a própria senha na aba "Primeiro acesso"</p>
+            </div>
+            <button class="btn btn-primary" id="btnNovoPf">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Novo Usuário
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-pills" id="filtroPfPills">
+              <button class="pill ativo" data-f="todos">Todos</button>
+              <button class="pill" data-f="professor">Professores</button>
+              <button class="pill" data-f="direcao">Direção</button>
+              <button class="pill" data-f="coordenacao">Coordenação</button>
+              <button class="pill" data-f="apoio">Portaria / Secretaria</button>
+            </div>
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input class="in" id="buscaPf" placeholder="Buscar por nome ou e-mail…">
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>E-mail / Contato</th>
+                  <th>Perfil</th>
+                  <th>Status</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbPerfis"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== ÁREA ESCOLA: ALUNOS ==================== -->
+      <div id="secAlunos" hidden style="display:grid;gap:20px">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Alunos & Responsáveis (<span id="totAl">0</span>)</h2>
+              <p class="sub">Base central utilizada em Faltas, Ocorrências, Saída Antecipada e Portal dos Responsáveis</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-ghost sm" id="btnExportAl">Exportar CSV</button>
+              <button class="btn btn-soft sm" id="btnAbrirLote">Importar em Lote</button>
+              <button class="btn btn-primary sm" id="btnNovoAl">
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo Aluno
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <select class="in" id="filtroTurmaAl" style="width:auto;min-width:170px">
+                <option value="">Todas as turmas</option>
+              </select>
+              <span class="badge b-neutral no-dot" id="badgeAlFiltro">0 exibidos</span>
+            </div>
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input class="in" id="buscaAl" placeholder="Buscar aluno, turma ou responsável…">
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Aluno</th>
+                  <th>Série</th>
+                  <th>Turma</th>
+                  <th>Responsável / WhatsApp</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbAlunos"></tbody>
+            </table>
+          </div>
+          <div id="alMaisWrap" hidden style="margin-top:14px;text-align:center">
+            <button class="btn btn-ghost sm" id="btnVerTodosAl">Mostrar todos os resultados</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== ÁREA ESCOLA: PARÂMETROS ==================== -->
+      <div id="secParametros" hidden style="display:grid;gap:20px">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Parâmetros Pedagógicos & Listas</h2>
+              <p class="sub">Personalize as opções exibidas nos formulários de ocorrências, pedidos, substituições e comunicados</p>
+            </div>
+          </div>
+          <div class="grid2" id="gridParams"></div>
+        </section>
+      </div>
+
+      <!-- ==================== ÁREA ESCOLA: DADOS DA ESCOLA & PLANO ==================== -->
+      <div id="secDadosEsc" hidden style="display:grid;gap:20px">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Identidade Institucional</h2>
+              <p class="sub" id="infoLicEsc">Carregando informações da licença…</p>
+            </div>
+          </div>
+          <form class="form-grid" id="formDadosEsc">
+            <label class="f">Nome da Instituição *<input class="in" id="deNome" required></label>
+            <label class="f">Sigla (cabeçalho do portal) *<input class="in" id="deSigla" maxlength="6" required></label>
+            <label class="f">CNPJ / Código INEP<input class="in" id="deCnpj"></label>
+            <label class="f">Diretor(a) Responsável<input class="in" id="deDiretor"></label>
+            <label class="f">Telefone<input class="in" id="deTel"></label>
+            <label class="f">E-mail Institucional<input class="in" type="email" id="deEmail"></label>
+            <label class="f">Cidade / UF<input class="in" id="deCidade"></label>
+            <label class="f">Limite de Aulas/Semana (Substituições)<input class="in" type="number" id="deLim" min="1" max="60"></label>
+            <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <button type="submit" class="btn btn-primary" id="btnSalvarDe">Salvar Alterações</button>
+              <p class="msg" id="msgDe"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Módulos da Licença Atual</h2>
+              <p class="sub">Recursos habilitados para a sua escola no plano contratado</p>
+            </div>
+          </div>
+          <div class="chips" id="listaModulosEscola"></div>
+        </section>
+      </div>
+    </main>
   </div>
+</div>
 
-  <!-- ÁREA DA ESCOLA (DIREÇÃO: DADOS, EQUIPE, ALUNOS E PARÂMETROS) -->
-  <div id="areaEscola" hidden style="display:grid;gap:22px">
-    <nav class="tabs" id="tabsEscola">
-      <button class="tab ativo" data-t="Equipe">Equipe & Usuários</button>
-      <button class="tab" data-t="Alunos">Alunos & Responsáveis</button>
-      <button class="tab" data-t="Parametros">Parâmetros & Links</button>
-      <button class="tab" data-t="DadosEsc">Dados da Escola</button>
-    </nav>
-
-    <!-- ABA EQUIPE -->
-    <section class="panel" id="secEquipe">
-      <div class="head"><div><h2>Cadastrar / Editar Usuário</h2><p class="sub">Após cadastrar o e-mail aqui, o usuário acessa via aba "Primeiro acesso" na tela de login</p></div></div>
-      <form class="form" id="formPerfil">
-        <label class="f">Nome Completo *<input class="in" id="pfNome" required></label>
-        <label class="f">E-mail *<input class="in" type="email" id="pfEmail" required></label>
-        <label class="f">Perfil de Acesso<select class="in" id="pfPapel"><option value="professor">Professor(a)</option><option value="direcao">Direção / Coordenação</option><option value="portaria">Portaria / Secretaria</option></select></label>
-        <label class="f">Telefone / WhatsApp<input class="in" id="pfTel" placeholder="(11) 99999-9999"></label>
-        <label class="f">Link Pasta Drive (opcional)<input class="in" id="pfDrive" placeholder="https://drive.google.com/..."></label>
-        <label class="f">Link Tutoria (opcional)<input class="in" id="pfTutoria" placeholder="https://..."></label>
-        <div class="full" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <button type="submit" class="btn btn-primary" id="btnSalvarPf">Salvar Usuário</button>
-          <button type="button" class="btn btn-ghost" id="btnLimparPf">Limpar</button>
-          <p class="msg" id="msgPf"></p>
-        </div>
-      </form>
-      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-      <div class="head"><h2>Equipe Cadastrada</h2><input class="in" id="buscaPf" style="max-width:260px" placeholder="Buscar por nome ou e-mail…"></div>
-      <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tbPerfis"></tbody></table></div>
-    </section>
-
-    <!-- ABA ALUNOS -->
-    <section class="panel" id="secAlunos" hidden>
-      <div class="head"><div><h2>Alunos & Contatos</h2><p class="sub">Cadastre alunos individualmente ou cole uma lista em lote</p></div></div>
-      <form class="form" id="formAluno">
-        <input type="hidden" id="alId">
-        <label class="f">Nome do Aluno *<input class="in" id="alNome" required></label>
-        <label class="f">Série / Ano *<input class="in" id="alSerie" required placeholder="Ex.: 9º Ano"></label>
-        <label class="f">Turma *<input class="in" id="alTurma" required placeholder="Ex.: 9º A"></label>
-        <label class="f">Nome do Responsável<input class="in" id="alResp" placeholder="Opcional"></label>
-        <label class="f">WhatsApp Responsável<input class="in" id="alWhats" placeholder="5511999999999"></label>
-        <div class="full" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <button type="submit" class="btn btn-primary">Salvar Aluno</button>
-          <button type="button" class="btn btn-ghost" id="btnLimparAl">Limpar</button>
-          <button type="button" class="btn btn-ghost" id="btnAbrirLote">Importar em Lote</button>
-          <p class="msg" id="msgAl"></p>
-        </div>
-      </form>
-      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-      <div class="head"><h2>Lista de Alunos (<span id="totAl">0</span>)</h2><input class="in" id="buscaAl" style="max-width:260px" placeholder="Buscar aluno ou turma…"></div>
-      <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Aluno</th><th>Série</th><th>Turma</th><th>Responsável / WhatsApp</th><th>Ações</th></tr></thead><tbody id="tbAlunos"></tbody></table></div>
-    </section>
-
-    <!-- ABA PARÂMETROS -->
-    <section class="panel" id="secParametros" hidden>
-      <div class="head"><div><h2>Parâmetros Pedagógicos & Atalhos</h2><p class="sub">Personalize as listas usadas nos módulos da sua escola</p></div></div>
-      <div class="grid2" id="gridParams"></div>
-    </section>
-
-    <!-- ABA DADOS DA ESCOLA -->
-    <section class="panel" id="secDadosEsc" hidden>
-      <div class="head"><div><h2>Identidade da Escola & Licença</h2><p class="sub" id="infoLicEsc"></p></div></div>
-      <form class="form" id="formDadosEsc">
-        <label class="f">Nome da Instituição *<input class="in" id="deNome" required></label>
-        <label class="f">Sigla (exibida no cabeçalho) *<input class="in" id="deSigla" maxlength="6" required></label>
-        <label class="f">CNPJ / Código INEP<input class="in" id="deCnpj"></label>
-        <label class="f">Diretor(a) Responsável<input class="in" id="deDiretor"></label>
-        <label class="f">Telefone<input class="in" id="deTel"></label>
-        <label class="f">E-mail Institucional<input class="in" type="email" id="deEmail"></label>
-        <label class="f">Cidade / UF<input class="in" id="deCidade"></label>
-        <label class="f">Limite Aulas/Semana (Horários)<input class="in" type="number" id="deLim" min="1" max="60"></label>
-        <div class="full" style="display:flex;gap:12px;align-items:center">
-          <button type="submit" class="btn btn-primary">Salvar Alterações</button>
-          <p class="msg" id="msgDe"></p>
-        </div>
-      </form>
-    </section>
-  </div>
-</main>
-
-<!-- MODAL EDITAR LICENÇA (MASTER) -->
+<!-- ==================== MODAL EDITAR LICENÇA (MASTER) ==================== -->
 <dialog id="dlgLic">
-  <div class="d-head"><h3>Gerenciar Licença da Escola</h3><button class="btn btn-ghost sm" data-fechar>✕</button></div>
+  <div class="d-head">
+    <h3>Gerenciar Licença & Módulos da Escola</h3>
+    <button class="btn btn-ghost sm" data-fechar>✕</button>
+  </div>
   <div class="d-body">
     <input type="hidden" id="elId">
-    <label class="f">Nome da Escola<input class="in" id="elNome"></label>
-    <div class="form">
+    <div class="form-grid">
+      <label class="f full">Nome da Escola<input class="in" id="elNome"></label>
       <label class="f">Sigla<input class="in" id="elSigla" maxlength="6"></label>
-      <label class="f">Plano<select class="in" id="elPlano"><option value="mensal">Mensal</option><option value="trimestral">Trimestral</option><option value="semestral">Semestral</option><option value="anual">Anual</option></select></label>
-      <label class="f">Status da Licença<select class="in" id="elAtiva"><option value="true">Ativa (Liberada)</option><option value="false">Suspensa / Bloqueada</option></select></label>
+      <label class="f">Plano
+        <select class="in" id="elPlano">
+          <option value="trial">Teste / Trial</option>
+          <option value="mensal">Mensal</option>
+          <option value="trimestral">Trimestral</option>
+          <option value="semestral">Semestral</option>
+          <option value="anual">Anual</option>
+        </select>
+      </label>
+      <label class="f">Status da Licença
+        <select class="in" id="elAtiva">
+          <option value="true">Ativa (Acesso Liberado)</option>
+          <option value="false">Suspensa (Bloqueada)</option>
+        </select>
+      </label>
       <label class="f">Data de Validade<input class="in" type="date" id="elValidade"></label>
     </div>
-    <label class="f">Observações Internas<textarea class="in" id="elObs"></textarea></label>
+
+    <div class="quick-strip">
+      <span>Atalhos de validade:</span>
+      <button type="button" class="btn btn-ghost sm" onclick="ajustarValidadeModal(30)">+30 dias</button>
+      <button type="button" class="btn btn-ghost sm" onclick="ajustarValidadeModal(90)">+90 dias</button>
+      <button type="button" class="btn btn-ghost sm" onclick="ajustarValidadeModal(365)">+1 ano</button>
+      <button type="button" class="btn btn-ghost sm" onclick="ajustarValidadeModal(null)">Sem vencimento</button>
+    </div>
+
+    <div class="mod-box" id="modBoxEdit"></div>
+
+    <label class="f">Observações Internas<textarea class="in" id="elObs" placeholder="Histórico de pagamentos, contrato, combinados…"></textarea></label>
   </div>
   <div class="d-foot">
     <button class="btn btn-ghost" data-fechar>Cancelar</button>
@@ -230,19 +845,88 @@ dialog::backdrop{background:rgba(7,17,29,.6);backdrop-filter:blur(4px)}
   </div>
 </dialog>
 
-<!-- MODAL IMPORTAR ALUNOS EM LOTE -->
-<dialog id="dlgLote">
-  <div class="d-head"><h3>Importar Alunos em Lote</h3><button class="btn btn-ghost sm" data-fechar>✕</button></div>
+<!-- ==================== MODAL USUÁRIO (ESCOLA) ==================== -->
+<dialog id="dlgPerfil" class="sm-dlg">
+  <div class="d-head">
+    <h3 id="titDlgPf">Novo Usuário</h3>
+    <button class="btn btn-ghost sm" data-fechar>✕</button>
+  </div>
+  <form id="formPerfil">
+    <div class="d-body">
+      <div class="form-grid">
+        <label class="f full">Nome Completo *<input class="in" id="pfNome" required></label>
+        <label class="f full">E-mail de Acesso *<input class="in" type="email" id="pfEmail" required></label>
+        <label class="f">Perfil de Acesso
+          <select class="in" id="pfPapel">
+            <option value="professor">Professor(a)</option>
+            <option value="direcao">Direção</option>
+            <option value="coordenacao">Coordenação</option>
+            <option value="secretaria">Secretaria</option>
+            <option value="portaria">Portaria</option>
+          </select>
+        </label>
+        <label class="f">Telefone / WhatsApp<input class="in" id="pfTel" placeholder="(11) 99999-9999"></label>
+        <label class="f full">Link Pasta Drive (opcional)<input class="in" id="pfDrive" placeholder="https://drive.google.com/..."></label>
+        <label class="f full">Link Tutoria (opcional)<input class="in" id="pfTutoria" placeholder="https://..."></label>
+      </div>
+      <p class="msg" id="msgPf"></p>
+    </div>
+    <div class="d-foot">
+      <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn btn-primary" id="btnSalvarPf">Salvar Usuário</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ==================== MODAL ALUNO (ESCOLA) ==================== -->
+<dialog id="dlgAluno" class="sm-dlg">
+  <div class="d-head">
+    <h3 id="titDlgAl">Novo Aluno</h3>
+    <button class="btn btn-ghost sm" data-fechar>✕</button>
+  </div>
+  <form id="formAluno">
+    <div class="d-body">
+      <input type="hidden" id="alId">
+      <div class="form-grid">
+        <label class="f full">Nome do Aluno *<input class="in" id="alNome" required></label>
+        <label class="f">Série / Ano *<input class="in" id="alSerie" required placeholder="Ex.: 9º Ano"></label>
+        <label class="f">Turma *<input class="in" id="alTurma" required placeholder="Ex.: 9º A"></label>
+        <label class="f">Nome do Responsável<input class="in" id="alResp" placeholder="Opcional"></label>
+        <label class="f">WhatsApp Responsável<input class="in" id="alWhats" placeholder="5511999999999"></label>
+      </div>
+      <p class="msg" id="msgAl"></p>
+    </div>
+    <div class="d-foot">
+      <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn btn-primary" id="btnSalvarAl">Salvar Aluno</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ==================== MODAL IMPORTAR ALUNOS EM LOTE ==================== -->
+<dialog id="dlgLote" class="sm-dlg">
+  <div class="d-head">
+    <h3>Importar Alunos em Lote</h3>
+    <button class="btn btn-ghost sm" data-fechar>✕</button>
+  </div>
   <div class="d-body">
-    <p style="margin:0;font-size:.88rem;color:var(--muted)">Cole uma linha por aluno no formato: <b>Nome; Série; Turma; Responsável; WhatsApp</b> (os dois últimos são opcionais).</p>
-    <textarea class="in" id="txtLote" style="min-height:180px" placeholder="Ana Clara Silva; 9º Ano; 9º A; Maria Silva; 5511999999999&#10;Bruno Oliveira; 9º Ano; 9º A"></textarea>
-    <p class="msg" id="msgLote"></p>
+    <p style="margin:0;font-size:.85rem;color:var(--muted)">
+      Cole uma linha por aluno separada por <b>ponto e vírgula (;)</b> ou <b>TAB</b> (copiado direto do Excel/Google Sheets):<br>
+      <b>Nome; Série; Turma; Responsável; WhatsApp</b> (os dois últimos são opcionais).
+    </p>
+    <textarea class="in" id="txtLote" style="min-height:190px;font-family:monospace;font-size:.82rem" placeholder="Ana Clara Silva; 9º Ano; 9º A; Maria Silva; 5511999999999&#10;Bruno Oliveira; 9º Ano; 9º A"></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="badge b-neutral no-dot" id="lotePreview">0 linhas válidas</span>
+      <p class="msg" id="msgLote"></p>
+    </div>
   </div>
   <div class="d-foot">
     <button class="btn btn-ghost" data-fechar>Cancelar</button>
     <button class="btn btn-primary" id="btnExecLote">Importar Agora</button>
   </div>
 </dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/auth-escola.js"></script>
@@ -252,176 +936,697 @@ const SUPABASE_KEY = "sb_publishable_K-SXUOa4fOPqH9IuQr0C3w_lWu-3Xga";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 window.sb = sb;
 
+/* ==================== CATÁLOGO DE MÓDULOS & PRESETS ==================== */
+const CATALOGO_MODULOS = [
+  {
+    cat: "Dia a Dia & Secretaria",
+    itens: [
+      { slug: "faltas", nome: "Controle de Faltas" },
+      { slug: "ocorrencias", nome: "Ocorrências" },
+      { slug: "avisos", nome: "Avisos e Comunicados" },
+      { slug: "saida", nome: "Saída Antecipada" },
+      { slug: "atestados", nome: "Atestados" },
+      { slug: "pedidos", nome: "Pedidos de Material" },
+      { slug: "responsaveis", nome: "Portal dos Responsáveis" },
+      { slug: "senhas-alunos", nome: "Senhas de Alunos" }
+    ]
+  },
+  {
+    cat: "Horários & Docentes",
+    itens: [
+      { slug: "horarios", nome: "Grade de Horários" },
+      { slug: "substituicoes", nome: "Substituições" },
+      { slug: "horarioespecial", nome: "Horário Especial" },
+      { slug: "atribuicoes", nome: "Atribuições" },
+      { slug: "cargasemanal", nome: "Carga Semanal" },
+      { slug: "professores", nome: "Professores" }
+    ]
+  },
+  {
+    cat: "Pedagógico & Avaliações",
+    itens: [
+      { slug: "provas", nome: "Calendário de Provas" },
+      { slug: "recuperacao", nome: "Recuperação" },
+      { slug: "diagnostica", nome: "Diagnóstica / SARESP" },
+      { slug: "dashboard-alunos", nome: "Dashboard de Alunos" },
+      { slug: "banco", nome: "Banco de Aulas / Questões" },
+      { slug: "tarefas", nome: "Tarefas" }
+    ]
+  },
+  {
+    cat: "Gestão & Rotina",
+    itens: [
+      { slug: "agenda", nome: "Agenda Semanal" },
+      { slug: "cobranca", nome: "Cobrança de Registros" },
+      { slug: "bonus", nome: "Bônus" },
+      { slug: "links", nome: "Links da Intranet" }
+    ]
+  }
+];
+
+const TODOS_SLUGS = CATALOGO_MODULOS.flatMap(g => g.itens.map(i => i.slug));
+const MAPA_MODULOS = Object.fromEntries(CATALOGO_MODULOS.flatMap(g => g.itens.map(i => [i.slug, i.nome])));
+
+const PRESETS_MODULOS = {
+  completo: { label: "Completo (Todos)", slugs: ["*"] },
+  essencial: { label: "Essencial", slugs: ["avisos", "faltas", "ocorrencias", "horarios", "saida", "pedidos"] },
+  pedagogico: {
+    label: "Pedagógico",
+    slugs: ["avisos", "faltas", "ocorrencias", "horarios", "substituicoes", "atribuicoes", "saida", "pedidos", "atestados", "provas", "recuperacao", "tarefas", "cobranca", "agenda"]
+  }
+};
+
+const PAPEIS_LABEL = {
+  professor: { txt: "Professor(a)", cls: "b-blue" },
+  direcao: { txt: "Direção", cls: "b-purple" },
+  coordenacao: { txt: "Coordenação", cls: "b-warn" },
+  secretaria: { txt: "Secretaria", cls: "b-neutral" },
+  portaria: { txt: "Portaria", cls: "b-neutral" }
+};
+
+/* ==================== UTILITÁRIOS ==================== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hoje = () => new Date().toLocaleDateString("sv");
 const fmt = d => d ? String(d).split("-").reverse().join("/") : "Sem vencimento";
-const tela = n => ["Carregando","Login","Negado"].forEach(x => $("tela"+x).hidden = x !== n);
-const msg = (id, t, ok) => { const e = $(id); e.textContent = t; e.className = "msg" + (ok ? " ok" : ""); };
+const diasRestantes = d => {
+  if (!d) return null;
+  const a = new Date(hoje() + "T00:00:00");
+  const b = new Date(d + "T00:00:00");
+  return Math.round((b - a) / 864e5);
+};
+const msg = (id, t, ok) => { const e = $(id); if (!e) return; e.textContent = t; e.className = "msg" + (ok ? " ok" : ""); };
+
+function toast(texto, tipo = "ok") {
+  const el = document.createElement("div");
+  el.className = "toast " + (tipo === "err" ? "err" : "ok");
+  el.innerHTML = `<span>${esc(texto)}</span>`;
+  $("toasts").appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity .25s"; setTimeout(() => el.remove(), 260); }, 3400);
+}
+
+/* ==================== TEMA & MENU MOBILE ==================== */
+(function initTema() {
+  const salvo = localStorage.getItem("gestao_tema");
+  const escuro = salvo ? salvo === "dark" : window.matchMedia("(prefers-color-scheme:dark)").matches;
+  document.documentElement.dataset.theme = escuro ? "dark" : "light";
+  $("btnTema").onclick = () => {
+    const prox = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = prox;
+    localStorage.setItem("gestao_tema", prox);
+  };
+})();
+
+function fecharMenuMobile() {
+  $("sidebar").classList.remove("open");
+  $("sbBackdrop").classList.remove("open");
+}
+$("btnMenu").onclick = () => {
+  $("sidebar").classList.toggle("open");
+  $("sbBackdrop").classList.toggle("open");
+};
+$("sbBackdrop").onclick = fecharMenuMobile;
 
 $("btnSair").onclick = $("btnSair2").onclick = async () => { await sb.auth.signOut(); location.reload(); };
-document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-fechar]")) d.close(); }));
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => {
+  if (e.target === d || e.target.closest("[data-fechar]")) d.close();
+}));
 
-let perfil = null, escolas = [], perfisEsc = [], alunosEsc = [];
+/* ==================== SELETOR DE MÓDULOS REUTILIZÁVEL ==================== */
+function renderSeletorModulos(containerId, selecionados = ["*"]) {
+  const box = $(containerId);
+  const norm = Array.isArray(selecionados) && selecionados.length
+    ? selecionados.map(s => String(s).toLowerCase())
+    : ["*"];
+  const todos = norm.includes("*");
+  const setSel = new Set(todos ? TODOS_SLUGS : norm);
+
+  box.dataset.modoTodos = todos ? "1" : "0";
+  box.innerHTML = `
+    <div class="mod-head">
+      <div>
+        <strong style="font-size:.9rem">Módulos Liberados na Licença</strong>
+        <div style="font-size:.78rem;color:var(--muted)" data-mod-count></div>
+      </div>
+      <div class="mod-presets">
+        <button type="button" class="preset-btn ${todos ? "ativo" : ""}" data-preset="completo">Completo (Todos)</button>
+        <button type="button" class="preset-btn" data-preset="essencial">Essencial (6)</button>
+        <button type="button" class="preset-btn" data-preset="pedagogico">Pedagógico (14)</button>
+        <button type="button" class="preset-btn" data-preset="limpar">Desmarcar</button>
+      </div>
+    </div>
+    <div class="mod-all-banner" data-all-banner ${todos ? "" : "hidden"}>
+      <span>Plano Completo ativo (*) — todos os módulos atuais e futuros ficam automaticamente liberados.</span>
+      <button type="button" class="btn btn-ghost sm" data-personalizar>Personalizar por módulo</button>
+    </div>
+    <div class="mod-cats" data-mod-cats ${todos ? "hidden" : ""}>
+      ${CATALOGO_MODULOS.map(g => `
+        <div class="mod-cat">
+          <div class="mod-cat-title"><span>${esc(g.cat)}</span><span>${g.itens.length}</span></div>
+          ${g.itens.map(i => `
+            <label class="mod-check">
+              <input type="checkbox" value="${i.slug}" ${setSel.has(i.slug) ? "checked" : ""}>
+              <span>${esc(i.nome)}</span>
+              <code>/${i.slug}</code>
+            </label>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  const atualizarResumo = () => {
+    const modoTodos = box.dataset.modoTodos === "1";
+    const cks = [...box.querySelectorAll('input[type="checkbox"]')];
+    const qtd = cks.filter(c => c.checked).length;
+    box.querySelector("[data-all-banner]").hidden = !modoTodos;
+    box.querySelector("[data-mod-cats]").hidden = modoTodos;
+    box.querySelector("[data-mod-count]").textContent = modoTodos
+      ? `Todos os ${TODOS_SLUGS.length} módulos liberados (*)`
+      : `${qtd} de ${TODOS_SLUGS.length} módulo(s) selecionado(s)`;
+
+    box.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("ativo"));
+    if (modoTodos) box.querySelector('[data-preset="completo"]')?.classList.add("ativo");
+  };
+
+  box.querySelector("[data-personalizar]").onclick = () => {
+    box.dataset.modoTodos = "0";
+    box.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = true);
+    atualizarResumo();
+  };
+
+  box.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.onclick = () => {
+      const p = btn.dataset.preset;
+      if (p === "completo") {
+        box.dataset.modoTodos = "1";
+        box.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = true);
+      } else if (p === "limpar") {
+        box.dataset.modoTodos = "0";
+        box.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+      } else {
+        const lista = new Set(PRESETS_MODULOS[p].slugs);
+        box.dataset.modoTodos = "0";
+        box.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = lista.has(c.value));
+      }
+      atualizarResumo();
+    };
+  });
+
+  box.querySelectorAll('input[type="checkbox"]').forEach(c => {
+    c.onchange = () => {
+      box.dataset.modoTodos = "0";
+      atualizarResumo();
+    };
+  });
+
+  atualizarResumo();
+}
+
+function lerModulosSelecionados(containerId) {
+  const box = $(containerId);
+  if (box.dataset.modoTodos === "1") return ["*"];
+  const marcados = [...box.querySelectorAll('input[type="checkbox"]:checked')].map(c => c.value);
+  if (marcados.length === TODOS_SLUGS.length) return ["*"];
+  return marcados;
+}
+
+/* ==================== ESTADO GLOBAL ==================== */
+let perfil = null;
+let escolas = [], filtroEsc = "todas";
+let perfisEsc = [], filtroPf = "todos";
+let alunosEsc = [], mostrarTodosAl = false;
+let escolaAtual = null;
+
+function mostrarTelaAuth(nome) {
+  $("authShell").hidden = false;
+  $("appShell").hidden = true;
+  ["Carregando", "Login", "Negado"].forEach(x => $("tela" + x).hidden = x !== nome);
+}
 
 async function iniciar() {
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) return tela("Login");
+  if (!session) return mostrarTelaAuth("Login");
 
   const p = await window.validarLicencaEscola(sb);
   const email = (session.user.email || "").toLowerCase();
   if (!p || !p.ativo || (!p.super_admin && p.papel !== "direcao")) {
     $("emailNegado").textContent = email;
-    return tela("Negado");
+    return mostrarTelaAuth("Negado");
   }
+
   perfil = p;
-  ["Carregando","Login","Negado"].forEach(x => $("tela"+x).hidden = true);
-  $("sessao").hidden = false;
+  $("authShell").hidden = true;
+  $("appShell").hidden = false;
   $("olaNome").textContent = p.nome || email;
   $("avatar").textContent = (p.nome || email)[0].toUpperCase();
 
   if (p.super_admin) {
     $("btnVoltar").hidden = true;
-    $("titTop").textContent = "CENTRAL DE LICENÇAS";
-    $("subTop").textContent = "Administração multi-escola e assinaturas";
-    document.querySelector(".brand-mark").textContent = "ADM";
-    $("areaMaster").hidden = false;
-    // Sugere validade +30 dias
+    $("sbMark").textContent = "ADM";
+    $("titTop").textContent = "CENTRAL SAAS";
+    $("subTop").textContent = "Licenças & Multi-Escola";
+    $("olaPapel").textContent = "Super Administrador";
+    montarNavMaster();
     const d30 = new Date(Date.now() + 30 * 864e5).toLocaleDateString("sv");
     $("neValidade").value = d30;
+    renderSeletorModulos("modBoxNova", ["*"]);
+    irSecaoMaster("MasterLista");
     await carregarMaster();
   } else {
-    $("areaEscola").hidden = false;
+    $("olaPapel").textContent = PAPEIS_LABEL[p.papel]?.txt || "Direção";
+    montarNavEscola();
+    irSecaoEscola("Equipe");
     await carregarEscola();
   }
 }
 
-/* ==================== FLUXO SUPER ADMIN (MASTER) ==================== */
+/* ==================== NAVEGAÇÃO MASTER ==================== */
+function montarNavMaster() {
+  $("sbNav").innerHTML = `
+    <div class="sb-section">Administração SaaS</div>
+    <button class="nav-item ativo" data-sec="MasterLista">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Escolas & Licenças
+      <span class="nav-pill" id="navCntEsc">0</span>
+    </button>
+    <button class="nav-item" data-sec="MasterNova">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Cadastrar Escola
+    </button>
+  `;
+  $("sbNav").onclick = e => {
+    const b = e.target.closest(".nav-item[data-sec]");
+    if (!b) return;
+    irSecaoMaster(b.dataset.sec);
+    fecharMenuMobile();
+  };
+}
+
+const META_MASTER = {
+  MasterLista: ["Central de Licenças", "Acompanhe assinaturas, vencimentos e módulos ativos por escola"],
+  MasterNova: ["Nova Escola / Cliente", "Cadastre a instituição e habilite o primeiro gestor"]
+};
+
+window.irSecaoMaster = function (sec) {
+  ["MasterLista", "MasterNova", "Equipe", "Alunos", "Parametros", "DadosEsc"].forEach(s => {
+    const el = $("sec" + s);
+    if (el) el.hidden = s !== sec;
+  });
+  $("sbNav").querySelectorAll(".nav-item").forEach(b => b.classList.toggle("ativo", b.dataset.sec === sec));
+  const [t, s] = META_MASTER[sec] || ["Central SaaS", ""];
+  $("pageTitle").textContent = t;
+  $("pageSub").textContent = s;
+};
+
+/* ==================== FLUXO MASTER ==================== */
 async function carregarMaster() {
-  const { data } = await sb.from("escolas").select("*").order("criado_em", { ascending: false });
+  const { data, error } = await sb.from("escolas").select("*").order("criado_em", { ascending: false });
+  if (error) return toast("Erro ao carregar escolas: " + error.message, "err");
   escolas = data || [];
-  const ativas = escolas.filter(e => e.licenca_ativa && (!e.licenca_validade || e.licenca_validade >= hoje())).length;
-  const vencidas = escolas.length - ativas;
+  if ($("navCntEsc")) $("navCntEsc").textContent = escolas.length;
+
+  let ativas = 0, vencendo = 0, inativas = 0;
+  for (const e of escolas) {
+    const d = diasRestantes(e.licenca_validade);
+    const venc = d !== null && d < 0;
+    if (!e.licenca_ativa || venc) inativas++;
+    else {
+      ativas++;
+      if (d !== null && d <= 15) vencendo++;
+    }
+  }
+
   $("kpisMaster").innerHTML = `
-    <div class="kpi"><b>${escolas.length}</b><span>Escolas cadastradas</span></div>
-    <div class="kpi"><b style="color:var(--ok)">${ativas}</b><span>Licenças ativas</span></div>
-    <div class="kpi"><b style="color:var(--danger)">${vencidas}</b><span>Suspensas / vencidas</span></div>`;
+    <div class="kpi">
+      <div><span class="kpi-val">${escolas.length}</span><span class="kpi-lbl">Escolas cadastradas</span></div>
+      <div class="kpi-ico ico-blue"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+    </div>
+    <div class="kpi">
+      <div><span class="kpi-val" style="color:var(--ok)">${ativas}</span><span class="kpi-lbl">Licenças ativas</span></div>
+      <div class="kpi-ico ico-ok"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+    </div>
+    <div class="kpi">
+      <div><span class="kpi-val" style="color:var(--warn)">${vencendo}</span><span class="kpi-lbl">Vencendo em 15 dias</span></div>
+      <div class="kpi-ico ico-warn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+    </div>
+    <div class="kpi">
+      <div><span class="kpi-val" style="color:var(--danger)">${inativas}</span><span class="kpi-lbl">Suspensas / vencidas</span></div>
+      <div class="kpi-ico ico-danger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+    </div>
+  `;
   renderEscolas();
+}
+
+$("filtroEscPills").onclick = e => {
+  const b = e.target.closest(".pill"); if (!b) return;
+  filtroEsc = b.dataset.f;
+  $("filtroEscPills").querySelectorAll(".pill").forEach(x => x.classList.toggle("ativo", x === b));
+  renderEscolas();
+};
+$("buscaEsc").oninput = renderEscolas;
+
+function resumoModulosBadge(mods) {
+  const arr = Array.isArray(mods) && mods.length ? mods : ["*"];
+  if (arr.includes("*")) return '<span class="badge b-blue no-dot">Completo (Todos)</span>';
+  const nomes = arr.map(s => MAPA_MODULOS[s] || s).join(", ");
+  return `<span class="badge b-purple no-dot" title="${esc(nomes)}">${arr.length} módulo${arr.length === 1 ? "" : "s"}</span>`;
 }
 
 function renderEscolas() {
   const q = $("buscaEsc").value.trim().toLowerCase();
-  const lista = escolas.filter(e => !q || (e.nome + " " + (e.diretor_nome||"") + " " + (e.email_contato||"")).toLowerCase().includes(q));
+  const lista = escolas.filter(e => {
+    const d = diasRestantes(e.licenca_validade);
+    const venc = d !== null && d < 0;
+    const ativa = e.licenca_ativa && !venc;
+    if (filtroEsc === "ativas" && !ativa) return false;
+    if (filtroEsc === "vencendo" && !(ativa && d !== null && d <= 15)) return false;
+    if (filtroEsc === "inativas" && ativa) return false;
+    if (!q) return true;
+    return [e.nome, e.sigla, e.diretor_nome, e.email_contato, e.cidade_uf].join(" ").toLowerCase().includes(q);
+  });
+
   $("tbEscolas").innerHTML = lista.map(e => {
-    const venc = e.licenca_validade && e.licenca_validade < hoje();
-    const ok = e.licenca_ativa && !venc;
-    const st = !e.licenca_ativa ? '<span class="badge b-off">Suspensa</span>' : venc ? '<span class="badge b-warn">Vencida</span>' : '<span class="badge b-ok">Ativa</span>';
+    const d = diasRestantes(e.licenca_validade);
+    const venc = d !== null && d < 0;
+    const st = !e.licenca_ativa
+      ? '<span class="badge b-off">Suspensa</span>'
+      : venc
+      ? '<span class="badge b-off">Vencida</span>'
+      : (d !== null && d <= 15)
+      ? `<span class="badge b-warn">Vence em ${d}d</span>`
+      : '<span class="badge b-ok">Ativa</span>';
+
+    const subVal = d === null
+      ? "Acesso contínuo"
+      : d < 0
+      ? `Há ${Math.abs(d)} dia(s)`
+      : d === 0
+      ? "Vence hoje"
+      : `Restam ${d} dia(s)`;
+
     return `<tr>
-      <td><b>${esc(e.nome)}</b> <small style="color:var(--muted)">(${esc(e.sigla)})</small></td>
-      <td>${esc(e.diretor_nome || "—")}<br><small style="color:var(--muted)">${esc(e.email_contato || "")}</small></td>
-      <td>${esc(e.plano)}</td>
-      <td>${fmt(e.licenca_validade)}</td>
+      <td>
+        <span class="cell-main">${esc(e.nome)} <span class="badge b-neutral no-dot" style="margin-left:4px">${esc(e.sigla)}</span></span>
+        <span class="cell-sub">${esc(e.cidade_uf || e.obs_admin || "—")}</span>
+      </td>
+      <td>
+        <span class="cell-main">${esc(e.diretor_nome || "—")}</span>
+        <span class="cell-sub">${esc(e.email_contato || "")}${e.telefone ? " · " + esc(e.telefone) : ""}</span>
+      </td>
+      <td>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">
+          <span style="text-transform:capitalize;font-weight:600">${esc(e.plano || "anual")}</span>
+          ${resumoModulosBadge(e.modulos_ativos)}
+        </div>
+      </td>
+      <td>
+        <span class="cell-main">${fmt(e.licenca_validade)}</span>
+        <span class="cell-sub">${subVal}</span>
+      </td>
       <td>${st}</td>
-      <td style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn btn-ghost sm" onclick="abrirLic('${e.id}')">Gerenciar</button>
-        <button class="btn btn-ghost sm" onclick="renovar30('${e.id}')">+30 dias</button>
+      <td>
+        <div class="actions">
+          <button class="btn btn-soft sm" onclick="abrirLic('${e.id}')">Gerenciar</button>
+          <button class="btn btn-ghost sm" onclick="renovarDias('${e.id}', 30)">+30d</button>
+          <button class="btn ${e.licenca_ativa ? "btn-danger" : "btn-ok"} sm" onclick="toggleLicenca('${e.id}', ${!e.licenca_ativa})">
+            ${e.licenca_ativa ? "Suspender" : "Ativar"}
+          </button>
+        </div>
       </td>
     </tr>`;
-  }).join("") || '<tr><td colspan="6" style="color:var(--muted)">Nenhuma escola encontrada.</td></tr>';
+  }).join("") || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:26px">Nenhuma escola encontrada para o filtro atual.</td></tr>';
 }
-$("buscaEsc").oninput = renderEscolas;
+
+$("btnResetNova").onclick = () => {
+  $("formNovaEscola").reset();
+  $("neValidade").value = new Date(Date.now() + 30 * 864e5).toLocaleDateString("sv");
+  renderSeletorModulos("modBoxNova", ["*"]);
+  msg("msgMaster", "");
+};
 
 $("formNovaEscola").onsubmit = async e => {
   e.preventDefault();
+  const mods = lerModulosSelecionados("modBoxNova");
+  if (!mods.length) return msg("msgMaster", "Selecione ao menos um módulo ou escolha o plano Completo.");
+
   $("btnCriarEsc").disabled = true;
-  msg("msgMaster", "Cadastrando escola…", true);
-  const { error } = await sb.rpc("admin_cadastrar_escola", {
-    p_nome_escola: $("neNome").value,
-    p_sigla: $("neSigla").value,
+  msg("msgMaster", "Provisionando escola…", true);
+
+  let res = await sb.rpc("admin_cadastrar_escola", {
+    p_nome_escola: $("neNome").value.trim(),
+    p_sigla: $("neSigla").value.trim().toUpperCase(),
     p_plano: $("nePlano").value,
     p_validade: $("neValidade").value || null,
-    p_gestor_nome: $("neGestor").value,
-    p_gestor_email: $("neEmail").value,
-    p_gestor_telefone: $("neTel").value || null,
-    p_obs: $("neObs").value || null
+    p_gestor_nome: $("neGestor").value.trim(),
+    p_gestor_email: $("neEmail").value.trim().toLowerCase(),
+    p_gestor_telefone: $("neTel").value.trim() || null,
+    p_obs: $("neObs").value.trim() || null,
+    p_modulos: mods
   });
+
+  // Fallback se a RPC no banco ainda estiver na assinatura antiga (sem p_modulos)
+  if (res.error && /admin_cadastrar_escola/i.test(res.error.message)) {
+    res = await sb.rpc("admin_cadastrar_escola", {
+      p_nome_escola: $("neNome").value.trim(),
+      p_sigla: $("neSigla").value.trim().toUpperCase(),
+      p_plano: $("nePlano").value,
+      p_validade: $("neValidade").value || null,
+      p_gestor_nome: $("neGestor").value.trim(),
+      p_gestor_email: $("neEmail").value.trim().toLowerCase(),
+      p_gestor_telefone: $("neTel").value.trim() || null,
+      p_obs: $("neObs").value.trim() || null
+    });
+    if (!res.error && res.data) {
+      await sb.from("escolas").update({ modulos_ativos: mods }).eq("id", res.data);
+    }
+  }
+
   $("btnCriarEsc").disabled = false;
-  if (error) return msg("msgMaster", "Erro: " + error.message);
+  if (res.error) return msg("msgMaster", "Erro: " + res.error.message);
+
   $("formNovaEscola").reset();
-  msg("msgMaster", "Escola cadastrada! O gestor já pode criar a senha na aba Primeiro Acesso.", true);
+  $("neValidade").value = new Date(Date.now() + 30 * 864e5).toLocaleDateString("sv");
+  renderSeletorModulos("modBoxNova", ["*"]);
+  msg("msgMaster", "");
+  toast("Escola cadastrada! O gestor já pode criar a senha em 'Primeiro acesso'.");
   await carregarMaster();
+  irSecaoMaster("MasterLista");
 };
 
 window.abrirLic = id => {
   const e = escolas.find(x => x.id === id); if (!e) return;
   $("elId").value = e.id;
-  $("elNome").value = e.nome;
-  $("elSigla").value = e.sigla;
-  $("elPlano").value = e.plano || "mensal";
+  $("elNome").value = e.nome || "";
+  $("elSigla").value = e.sigla || "";
+  $("elPlano").value = e.plano || "anual";
   $("elAtiva").value = String(!!e.licenca_ativa);
   $("elValidade").value = e.licenca_validade || "";
   $("elObs").value = e.obs_admin || "";
+  renderSeletorModulos("modBoxEdit", e.modulos_ativos || ["*"]);
   $("dlgLic").showModal();
+};
+
+window.ajustarValidadeModal = dias => {
+  if (dias === null) { $("elValidade").value = ""; return; }
+  const atual = $("elValidade").value;
+  const base = (atual && atual > hoje()) ? new Date(atual + "T00:00:00") : new Date();
+  $("elValidade").value = new Date(base.getTime() + dias * 864e5).toLocaleDateString("sv");
+  $("elAtiva").value = "true";
 };
 
 $("btnSalvarLic").onclick = async () => {
   const id = $("elId").value;
-  await sb.from("escolas").update({
+  const mods = lerModulosSelecionados("modBoxEdit");
+  if (!mods.length) return toast("Selecione ao menos um módulo.", "err");
+
+  $("btnSalvarLic").disabled = true;
+  const { error } = await sb.from("escolas").update({
     nome: $("elNome").value.trim(),
     sigla: $("elSigla").value.trim().toUpperCase(),
     plano: $("elPlano").value,
     licenca_ativa: $("elAtiva").value === "true",
     licenca_validade: $("elValidade").value || null,
+    modulos_ativos: mods,
     obs_admin: $("elObs").value.trim() || null
   }).eq("id", id);
+  $("btnSalvarLic").disabled = false;
+
+  if (error) return toast("Erro ao atualizar licença: " + error.message, "err");
   $("dlgLic").close();
+  toast("Licença e módulos atualizados com sucesso.");
   await carregarMaster();
 };
 
-window.renovar30 = async id => {
+window.renovarDias = async (id, dias) => {
   const e = escolas.find(x => x.id === id); if (!e) return;
   const base = (e.licenca_validade && e.licenca_validade > hoje()) ? new Date(e.licenca_validade + "T00:00:00") : new Date();
-  const nova = new Date(base.getTime() + 30 * 864e5).toLocaleDateString("sv");
-  await sb.from("escolas").update({ licenca_ativa: true, licenca_validade: nova }).eq("id", id);
+  const nova = new Date(base.getTime() + dias * 864e5).toLocaleDateString("sv");
+  const { error } = await sb.from("escolas").update({ licenca_ativa: true, licenca_validade: nova }).eq("id", id);
+  if (error) return toast("Erro ao renovar: " + error.message, "err");
+  toast(`Licença de ${e.nome} renovada até ${fmt(nova)}.`);
   await carregarMaster();
 };
 
-/* ==================== FLUXO ESCOLA (DIREÇÃO) ==================== */
-$("tabsEscola").onclick = e => {
-  const b = e.target.closest(".tab"); if (!b) return;
-  document.querySelectorAll("#tabsEscola .tab").forEach(x => x.classList.toggle("ativo", x === b));
-  ["Equipe","Alunos","Parametros","DadosEsc"].forEach(s => $("sec"+s).hidden = s !== b.dataset.t);
+window.toggleLicenca = async (id, ativar) => {
+  const e = escolas.find(x => x.id === id); if (!e) return;
+  if (!ativar && !confirm(`Suspender o acesso da escola "${e.nome}" imediatamente?`)) return;
+  const { error } = await sb.from("escolas").update({ licenca_ativa: ativar }).eq("id", id);
+  if (error) return toast("Erro: " + error.message, "err");
+  toast(ativar ? `Licença de ${e.nome} reativada.` : `Licença de ${e.nome} suspensa.`);
+  await carregarMaster();
 };
 
-async function carregarEscola() {
-  await Promise.all([carregarPerfis(), carregarAlunos(), carregarParametros(), carregarDadosEsc()]);
+/* ==================== NAVEGAÇÃO ESCOLA (DIREÇÃO) ==================== */
+function montarNavEscola() {
+  $("sbNav").innerHTML = `
+    <div class="sb-section">Gestão da Escola</div>
+    <button class="nav-item ativo" data-sec="Equipe">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Equipe & Usuários
+      <span class="nav-pill" id="navCntPf">0</span>
+    </button>
+    <button class="nav-item" data-sec="Alunos">
+      <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Alunos & Responsáveis
+      <span class="nav-pill" id="navCntAl">0</span>
+    </button>
+    <button class="nav-item" data-sec="Parametros">
+      <svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      Parâmetros & Listas
+    </button>
+    <button class="nav-item" data-sec="DadosEsc">
+      <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+      Dados da Escola & Plano
+    </button>
+  `;
+  $("sbNav").onclick = e => {
+    const b = e.target.closest(".nav-item[data-sec]");
+    if (!b) return;
+    irSecaoEscola(b.dataset.sec);
+    fecharMenuMobile();
+  };
 }
 
-/* Equipe */
-async function carregarPerfis() {
-  const { data } = await sb.from("perfis").select("*").eq("escola_id", perfil.escola_id).eq("super_admin", false).order("nome");
-  perfisEsc = data || [];
-  renderPerfis();
+const META_ESCOLA = {
+  Equipe: ["Equipe & Usuários", "Gerencie professores, coordenação, direção, secretaria e portaria"],
+  Alunos: ["Alunos & Responsáveis", "Cadastre, importe em lote e atualize contatos das turmas"],
+  Parametros: ["Parâmetros Pedagógicos", "Listas de áreas, motivos de ocorrência, encaminhamentos e materiais"],
+  DadosEsc: ["Dados da Escola & Plano", "Identidade visual no portal, limite semanal de aulas e módulos ativos"]
+};
+
+function irSecaoEscola(sec) {
+  ["MasterLista", "MasterNova", "Equipe", "Alunos", "Parametros", "DadosEsc"].forEach(s => {
+    const el = $("sec" + s);
+    if (el) el.hidden = s !== sec;
+  });
+  $("sbNav").querySelectorAll(".nav-item").forEach(b => b.classList.toggle("ativo", b.dataset.sec === sec));
+  const [t, s] = META_ESCOLA[sec] || ["Gestão Escolar", ""];
+  $("pageTitle").textContent = t;
+  $("pageSub").textContent = s;
 }
+
+async function carregarEscola() {
+  await Promise.all([carregarDadosEsc(), carregarPerfis(), carregarAlunos(), carregarParametros()]);
+  renderKpisEscola();
+}
+
+function renderKpisEscola() {
+  const ativos = perfisEsc.filter(p => p.ativo).length;
+  const turmasUnicas = new Set(alunosEsc.map(a => (a.turma || "").trim()).filter(Boolean)).size;
+  const mods = Array.isArray(escolaAtual?.modulos_ativos) && escolaAtual.modulos_ativos.length ? escolaAtual.modulos_ativos : ["*"];
+  const qtdMods = mods.includes("*") ? TODOS_SLUGS.length : mods.length;
+
+  $("kpisEscola").innerHTML = `
+    <div class="kpi">
+      <div><span class="kpi-val">${ativos}</span><span class="kpi-lbl">Usuários ativos</span><span class="kpi-sub">${perfisEsc.length} cadastrados no total</span></div>
+      <div class="kpi-ico ico-blue"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+    </div>
+    <div class="kpi">
+      <div><span class="kpi-val">${alunosEsc.length}</span><span class="kpi-lbl">Alunos cadastrados</span><span class="kpi-sub">Distribuídos em ${turmasUnicas} turma(s)</span></div>
+      <div class="kpi-ico ico-ok"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+    </div>
+    <div class="kpi">
+      <div><span class="kpi-val">${qtdMods}</span><span class="kpi-lbl">Módulos liberados</span><span class="kpi-sub">${mods.includes("*") ? "Plano Completo" : "Plano Personalizado"}</span></div>
+      <div class="kpi-ico ico-purple"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+    </div>
+  `;
+}
+
+/* ==================== EQUIPE ==================== */
+async function carregarPerfis() {
+  const { data, error } = await sb.from("perfis").select("*").eq("escola_id", perfil.escola_id).eq("super_admin", false).order("nome");
+  if (error) return toast("Erro ao carregar equipe: " + error.message, "err");
+  perfisEsc = data || [];
+  if ($("navCntPf")) $("navCntPf").textContent = perfisEsc.length;
+  renderPerfis();
+  renderKpisEscola();
+}
+
+$("filtroPfPills").onclick = e => {
+  const b = e.target.closest(".pill"); if (!b) return;
+  filtroPf = b.dataset.f;
+  $("filtroPfPills").querySelectorAll(".pill").forEach(x => x.classList.toggle("ativo", x === b));
+  renderPerfis();
+};
+$("buscaPf").oninput = renderPerfis;
+
 function renderPerfis() {
   const q = $("buscaPf").value.trim().toLowerCase();
-  const lista = perfisEsc.filter(p => !q || (p.nome + " " + p.email).toLowerCase().includes(q));
-  $("tbPerfis").innerHTML = lista.map(p => `<tr>
-    <td><b>${esc(p.nome)}</b></td>
-    <td>${esc(p.email)}</td>
-    <td>${esc(p.papel)}</td>
-    <td>${p.ativo ? '<span class="badge b-ok">Ativo</span>' : '<span class="badge b-off">Inativo</span>'}</td>
-    <td style="display:flex;gap:6px;flex-wrap:wrap">
-      <button class="btn btn-ghost sm" onclick="editarPf('${esc(p.email)}')">Editar</button>
-      <button class="btn btn-ghost sm" onclick="togglePf('${esc(p.email)}',${!p.ativo})">${p.ativo ? "Desativar" : "Ativar"}</button>
-    </td>
-  </tr>`).join("") || '<tr><td colspan="5">Nenhum usuário cadastrado.</td></tr>';
+  const lista = perfisEsc.filter(p => {
+    if (filtroPf === "apoio" && !["portaria", "secretaria"].includes(p.papel)) return false;
+    if (["professor", "direcao", "coordenacao"].includes(filtroPf) && p.papel !== filtroPf) return false;
+    if (!q) return true;
+    return [p.nome, p.email, p.telefone].join(" ").toLowerCase().includes(q);
+  });
+
+  $("tbPerfis").innerHTML = lista.map(p => {
+    const pl = PAPEIS_LABEL[p.papel] || { txt: p.papel || "—", cls: "b-neutral" };
+    return `<tr>
+      <td><span class="cell-main">${esc(p.nome)}</span></td>
+      <td>
+        <span class="cell-main">${esc(p.email)}</span>
+        <span class="cell-sub">${esc(p.telefone || "Sem telefone")}</span>
+      </td>
+      <td><span class="badge ${pl.cls} no-dot">${esc(pl.txt)}</span></td>
+      <td>${p.ativo ? '<span class="badge b-ok">Ativo</span>' : '<span class="badge b-off">Inativo</span>'}</td>
+      <td>
+        <div class="actions">
+          <button class="btn btn-ghost sm" onclick="copiarConvite('${esc(p.email)}')" title="Copiar instruções de acesso">Convite</button>
+          <button class="btn btn-soft sm" onclick="editarPf('${esc(p.email)}')">Editar</button>
+          <button class="btn ${p.ativo ? "btn-danger" : "btn-ok"} sm" onclick="togglePf('${esc(p.email)}',${!p.ativo})">${p.ativo ? "Desativar" : "Ativar"}</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">Nenhum usuário encontrado.</td></tr>';
 }
-$("buscaPf").oninput = renderPerfis;
+
+$("btnNovoPf").onclick = () => {
+  $("formPerfil").reset();
+  $("pfEmail").readOnly = false;
+  $("titDlgPf").textContent = "Novo Usuário";
+  msg("msgPf", "");
+  $("dlgPerfil").showModal();
+};
+
+window.editarPf = email => {
+  const p = perfisEsc.find(x => x.email === email); if (!p) return;
+  $("titDlgPf").textContent = "Editar Usuário";
+  $("pfNome").value = p.nome || "";
+  $("pfEmail").value = p.email;
+  $("pfEmail").readOnly = true;
+  $("pfPapel").value = p.papel || "professor";
+  $("pfTel").value = p.telefone || "";
+  $("pfDrive").value = p.pasta_drive || "";
+  $("pfTutoria").value = p.tutoria_link || "";
+  msg("msgPf", "");
+  $("dlgPerfil").showModal();
+};
 
 $("formPerfil").onsubmit = async e => {
   e.preventDefault();
   const email = $("pfEmail").value.trim().toLowerCase();
+  $("btnSalvarPf").disabled = true;
   const { error } = await sb.from("perfis").upsert({
     email,
     escola_id: perfil.escola_id,
@@ -432,147 +1637,286 @@ $("formPerfil").onsubmit = async e => {
     tutoria_link: $("pfTutoria").value.trim() || null,
     ativo: true
   }, { onConflict: "email" });
+  $("btnSalvarPf").disabled = false;
   if (error) return msg("msgPf", "Erro: " + error.message);
-  $("formPerfil").reset();
-  msg("msgPf", "Usuário salvo! Ele já pode definir a senha em 'Primeiro acesso'.", true);
-  await carregarPerfis();
-};
-$("btnLimparPf").onclick = () => { $("formPerfil").reset(); msg("msgPf", ""); };
-window.editarPf = email => {
-  const p = perfisEsc.find(x => x.email === email); if (!p) return;
-  $("pfNome").value = p.nome || ""; $("pfEmail").value = p.email; $("pfPapel").value = p.papel || "professor";
-  $("pfTel").value = p.telefone || ""; $("pfDrive").value = p.pasta_drive || ""; $("pfTutoria").value = p.tutoria_link || "";
-  window.scrollTo({ top: 0, behavior: "smooth" });
-};
-window.togglePf = async (email, ativo) => {
-  await sb.from("perfis").update({ ativo }).eq("email", email);
+
+  $("dlgPerfil").close();
+  toast("Usuário salvo! Ele já pode criar a senha em 'Primeiro acesso'.");
   await carregarPerfis();
 };
 
-/* Alunos */
+window.togglePf = async (email, ativo) => {
+  const { error } = await sb.from("perfis").update({ ativo }).eq("email", email).eq("escola_id", perfil.escola_id);
+  if (error) return toast("Erro: " + error.message, "err");
+  toast(ativo ? "Usuário ativado." : "Usuário desativado.");
+  await carregarPerfis();
+};
+
+window.copiarConvite = async email => {
+  const txt = `Seu acesso ao portal de ${escolaAtual?.nome || "nossa escola"} está liberado!\n1. Acesse: ${location.origin}/\n2. Clique na aba "Primeiro acesso"\n3. Use o e-mail: ${email} e crie sua senha.`;
+  try {
+    await navigator.clipboard.writeText(txt);
+    toast("Instruções de primeiro acesso copiadas!");
+  } catch {
+    prompt("Copie as instruções abaixo:", txt);
+  }
+};
+
+/* ==================== ALUNOS ==================== */
 async function carregarAlunos() {
   let res = await sb.from("alunos").select("id,nome,serie,turma,contatos(id,responsavel,whatsapp)").order("turma").order("nome").limit(5000);
   if (res.error) {
-    console.warn("Fallback consulta alunos sem contatos:", res.error.message);
     res = await sb.from("alunos").select("id,nome,serie,turma").order("turma").order("nome").limit(5000);
   }
-  if (res.error) {
-    msg("msgAl", "Erro ao listar alunos: " + res.error.message);
-  }
+  if (res.error) toast("Erro ao listar alunos: " + res.error.message, "err");
   alunosEsc = res.data || [];
   $("totAl").textContent = alunosEsc.length;
+  if ($("navCntAl")) $("navCntAl").textContent = alunosEsc.length;
+
+  const turmas = [...new Set(alunosEsc.map(a => (a.turma || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
+  const selAtual = $("filtroTurmaAl").value;
+  $("filtroTurmaAl").innerHTML = '<option value="">Todas as turmas (' + turmas.length + ')</option>' +
+    turmas.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  if (turmas.includes(selAtual)) $("filtroTurmaAl").value = selAtual;
+
   renderAlunos();
+  renderKpisEscola();
 }
-function renderAlunos() {
+
+$("filtroTurmaAl").onchange = () => { mostrarTodosAl = false; renderAlunos(); };
+$("buscaAl").oninput = () => { mostrarTodosAl = false; renderAlunos(); };
+$("btnVerTodosAl").onclick = () => { mostrarTodosAl = true; renderAlunos(); };
+
+function filtrarAlunos() {
   const q = $("buscaAl").value.trim().toLowerCase();
-  const lista = alunosEsc.filter(a => !q || (a.nome + " " + a.turma + " " + a.serie).toLowerCase().includes(q)).slice(0, 200);
-  $("tbAlunos").innerHTML = lista.map(a => {
+  const turma = $("filtroTurmaAl").value;
+  return alunosEsc.filter(a => {
+    if (turma && (a.turma || "").trim() !== turma) return false;
+    if (!q) return true;
+    const c = (a.contatos && a.contatos[0]) || {};
+    return [a.nome, a.serie, a.turma, c.responsavel, c.whatsapp].join(" ").toLowerCase().includes(q);
+  });
+}
+
+function renderAlunos() {
+  const filtrados = filtrarAlunos();
+  const limite = mostrarTodosAl ? filtrados.length : 150;
+  const visiveis = filtrados.slice(0, limite);
+  $("badgeAlFiltro").textContent = `${filtrados.length} encontrado${filtrados.length === 1 ? "" : "s"}`;
+  $("alMaisWrap").hidden = filtrados.length <= limite;
+
+  $("tbAlunos").innerHTML = visiveis.map(a => {
     const c = (a.contatos && a.contatos[0]) || {};
     return `<tr>
-      <td><b>${esc(a.nome)}</b></td>
+      <td><span class="cell-main">${esc(a.nome)}</span></td>
       <td>${esc(a.serie)}</td>
-      <td>${esc(a.turma)}</td>
-      <td>${esc(c.responsavel || "—")} ${c.whatsapp ? `<small style="color:var(--muted)">(${esc(c.whatsapp)})</small>` : ""}</td>
-      <td style="display:flex;gap:6px">
-        <button class="btn btn-ghost sm" onclick="editarAl(${a.id})">Editar</button>
-        <button class="btn btn-danger sm" onclick="excluirAl(${a.id})">Excluir</button>
+      <td><span class="badge b-blue no-dot">${esc(a.turma)}</span></td>
+      <td>
+        <span class="cell-main">${esc(c.responsavel || "—")}</span>
+        <span class="cell-sub">${esc(c.whatsapp || "")}</span>
+      </td>
+      <td>
+        <div class="actions">
+          <button class="btn btn-soft sm" onclick="editarAl(${a.id})">Editar</button>
+          <button class="btn btn-danger sm" onclick="excluirAl(${a.id})">Excluir</button>
+        </div>
       </td>
     </tr>`;
-  }).join("") || '<tr><td colspan="5">Nenhum aluno encontrado.</td></tr>';
+  }).join("") || '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">Nenhum aluno encontrado.</td></tr>';
 }
-$("buscaAl").oninput = renderAlunos;
+
+$("btnNovoAl").onclick = () => {
+  $("formAluno").reset();
+  $("alId").value = "";
+  $("titDlgAl").textContent = "Novo Aluno";
+  msg("msgAl", "");
+  $("dlgAluno").showModal();
+};
+
+window.editarAl = id => {
+  const a = alunosEsc.find(x => x.id === id); if (!a) return;
+  const c = (a.contatos && a.contatos[0]) || {};
+  $("titDlgAl").textContent = "Editar Aluno";
+  $("alId").value = a.id;
+  $("alNome").value = a.nome || "";
+  $("alSerie").value = a.serie || "";
+  $("alTurma").value = a.turma || "";
+  $("alResp").value = c.responsavel || "";
+  $("alWhats").value = c.whatsapp || "";
+  msg("msgAl", "");
+  $("dlgAluno").showModal();
+};
 
 $("formAluno").onsubmit = async e => {
   e.preventDefault();
+  $("btnSalvarAl").disabled = true;
   const id = $("alId").value;
-  const payload = { nome: $("alNome").value.trim(), serie: $("alSerie").value.trim(), turma: $("alTurma").value.trim(), escola_id: perfil.escola_id };
+  const payload = {
+    nome: $("alNome").value.trim(),
+    serie: $("alSerie").value.trim(),
+    turma: $("alTurma").value.trim(),
+    escola_id: perfil.escola_id
+  };
   let alunoId = id ? +id : null;
   if (alunoId) {
     const { error } = await sb.from("alunos").update(payload).eq("id", alunoId);
-    if (error) return msg("msgAl", error.message);
+    if (error) { $("btnSalvarAl").disabled = false; return msg("msgAl", error.message); }
   } else {
     const { data, error } = await sb.from("alunos").insert(payload).select("id").single();
-    if (error) return msg("msgAl", error.message);
+    if (error) { $("btnSalvarAl").disabled = false; return msg("msgAl", error.message); }
     alunoId = data.id;
   }
-  const resp = $("alResp").value.trim(), whats = $("alWhats").value.replace(/\D/g, "");
+
+  const resp = $("alResp").value.trim();
+  const whats = $("alWhats").value.replace(/\D/g, "");
   if (resp || whats) {
     await sb.from("contatos").delete().eq("aluno_id", alunoId);
     await sb.from("contatos").insert({ aluno_id: alunoId, responsavel: resp || "Responsável", whatsapp: whats || null, escola_id: perfil.escola_id });
   }
-  $("formAluno").reset(); $("alId").value = "";
-  msg("msgAl", "Aluno salvo com sucesso.", true);
+  $("btnSalvarAl").disabled = false;
+  $("dlgAluno").close();
+  toast("Aluno salvo com sucesso.");
   await carregarAlunos();
 };
-$("btnLimparAl").onclick = () => { $("formAluno").reset(); $("alId").value = ""; msg("msgAl", ""); };
-window.editarAl = id => {
-  const a = alunosEsc.find(x => x.id === id); if (!a) return;
-  const c = (a.contatos && a.contatos[0]) || {};
-  $("alId").value = a.id; $("alNome").value = a.nome; $("alSerie").value = a.serie; $("alTurma").value = a.turma;
-  $("alResp").value = c.responsavel || ""; $("alWhats").value = c.whatsapp || "";
-};
+
 window.excluirAl = async id => {
-  if (!confirm("Excluir este aluno?")) return;
-  await sb.from("alunos").delete().eq("id", id);
+  if (!confirm("Excluir este aluno e seus contatos vinculados?")) return;
+  const { error } = await sb.from("alunos").delete().eq("id", id);
+  if (error) return toast("Erro ao excluir: " + error.message, "err");
+  toast("Aluno removido.");
   await carregarAlunos();
 };
 
-$("btnAbrirLote").onclick = () => { $("txtLote").value = ""; msg("msgLote", ""); $("dlgLote").showModal(); };
+function parseLinhasLote(txt) {
+  return txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
+    const sep = l.includes("\t") ? "\t" : ";";
+    const [nome, serie, turma, resp, whats] = l.split(sep).map(x => (x || "").trim());
+    return { nome, serie, turma, resp, whats: (whats || "").replace(/\D/g, "") };
+  }).filter(x => x.nome && x.serie && x.turma);
+}
+
+$("btnAbrirLote").onclick = () => {
+  $("txtLote").value = "";
+  $("lotePreview").textContent = "0 linhas válidas";
+  msg("msgLote", "");
+  $("dlgLote").showModal();
+};
+$("txtLote").oninput = () => {
+  const n = parseLinhasLote($("txtLote").value).length;
+  $("lotePreview").textContent = `${n} linha${n === 1 ? "" : "s"} válida${n === 1 ? "" : "s"}`;
+};
 $("btnExecLote").onclick = async () => {
-  const linhas = $("txtLote").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  if (!linhas.length) return msg("msgLote", "Cole ao menos uma linha.");
+  const itens = parseLinhasLote($("txtLote").value);
+  if (!itens.length) return msg("msgLote", "Nenhuma linha válida encontrada. Use: Nome; Série; Turma");
+  $("btnExecLote").disabled = true;
+  msg("msgLote", `Importando ${itens.length} aluno(s)…`, true);
+
   let ok = 0;
-  for (const l of linhas) {
-    const [nome, serie, turma, resp, whats] = l.split(";").map(x => (x || "").trim());
-    if (!nome || !serie || !turma) continue;
-    const { data } = await sb.from("alunos").insert({ nome, serie, turma, escola_id: perfil.escola_id }).select("id").single();
-    if (data && (resp || whats)) {
-      await sb.from("contatos").insert({ aluno_id: data.id, responsavel: resp || "Responsável", whatsapp: (whats || "").replace(/\D/g, "") || null, escola_id: perfil.escola_id });
+  for (const it of itens) {
+    const { data, error } = await sb.from("alunos")
+      .insert({ nome: it.nome, serie: it.serie, turma: it.turma, escola_id: perfil.escola_id })
+      .select("id").single();
+    if (!error && data) {
+      if (it.resp || it.whats) {
+        await sb.from("contatos").insert({
+          aluno_id: data.id,
+          responsavel: it.resp || "Responsável",
+          whatsapp: it.whats || null,
+          escola_id: perfil.escola_id
+        });
+      }
+      ok++;
     }
-    ok++;
   }
+  $("btnExecLote").disabled = false;
   $("dlgLote").close();
-  msg("msgAl", `${ok} aluno(s) importado(s).`, true);
+  toast(`${ok} aluno(s) importado(s) com sucesso.`);
   await carregarAlunos();
 };
 
-/* Parâmetros */
+$("btnExportAl").onclick = () => {
+  const lista = filtrarAlunos();
+  if (!lista.length) return toast("Nenhum aluno para exportar.", "err");
+  const linhas = ["Nome;Série;Turma;Responsável;WhatsApp"];
+  for (const a of lista) {
+    const c = (a.contatos && a.contatos[0]) || {};
+    linhas.push([a.nome, a.serie, a.turma, c.responsavel || "", c.whatsapp || ""].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";"));
+  }
+  const blob = new Blob(["\uFEFF" + linhas.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `alunos_${(escolaAtual?.sigla || "escola").toLowerCase()}_${hoje()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast("CSV exportado.");
+};
+
+/* ==================== PARÂMETROS ==================== */
 const TABELAS_PARAM = [
   { tab: "areas", tit: "Áreas de Conhecimento", ph: "Ex.: Linguagens" },
   { tab: "motivos", tit: "Motivos de Ocorrência", ph: "Ex.: Indisciplina em sala" },
   { tab: "opcoes_encaminhamento", tit: "Encaminhamentos de Ocorrência", ph: "Ex.: Conversa com responsável" },
   { tab: "categorias_material", tit: "Categorias de Material (Pedidos)", ph: "Ex.: Papelaria" },
-  { tab: "grupos", tit: "Grupos de Comunicação (Faltas)", ph: "Ex.: Gestão" }
+  { tab: "grupos", tit: "Grupos de Comunicação (Avisos/Faltas)", ph: "Ex.: Gestão" }
 ];
+
 async function carregarParametros() {
   const res = await Promise.all(TABELAS_PARAM.map(p => sb.from(p.tab).select("*").order("nome")));
   $("gridParams").innerHTML = TABELAS_PARAM.map((p, i) => {
     const itens = res[i].data || [];
     return `<div class="card-mini">
-      <b>${p.tit}</b>
-      <div style="display:flex;gap:6px">
-        <input class="in" id="in_${p.tab}" placeholder="${p.ph}">
+      <div class="card-mini-head">
+        <strong>${p.tit}</strong>
+        <span class="badge b-neutral no-dot">${itens.length}</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <input class="in" id="in_${p.tab}" placeholder="${p.ph}" onkeydown="if(event.key==='Enter'){event.preventDefault();addParam('${p.tab}')}">
         <button class="btn btn-primary sm" onclick="addParam('${p.tab}')">Adicionar</button>
       </div>
-      <div class="chips">${itens.map(it => `<span class="tag-item">${esc(it.nome)}<button title="Remover" onclick="delParam('${p.tab}','${it.id}')">×</button></span>`).join("") || '<span style="font-size:.82rem;color:var(--muted)">Nenhum item</span>'}</div>
+      <div class="chips">${itens.map(it => `<span class="tag-item">${esc(it.nome)}<button title="Remover" onclick="delParam('${p.tab}','${it.id}')">×</button></span>`).join("") || '<span style="font-size:.82rem;color:var(--muted)">Nenhum item cadastrado</span>'}</div>
     </div>`;
   }).join("");
 }
+
 window.addParam = async tab => {
   const inp = $("in_" + tab);
   const nome = inp.value.trim(); if (!nome) return;
-  await sb.from(tab).insert({ nome, escola_id: perfil.escola_id });
-  await carregarParametros();
-};
-window.delParam = async (tab, id) => {
-  await sb.from(tab).delete().eq("id", id);
+  const { error } = await sb.from(tab).insert({ nome, escola_id: perfil.escola_id });
+  if (error) return toast("Erro ao adicionar: " + error.message, "err");
+  toast("Item adicionado.");
   await carregarParametros();
 };
 
-/* Dados da Escola */
+window.delParam = async (tab, id) => {
+  const { error } = await sb.from(tab).delete().eq("id", id);
+  if (error) return toast("Erro ao remover: " + error.message, "err");
+  toast("Item removido.");
+  await carregarParametros();
+};
+
+/* ==================== DADOS DA ESCOLA ==================== */
 async function carregarDadosEsc() {
   const { data: e } = await sb.from("escolas").select("*").eq("id", perfil.escola_id).single();
   if (!e) return;
+  escolaAtual = e;
+
+  $("sbMark").textContent = (e.sigla || e.nome.slice(0, 3)).toUpperCase();
+  $("titTop").textContent = e.nome;
+  $("subTop").textContent = "Painel de Gestão";
+
+  $("sbLicCard").hidden = false;
+  $("sbLicPlano").textContent = "Plano " + ((e.plano || "anual")[0].toUpperCase() + (e.plano || "anual").slice(1));
+  $("sbLicVal").textContent = "Validade: " + fmt(e.licenca_validade);
+  const d = diasRestantes(e.licenca_validade);
+  if (d !== null && d <= 15) {
+    $("sbLicBadge").className = "badge b-warn";
+    $("sbLicBadge").textContent = d <= 0 ? "Vence hoje" : `${d}d`;
+  } else {
+    $("sbLicBadge").className = "badge b-ok";
+    $("sbLicBadge").textContent = "Ativa";
+  }
+
   $("deNome").value = e.nome || "";
   $("deSigla").value = e.sigla || "";
   $("deCnpj").value = e.cnpj_inep || "";
@@ -581,10 +1925,20 @@ async function carregarDadosEsc() {
   $("deEmail").value = e.email_contato || "";
   $("deCidade").value = e.cidade_uf || "";
   $("deLim").value = e.limite_aulas_semana || 32;
-  $("infoLicEsc").textContent = `Plano: ${e.plano} · Validade da assinatura: ${fmt(e.licenca_validade)}`;
+  $("infoLicEsc").textContent = `Plano: ${(e.plano || "anual").toUpperCase()} · Validade: ${fmt(e.licenca_validade)}`;
+
+  const mods = Array.isArray(e.modulos_ativos) && e.modulos_ativos.length ? e.modulos_ativos : ["*"];
+  const todos = mods.includes("*");
+  const setM = new Set(todos ? TODOS_SLUGS : mods.map(m => m.toLowerCase()));
+  $("listaModulosEscola").innerHTML = TODOS_SLUGS.map(slug => {
+    const ok = setM.has(slug);
+    return `<span class="badge ${ok ? "b-ok" : "b-neutral"}">${esc(MAPA_MODULOS[slug])}</span>`;
+  }).join("");
 }
+
 $("formDadosEsc").onsubmit = async e => {
   e.preventDefault();
+  $("btnSalvarDe").disabled = true;
   const { error } = await sb.from("escolas").update({
     nome: $("deNome").value.trim(),
     sigla: $("deSigla").value.trim().toUpperCase(),
@@ -595,8 +1949,9 @@ $("formDadosEsc").onsubmit = async e => {
     cidade_uf: $("deCidade").value.trim() || null,
     limite_aulas_semana: +$("deLim").value || 32
   }).eq("id", perfil.escola_id);
+  $("btnSalvarDe").disabled = false;
   if (error) return msg("msgDe", error.message);
-  msg("msgDe", "Dados da escola atualizados! Recarregando identidade…", true);
+  toast("Dados da escola atualizados! Recarregando…");
   setTimeout(() => location.reload(), 900);
 };
 

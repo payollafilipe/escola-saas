@@ -1268,12 +1268,10 @@
         <span id="txtSalvarRapido">Gerenciar avaliações</span>
       </button>
       <button type="button" class="btn btn-sm btn-primary" id="btnSelecionarArquivo">Escolher arquivo</button>
-      <button type="button" class="btn btn-sm btn-primary" id="btnSelecionarArquivo">Escolher arquivo</button>
       <button type="button" class="btn btn-sm btn-soft" id="btnBaixarModelo" title="Baixar planilha Excel modelo limpa para preenchimento">
         <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Baixar modelo (.xlsx)
       </button>
-      <button type="button" class="btn btn-sm btn-ghost" id="btnRestaurarPadrao" hidden>Ir para a padrão</button>
       <button type="button" class="btn btn-sm btn-ghost" id="btnRestaurarPadrao" hidden>Ir para a padrão</button>
     </div>
   </section>
@@ -4176,7 +4174,41 @@ function exportClassifiedXlsx() {
   const wsResumo = XLSX.utils.aoa_to_sheet(resumoRows);
   XLSX.utils.book_append_sheet(wb, wsResumo, 'RESUMO');
 
-  function downloadTemplateXlsx() {
+  function buildStudentSheetRows(list) {
+    const header = ['TURMA', 'N°', 'NOME'];
+    for (const d of state.data.disciplinas) {
+      header.push(d, `NÍVEL - ${abrevDisciplina(d).toUpperCase()}`);
+    }
+    header.push('MÉDIA GERAL', 'NÍVEL GERAL', 'QTD ABAIXO DO BÁSICO');
+
+    const rows = [header];
+    for (const s of list) {
+      const row = [s.turma, s.numero ?? '', s.nome];
+      for (const d of state.data.disciplinas) {
+        const val = s.notas[d];
+        row.push(val ?? '', LEVEL_META[classify(val)].label);
+      }
+      row.push(s.mediaGeral ?? '', LEVEL_META[classify(s.mediaGeral)].label, countBelowBasicSubjects(s));
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  const wsAll = XLSX.utils.aoa_to_sheet(buildStudentSheetRows(state.data.estudantes));
+  XLSX.utils.book_append_sheet(wb, wsAll, 'TODOS_ESTUDANTES');
+
+  for (const t of state.data.turmas) {
+    const list = state.data.estudantes.filter(s => s.turma === t);
+    const wsT = XLSX.utils.aoa_to_sheet(buildStudentSheetRows(list));
+    XLSX.utils.book_append_sheet(wb, wsT, t.slice(0, 31));
+  }
+
+  const outName = (state.data.arquivo || 'saresp').replace(/\.(xlsx|xls|csv)$/i, '') + '-CLASSIFICADO.xlsx';
+  XLSX.writeFile(wb, outName);
+  showToast(`Excel classificado baixado: ${outName}`);
+}
+
+function downloadTemplateXlsx() {
   if (typeof XLSX === 'undefined') {
     alert('A biblioteca Excel ainda está carregando. Aguarde um instante e tente novamente.');
     return;
@@ -4278,40 +4310,6 @@ function exportClassifiedXlsx() {
   const outName = 'MODELO-SARESP-2026.xlsx';
   XLSX.writeFile(wb, outName);
   showToast(`Planilha modelo baixada: ${outName}`);
-}
-
-  function buildStudentSheetRows(list) {
-    const header = ['TURMA', 'N°', 'NOME'];
-    for (const d of state.data.disciplinas) {
-      header.push(d, `NÍVEL - ${abrevDisciplina(d).toUpperCase()}`);
-    }
-    header.push('MÉDIA GERAL', 'NÍVEL GERAL', 'QTD ABAIXO DO BÁSICO');
-
-    const rows = [header];
-    for (const s of list) {
-      const row = [s.turma, s.numero ?? '', s.nome];
-      for (const d of state.data.disciplinas) {
-        const val = s.notas[d];
-        row.push(val ?? '', LEVEL_META[classify(val)].label);
-      }
-      row.push(s.mediaGeral ?? '', LEVEL_META[classify(s.mediaGeral)].label, countBelowBasicSubjects(s));
-      rows.push(row);
-    }
-    return rows;
-  }
-
-  const wsAll = XLSX.utils.aoa_to_sheet(buildStudentSheetRows(state.data.estudantes));
-  XLSX.utils.book_append_sheet(wb, wsAll, 'TODOS_ESTUDANTES');
-
-  for (const t of state.data.turmas) {
-    const list = state.data.estudantes.filter(s => s.turma === t);
-    const wsT = XLSX.utils.aoa_to_sheet(buildStudentSheetRows(list));
-    XLSX.utils.book_append_sheet(wb, wsT, t.slice(0, 31));
-  }
-
-  const outName = (state.data.arquivo || 'saresp').replace(/\.(xlsx|xls|csv)$/i, '') + '-CLASSIFICADO.xlsx';
-  XLSX.writeFile(wb, outName);
-  showToast(`Excel classificado baixado: ${outName}`);
 }
 
 function exportFilteredCsv() {

@@ -22,6 +22,7 @@
       --shadow:0 1px 2px rgba(15,30,54,.05), 0 8px 24px rgba(11,47,92,.07);
       --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
       --text:"Public Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+      --sidebar-w: 276px;
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
@@ -39,41 +40,179 @@
     [hidden] { display: none !important; }
     body {
       margin:0; color:var(--ink); font-family:var(--text); line-height:1.5; -webkit-font-smoothing:antialiased;
-      background: radial-gradient(900px 500px at 85% -10%, rgba(47,128,216,.16), transparent 60%),
+      background: radial-gradient(900px 500px at 85% -10%, rgba(47,128,216,.15), transparent 60%),
                   radial-gradient(700px 400px at -10% 10%, rgba(34,184,230,.10), transparent 60%), var(--bg);
       background-attachment: fixed;
     }
     a { color: inherit; }
-    .wrap { max-width:1180px; margin:0 auto; padding:0 20px 48px; display:grid; gap:20px; }
 
-    /* Topbar */
-    .topbar {
-      position:sticky; top:0; z-index:40; display:flex; justify-content:space-between; align-items:center;
-      gap:14px; flex-wrap:wrap; padding:12px 20px; margin:0 -20px;
-      background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-      border-bottom:1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    /* Telas Centralizadas (Carregando / Login / Negado / Nova Senha) */
+    .panel-center {
+      max-width:480px; margin:56px auto; text-align:center; background:var(--card);
+      border:1px solid var(--line); border-radius:24px; padding:32px 24px; box-shadow:var(--shadow);
     }
-    .brand { display:flex; align-items:center; gap:12px; font-family:var(--display); font-weight:700; font-size:1.1rem; text-decoration:none; }
+    .panel-center h2 { font-family:var(--display); margin:0 0 8px; }
+    .panel-center p { color:var(--muted); margin:0 0 20px; font-size:.94rem; }
+
+    /* Layout Principal com Barra Lateral Vertical */
+    .shell {
+      display:grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Sidebar Vertical */
+    .sidebar {
+      position:sticky; top:0; height:100vh; overflow-y:auto;
+      display:flex; flex-direction:column; gap:16px;
+      padding:20px 16px; background:var(--card); border-right:1px solid var(--line);
+      z-index:50;
+    }
+    .brand {
+      display:flex; align-items:center; gap:12px; text-decoration:none; padding:4px 6px;
+    }
     .brand-mark {
-      min-width:42px; height:42px; padding:0 8px; border-radius:13px; display:grid; place-items:center;
-      color:#fff; font-size:.88rem; font-weight:800; background:linear-gradient(135deg, var(--b800), var(--b500));
+      flex:none; min-width:42px; height:42px; padding:0 8px; border-radius:13px;
+      display:grid; place-items:center; color:#fff; font-family:var(--display);
+      font-size:.92rem; font-weight:800; background:linear-gradient(135deg, var(--b800), var(--b500));
       box-shadow:0 6px 16px rgba(11,92,171,.3);
     }
-    .brand small { display:block; font-family:var(--text); font-weight:500; font-size:.78rem; color:var(--muted); }
-    .top-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .school-switch {
-      display:flex; align-items:center; gap:8px; background:var(--blue-light); border:1px solid var(--blue-border);
-      border-radius:999px; padding:4px 12px; font-size:.84rem; font-weight:600;
+    .brand-txt { min-width:0; }
+    .brand-txt strong {
+      display:block; font-family:var(--display); font-size:1.05rem; line-height:1.2;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     }
-    .school-switch select {
-      border:0; background:transparent; color:var(--ink); font:inherit; font-weight:700; outline:none; cursor:pointer; max-width:220px;
+    .brand-txt small {
+      display:block; font-size:.78rem; color:var(--muted);
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     }
 
-    /* Botões e Inputs */
+    /* Seletor de Escola na Sidebar (Super Admin) */
+    .school-box {
+      padding:10px 12px; border-radius:14px; background:var(--blue-light); border:1px solid var(--blue-border);
+      display:grid; gap:5px;
+    }
+    .school-box label {
+      font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--blue-primary);
+    }
+    .school-box select {
+      width:100%; border:1px solid var(--blue-border); border-radius:9px; padding:7px 9px;
+      background:var(--card); color:var(--ink); font:inherit; font-size:.86rem; font-weight:700; outline:none; cursor:pointer;
+    }
+
+    /* Navegação Vertical */
+    .side-nav { display:flex; flex-direction:column; gap:4px; flex:1; }
+    .nav-group {
+      margin:10px 10px 4px; font-size:.7rem; font-weight:700; text-transform:uppercase;
+      letter-spacing:.06em; color:var(--muted);
+    }
+    .nav-item {
+      width:100%; display:flex; align-items:center; gap:11px; padding:10px 12px;
+      border:0; border-radius:12px; background:transparent; color:var(--muted);
+      font:inherit; font-size:.9rem; font-weight:600; text-align:left; cursor:pointer;
+      transition:background .15s, color .15s;
+    }
+    .nav-item svg {
+      width:19px; height:19px; flex:none; fill:none; stroke:currentColor;
+      stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round;
+    }
+    .nav-item:hover { background:var(--b50); color:var(--ink); }
+    .nav-item.active {
+      background:var(--blue-primary); color:var(--on-primary);
+      box-shadow:0 6px 16px rgba(11,92,171,.24);
+    }
+    .nav-badge {
+      margin-left:auto; font-size:.74rem; font-weight:700; padding:1px 8px; border-radius:999px;
+      background:color-mix(in srgb, currentColor 14%, transparent);
+    }
+
+    /* Rodapé da Sidebar */
+    .side-foot {
+      margin-top:auto; padding-top:14px; border-top:1px solid var(--line); display:grid; gap:10px;
+    }
+    .user-card {
+      display:flex; align-items:center; gap:10px; padding:6px;
+    }
+    .avatar {
+      width:34px; height:34px; border-radius:50%; flex:none;
+      background:linear-gradient(135deg, var(--b500), var(--b700)); color:#fff;
+      display:grid; place-items:center; font-weight:700; font-size:.88rem;
+    }
+    .user-meta { min-width:0; }
+    .user-meta strong {
+      display:block; font-size:.86rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .user-meta span {
+      display:inline-block; font-size:.72rem; font-weight:700; padding:1px 8px; border-radius:999px;
+      background:var(--blue-light); color:var(--blue-primary);
+    }
+    .side-actions { display:grid; grid-template-columns:1fr auto; gap:8px; }
+
+    /* Topo Mobile */
+    .mobile-bar {
+      display:none; position:sticky; top:0; z-index:40; align-items:center; justify-content:space-between;
+      gap:12px; padding:10px 16px; background:var(--card); border-bottom:1px solid var(--line);
+    }
+    .hamburger {
+      width:40px; height:40px; border-radius:11px; border:1px solid var(--line); background:var(--bg);
+      color:var(--ink); display:grid; place-items:center; cursor:pointer;
+    }
+    .hamburger svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+    .backdrop {
+      position:fixed; inset:0; background:rgba(7,17,29,.55); backdrop-filter:blur(3px); z-index:45;
+    }
+
+    /* Área de Conteúdo à Direita */
+    .main-area {
+      min-width:0; padding:26px 28px 48px; max-width:1160px; width:100%; margin:0 auto;
+      display:grid; align-content:start; gap:20px;
+    }
+
+    /* KPIs */
+    .kpis { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
+    .kpi {
+      background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 18px; box-shadow:var(--shadow);
+    }
+    .kpi span { display:block; font-size:.79rem; font-weight:600; color:var(--muted); }
+    .kpi b { display:block; margin-top:4px; font-family:var(--display); font-size:1.65rem; line-height:1.1; }
+
+    /* Painéis e Tabelas */
+    .panel {
+      background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; box-shadow:var(--shadow);
+      display:grid; gap:16px;
+    }
+    .panel-top {
+      display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+    }
+    .panel-top h1, .panel-top h2 {
+      margin:0; font-family:var(--display); font-size:1.3rem; display:flex; align-items:center; gap:10px;
+    }
+    .panel-top h1::before, .panel-top h2::before {
+      content:""; width:6px; height:1.1em; border-radius:3px; background:linear-gradient(var(--b500), var(--b700));
+    }
+    .panel-top p { margin:3px 0 0 16px; font-size:.86rem; color:var(--muted); }
+
+    .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .toolbar .in { flex:1 1 220px; }
+    .toolbar select.in { flex:0 1 190px; }
+
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    th, td { padding:11px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:middle; }
+    th {
+      background:var(--b50); font-size:.76rem; text-transform:uppercase; letter-spacing:.04em;
+      color:var(--muted); font-weight:700; white-space:nowrap;
+    }
+    tr:last-child td { border-bottom:0; }
+    tbody tr:hover { background:color-mix(in srgb, var(--blue-light) 55%, transparent); }
+    .row-actions { display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap; }
+    .sub-txt { display:block; font-size:.79rem; color:var(--muted); }
+
+    /* Botões e Formulários */
     .btn {
       display:inline-flex; align-items:center; justify-content:center; gap:7px;
-      font:inherit; font-size:.88rem; font-weight:600; padding:9px 16px; border-radius:999px;
-      border:1px solid transparent; cursor:pointer; text-decoration:none; transition:background .15s, border-color .15s, transform .1s;
+      font:inherit; font-size:.87rem; font-weight:600; padding:9px 16px; border-radius:999px;
+      border:1px solid transparent; cursor:pointer; text-decoration:none; transition:background .15s, border-color .15s;
     }
     .btn:disabled { opacity:.55; cursor:not-allowed; }
     .btn-primary { background:var(--blue-primary); color:var(--on-primary); }
@@ -96,67 +235,9 @@
     .grid-2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
     .grid-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; }
 
-    /* Central Panels (Login / Negado) */
-    .panel-center {
-      max-width:480px; margin:48px auto; text-align:center; background:var(--card);
-      border:1px solid var(--line); border-radius:24px; padding:32px 24px; box-shadow:var(--shadow);
-    }
-    .panel-center h2 { font-family:var(--display); margin:0 0 8px; }
-    .panel-center p { color:var(--muted); margin:0 0 20px; font-size:.94rem; }
-
-    /* Abas */
-    .tabs {
-      display:flex; gap:8px; flex-wrap:wrap; background:var(--card); padding:8px;
-      border-radius:18px; border:1px solid var(--line); box-shadow:var(--shadow);
-    }
-    .tab {
-      flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      border:0; background:transparent; color:var(--muted); font:inherit; font-weight:600; font-size:.9rem;
-      padding:10px 16px; border-radius:12px; cursor:pointer; transition:all .15s;
-    }
-    .tab:hover { color:var(--ink); background:var(--b50); }
-    .tab.active { background:var(--blue-primary); color:var(--on-primary); box-shadow:0 4px 12px rgba(11,92,171,.25); }
-    .tab .count-pill {
-      font-size:.74rem; padding:1px 7px; border-radius:999px;
-      background:color-mix(in srgb, currentColor 16%, transparent);
-    }
-
-    /* Cards & KPIs */
-    .kpis { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
-    .kpi {
-      background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 20px; box-shadow:var(--shadow);
-    }
-    .kpi span { display:block; font-size:.8rem; font-weight:600; color:var(--muted); }
-    .kpi b { display:block; margin-top:4px; font-family:var(--display); font-size:1.75rem; line-height:1.1; }
-
-    .panel {
-      background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; box-shadow:var(--shadow);
-      display:grid; gap:16px;
-    }
-    .panel-top {
-      display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
-    }
-    .panel-top h2 { margin:0; font-family:var(--display); font-size:1.25rem; display:flex; align-items:center; gap:10px; }
-    .panel-top h2::before { content:""; width:6px; height:1.1em; border-radius:3px; background:linear-gradient(var(--b500), var(--b700)); }
-    .panel-top p { margin:2px 0 0 16px; font-size:.86rem; color:var(--muted); }
-
-    .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-    .toolbar .in { flex:1 1 220px; }
-    .toolbar select.in { flex:0 1 190px; }
-
-    /* Tabela Responsiva */
-    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
-    table { width:100%; border-collapse:collapse; font-size:.9rem; }
-    th, td { padding:11px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:middle; }
-    th { background:var(--b50); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:700; white-space:nowrap; }
-    tr:last-child td { border-bottom:0; }
-    tbody tr:hover { background:color-mix(in srgb, var(--blue-light) 55%, transparent); }
-    .row-actions { display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap; }
-    .sub-txt { display:block; font-size:.79rem; color:var(--muted); }
-
     /* Badges */
     .badge {
-      display:inline-flex; align-items:center; gap:5px; font-size:.76rem; font-weight:700;
+      display:inline-flex; align-items:center; gap:5px; font-size:.75rem; font-weight:700;
       padding:3px 10px; border-radius:999px; white-space:nowrap;
     }
     .b-blue { background:var(--blue-light); color:var(--blue-primary); border:1px solid var(--blue-border); }
@@ -164,16 +245,15 @@
     .b-off { background:var(--danger-bg); color:var(--danger); }
     .b-warn { background:var(--warn-bg); color:var(--warn); }
 
-    /* Checkboxes de Módulos */
+    /* Módulos & Ícones */
     .mod-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:8px; }
     .mod-item {
       display:flex; align-items:center; gap:9px; padding:9px 12px; border-radius:12px;
-      border:1px solid var(--line); background:var(--bg); font-size:.86rem; font-weight:600; cursor:pointer;
+      border:1px solid var(--line); background:var(--bg); font-size:.85rem; font-weight:600; cursor:pointer;
     }
     .mod-item:has(input:checked) { border-color:var(--blue-primary); background:var(--blue-light); }
     .mod-item input { width:16px; height:16px; accent-color:var(--blue-primary); }
 
-    /* Seletor de Ícones */
     .ico-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(46px, 1fr)); gap:6px; }
     .ico-opt {
       display:grid; place-items:center; height:42px; border-radius:10px; border:1px solid var(--line);
@@ -198,7 +278,6 @@
     .x { border:0; background:transparent; color:var(--muted); font-size:26px; width:36px; height:36px; border-radius:10px; cursor:pointer; line-height:1; }
     .x:hover { background:var(--line); color:var(--ink); }
 
-    /* Banner informativo e Toast */
     .info-box {
       padding:12px 16px; border-radius:14px; background:var(--blue-light); border:1px solid var(--blue-border);
       font-size:.86rem; color:var(--ink);
@@ -210,43 +289,31 @@
     }
     .toast.err { background:var(--danger); }
     .toast.ok { background:var(--ok); }
-
     .empty { text-align:center; padding:28px 16px; color:var(--muted); font-size:.92rem; }
     .check-row { display:flex; align-items:center; gap:9px; font-size:.9rem; font-weight:600; cursor:pointer; }
     .check-row input { width:17px; height:17px; accent-color:var(--blue-primary); }
 
-    @media (max-width:860px) {
+    @media (max-width:920px) {
+      .shell { grid-template-columns: 1fr; }
+      .mobile-bar { display:flex; }
+      .sidebar {
+        position:fixed; inset:0 auto 0 0; width:min(300px, 84vw);
+        transform:translateX(-105%); transition:transform .22s ease;
+        box-shadow:0 20px 50px rgba(0,0,0,.35);
+      }
+      .sidebar.open { transform:translateX(0); }
+      .main-area { padding:18px 14px 40px; }
       .kpis { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .grid-2, .grid-3 { grid-template-columns:1fr; }
     }
     @media (max-width:600px) {
-      .wrap { padding:0 12px 36px; }
-      .topbar { padding:10px 12px; margin:0 -12px; }
+      .grid-2, .grid-3 { grid-template-columns:1fr; }
       .panel { padding:16px; }
     }
   </style>
 </head>
 <body>
-<main class="wrap">
-  <header class="topbar">
-    <a class="brand" href="/">
-      <span class="brand-mark" id="brandMark">ESC</span>
-      <div>
-        <span id="brandTitle">GESTÃO ESCOLAR</span>
-        <small id="brandSub">Painel Administrativo</small>
-      </div>
-    </a>
-    <div class="top-actions" id="topActions" hidden>
-      <label class="school-switch" id="boxSwitchEscola" hidden>
-        <span>Escola:</span>
-        <select id="selectEscolaAtiva" aria-label="Selecionar escola"></select>
-      </label>
-      <a class="btn btn-ghost btn-sm" href="/">← Voltar à Intranet</a>
-      <button class="btn btn-ghost btn-sm" id="btnSair">Sair</button>
-    </div>
-  </header>
 
-  <!-- Telas de Status -->
+  <!-- Telas de Autenticação / Status -->
   <section class="panel-center" id="telaCarregando">
     <p style="margin:0">Carregando painel de gestão...</p>
   </section>
@@ -266,7 +333,6 @@
     </div>
   </section>
 
-  <!-- Tela de Redefinição de Senha (retorno do "Esqueci minha senha") -->
   <section class="panel-center" id="telaNovaSenha" hidden>
     <h2>Definir Nova Senha</h2>
     <p>Escolha uma nova senha com pelo menos 6 caracteres para sua conta.</p>
@@ -283,1493 +349,1611 @@
     </form>
   </section>
 
-  <!-- Conteúdo do Painel -->
-  <div id="app" hidden style="display:grid;gap:20px">
-    <section class="kpis">
-      <div class="kpi"><span>Equipe ativa</span><b id="kpiAtivos">0</b></div>
-      <div class="kpi"><span>Professores</span><b id="kpiProf">0</b></div>
-      <div class="kpi"><span>Links cadastrados</span><b id="kpiLinks">0</b></div>
-      <div class="kpi"><span>Alunos na base</span><b id="kpiAlunos">0</b></div>
-    </section>
+  <!-- Aplicação Principal com Barra Lateral Vertical -->
+  <div class="shell" id="app" hidden>
+    <div class="backdrop" id="sidebarBackdrop" hidden></div>
 
-    <nav class="tabs" role="tablist" aria-label="Seções do painel">
-      <button class="tab active" data-tab="equipe" role="tab">Equipe e Professores <span class="count-pill" id="cntEquipe">0</span></button>
-      <button class="tab" data-tab="links" role="tab">Links da Intranet <span class="count-pill" id="cntLinks">0</span></button>
-      <button class="tab" data-tab="datas" role="tab">Datas Importantes <span class="count-pill" id="cntDatas">0</span></button>
-      <button class="tab" data-tab="alunos" role="tab">Alunos <span class="count-pill" id="cntAlunos">0</span></button>
-      <button class="tab" data-tab="escola" role="tab">Identidade da Escola</button>
-      <button class="tab" data-tab="superadmin" id="tabSuperAdmin" role="tab" hidden>Super Admin (Escolas)</button>
-    </nav>
-
-    <!-- ABA 1: EQUIPE E PROFESSORES -->
-    <section class="panel" id="sec-equipe">
-      <div class="panel-top">
-        <div>
-          <h2>Equipe e Professores</h2>
-          <p>Quem estiver cadastrado e ativo aqui poderá entrar no sistema usando "Primeiro acesso" na tela de login.</p>
+    <!-- Barra Lateral Vertical -->
+    <aside class="sidebar" id="sidebar" aria-label="Menu de navegação">
+      <a class="brand" href="/">
+        <span class="brand-mark" id="brandMark">ESC</span>
+        <div class="brand-txt">
+          <strong id="brandTitle">GESTÃO ESCOLAR</strong>
+          <small id="brandSub">Painel Administrativo</small>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-ghost" id="btnLoteEquipe">Importar vários</button>
-          <button class="btn btn-primary" id="btnNovoMembro">+ Novo membro</button>
+      </a>
+
+      <!-- Seletor de Escola (visível para Super Admin) -->
+      <div class="school-box" id="boxSwitchEscola" hidden>
+        <label for="selectEscolaAtiva">Escola em edição</label>
+        <select id="selectEscolaAtiva"></select>
+      </div>
+
+      <nav class="side-nav" role="tablist">
+        <div class="nav-group">Gestão da Escola</div>
+
+        <button type="button" class="nav-item active" data-tab="equipe" role="tab">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Equipe e Professores</span>
+          <span class="nav-badge" id="cntEquipe">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="links" role="tab">
+          <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Links da Intranet</span>
+          <span class="nav-badge" id="cntLinks">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="datas" role="tab">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Datas Importantes</span>
+          <span class="nav-badge" id="cntDatas">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="alunos" role="tab">
+          <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Alunos</span>
+          <span class="nav-badge" id="cntAlunos">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="escola" role="tab">
+          <svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-5h4v5"/></svg>
+          <span>Identidade da Escola</span>
+        </button>
+
+        <div id="grupoSuperAdmin" hidden>
+          <div class="nav-group">Administração Global</div>
+          <button type="button" class="nav-item" data-tab="superadmin" id="tabSuperAdmin" role="tab">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Escolas e Licenças</span>
+            <span class="nav-badge" id="cntEscolas">0</span>
+          </button>
         </div>
-      </div>
+      </nav>
 
-      <div class="toolbar">
-        <input class="in" type="search" id="buscaEquipe" placeholder="Buscar por nome ou e-mail...">
-        <select class="in" id="filtroPapel">
-          <option value="">Todos os papéis</option>
-          <option value="professor">Professor(a)</option>
-          <option value="direcao">Direção</option>
-          <option value="secretaria">Secretaria</option>
-          <option value="portaria">Portaria</option>
-          <option value="almoxarifado">Almoxarifado</option>
-        </select>
-        <select class="in" id="filtroStatus">
-          <option value="">Todos os status</option>
-          <option value="ativo">Somente ativos</option>
-          <option value="inativo">Somente inativos</option>
-        </select>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Nome / E-mail</th>
-              <th>Papel</th>
-              <th>Links pessoais</th>
-              <th>Status</th>
-              <th style="text-align:right">Ações</th>
-            </tr>
-          </thead>
-          <tbody id="tbEquipe"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ABA 2: LINKS DA INTRANET -->
-    <section class="panel" id="sec-links" hidden>
-      <div class="panel-top">
-        <div>
-          <h2>Links da Intranet</h2>
-          <p>Atalhos exibidos nos quadros Drive, Formulários, Dashboards, Sistemas e Subsistemas da página inicial.</p>
+      <div class="side-foot">
+        <div class="user-card">
+          <div class="avatar" id="userAvatar">D</div>
+          <div class="user-meta">
+            <strong id="userNome">Direção</strong>
+            <span id="userPapel">Direção</span>
+          </div>
         </div>
-        <button class="btn btn-primary" id="btnNovoLink">+ Novo link</button>
-      </div>
-
-      <div class="toolbar">
-        <input class="in" type="search" id="buscaLinks" placeholder="Buscar por título ou endereço...">
-        <select class="in" id="filtroCatLink">
-          <option value="">Todas as seções</option>
-          <option value="drive">Drive da Escola</option>
-          <option value="formularios">Formulários e serviços</option>
-          <option value="dashboards">Dashboards e resultados</option>
-          <option value="sistemas">Sistemas da SEDUC</option>
-          <option value="modulos">Subsistemas da Escola</option>
-        </select>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Ordem</th>
-              <th>Título</th>
-              <th>Seção</th>
-              <th>Destino / Ação</th>
-              <th style="text-align:right">Ações</th>
-            </tr>
-          </thead>
-          <tbody id="tbLinks"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ABA 3: DATAS IMPORTANTES -->
-    <section class="panel" id="sec-datas" hidden>
-      <div class="panel-top">
-        <div>
-          <h2>Datas Importantes e Avaliações</h2>
-          <p>Eventos exibidos na linha do tempo da página inicial da Intranet.</p>
-        </div>
-        <button class="btn btn-primary" id="btnNovaData">+ Nova data</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Período</th>
-              <th>Tipo / Avaliação</th>
-              <th>Série / Público</th>
-              <th>Etiqueta</th>
-              <th style="text-align:right">Ações</th>
-            </tr>
-          </thead>
-          <tbody id="tbDatas"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ABA 4: ALUNOS -->
-    <section class="panel" id="sec-alunos" hidden>
-      <div class="panel-top">
-        <div>
-          <h2>Cadastro de Alunos</h2>
-          <p>Base utilizada em faltas, tarefas, ocorrências e saídas antecipadas.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-ghost" id="btnLoteAlunos">Importar lista</button>
-          <button class="btn btn-primary" id="btnNovoAluno">+ Novo aluno</button>
+        <div class="side-actions">
+          <a class="btn btn-ghost btn-sm" href="/">← Intranet</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnSair">Sair</button>
         </div>
       </div>
+    </aside>
 
-      <div class="toolbar">
-        <input class="in" type="search" id="buscaAlunos" placeholder="Buscar aluno por nome...">
-        <select class="in" id="filtroTurma">
-          <option value="">Todas as turmas</option>
-        </select>
-      </div>
+    <!-- Conteúdo Principal -->
+    <div style="min-width:0">
+      <header class="mobile-bar">
+        <button type="button" class="hamburger" id="btnMenuMobile" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <strong id="mobileTitulo" style="font-family:var(--display);font-size:1rem">Gestão Escolar</strong>
+        <a class="btn btn-ghost btn-sm" href="/">Intranet</a>
+      </header>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Nome do aluno</th>
-              <th>Série</th>
-              <th>Turma</th>
-              <th style="text-align:right">Ações</th>
-            </tr>
-          </thead>
-          <tbody id="tbAlunos"></tbody>
-        </table>
-      </div>
-    </section>
+      <main class="main-area">
+        <!-- KPIs -->
+        <section class="kpis">
+          <div class="kpi"><span>Equipe ativa</span><b id="kpiAtivos">0</b></div>
+          <div class="kpi"><span>Professores</span><b id="kpiProf">0</b></div>
+          <div class="kpi"><span>Links cadastrados</span><b id="kpiLinks">0</b></div>
+          <div class="kpi"><span>Alunos na base</span><b id="kpiAlunos">0</b></div>
+        </section>
 
-    <!-- ABA 5: IDENTIDADE DA ESCOLA -->
-    <section class="panel" id="sec-escola" hidden>
-      <div class="panel-top">
-        <div>
-          <h2>Identidade e Configurações da Escola</h2>
-          <p>Define como a marca e o título aparecem para todos os professores que fizerem login nesta escola.</p>
-        </div>
-      </div>
+        <!-- SEÇÃO 1: EQUIPE E PROFESSORES -->
+        <section class="panel" id="sec-equipe">
+          <div class="panel-top">
+            <div>
+              <h2>Equipe e Professores</h2>
+              <p>Cadastre os e-mails da escola. Após o cadastro, cada usuário cria a própria senha em "Primeiro acesso".</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost" id="btnLoteEquipe">Importar vários</button>
+              <button type="button" class="btn btn-primary" id="btnNovoMembro">+ Novo membro</button>
+            </div>
+          </div>
 
-      <div class="info-box" id="infoLicencaEscola">Carregando status da licença...</div>
+          <div class="toolbar">
+            <input class="in" type="search" id="buscaEquipe" placeholder="Buscar por nome ou e-mail...">
+            <select class="in" id="filtroPapel">
+              <option value="">Todos os papéis</option>
+              <option value="professor">Professor(a)</option>
+              <option value="direcao">Direção</option>
+              <option value="secretaria">Secretaria</option>
+              <option value="portaria">Portaria</option>
+              <option value="almoxarifado">Almoxarifado</option>
+            </select>
+            <select class="in" id="filtroStatus">
+              <option value="">Todos os status</option>
+              <option value="ativo">Somente ativos</option>
+              <option value="inativo">Somente inativos</option>
+            </select>
+          </div>
 
-      <form id="formEscola" style="display:grid;gap:14px">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome / E-mail</th>
+                  <th>Papel</th>
+                  <th>Links pessoais</th>
+                  <th>Status</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbEquipe"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 2: LINKS DA INTRANET -->
+        <section class="panel" id="sec-links" hidden>
+          <div class="panel-top">
+            <div>
+              <h2>Links da Intranet</h2>
+              <p>Atalhos exibidos nos quadros Drive, Formulários, Dashboards, Sistemas e Subsistemas da página inicial.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnNovoLink">+ Novo link</button>
+          </div>
+
+          <div class="toolbar">
+            <input class="in" type="search" id="buscaLinks" placeholder="Buscar por título ou endereço...">
+            <select class="in" id="filtroCatLink">
+              <option value="">Todas as seções</option>
+              <option value="drive">Drive da Escola</option>
+              <option value="formularios">Formulários e serviços</option>
+              <option value="dashboards">Dashboards e resultados</option>
+              <option value="sistemas">Sistemas da SEDUC</option>
+              <option value="modulos">Subsistemas da Escola</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ordem</th>
+                  <th>Título</th>
+                  <th>Seção</th>
+                  <th>Destino / Ação</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbLinks"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 3: DATAS IMPORTANTES -->
+        <section class="panel" id="sec-datas" hidden>
+          <div class="panel-top">
+            <div>
+              <h2>Datas Importantes e Avaliações</h2>
+              <p>Eventos exibidos na linha do tempo da página inicial da Intranet.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnNovaData">+ Nova data</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Período</th>
+                  <th>Tipo / Avaliação</th>
+                  <th>Série / Público</th>
+                  <th>Etiqueta</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbDatas"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 4: ALUNOS -->
+        <section class="panel" id="sec-alunos" hidden>
+          <div class="panel-top">
+            <div>
+              <h2>Cadastro de Alunos</h2>
+              <p>Base utilizada em faltas, tarefas, ocorrências e saídas antecipadas.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost" id="btnLoteAlunos">Importar lista</button>
+              <button type="button" class="btn btn-primary" id="btnNovoAluno">+ Novo aluno</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <input class="in" type="search" id="buscaAlunos" placeholder="Buscar aluno por nome...">
+            <select class="in" id="filtroTurma">
+              <option value="">Todas as turmas</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome do aluno</th>
+                  <th>Série</th>
+                  <th>Turma</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbAlunos"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 5: IDENTIDADE DA ESCOLA -->
+        <section class="panel" id="sec-escola" hidden>
+          <div class="panel-top">
+            <div>
+              <h2>Identidade e Configurações da Escola</h2>
+              <p>Define como a marca e o título aparecem para todos os professores que fizerem login nesta escola.</p>
+            </div>
+          </div>
+
+          <div class="info-box" id="infoLicencaEscola">Carregando status da licença...</div>
+
+          <form id="formEscola" style="display:grid;gap:14px">
+            <div class="grid-2">
+              <div class="field">
+                <label for="escNome">Nome oficial da escola</label>
+                <input class="in" id="escNome" required placeholder="Ex: E.E. João Maria de Almeida">
+              </div>
+              <div class="field">
+                <label for="escSigla">Sigla (aparece no topo e no ícone)</label>
+                <input class="in" id="escSigla" maxlength="8" required placeholder="Ex: JMA">
+              </div>
+            </div>
+
+            <div id="camposExtrasEscola" hidden style="display:grid;gap:14px">
+              <div class="field">
+                <label for="escLogo">URL do logotipo (opcional)</label>
+                <input class="in" id="escLogo" type="url" placeholder="https://.../logo.png">
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="escBannerData">Data alvo do banner</label>
+                  <input class="in" id="escBannerData" type="date">
+                </div>
+                <div class="field">
+                  <label for="escBannerTitulo">Título do banner</label>
+                  <input class="in" id="escBannerTitulo" placeholder="para o SARESP dos 9º anos">
+                </div>
+                <div class="field">
+                  <label for="escBannerTexto">Subtítulo do banner</label>
+                  <input class="in" id="escBannerTexto" placeholder="Já estamos na reta final!">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <strong style="font-size:.86rem;display:block;margin-bottom:8px">Módulos liberados no plano atual</strong>
+              <div id="listaModulosAtivos" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end">
+              <button type="submit" class="btn btn-primary">Salvar alterações da escola</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- SEÇÃO 6: SUPER ADMIN (ESCOLAS) -->
+        <section class="panel" id="sec-superadmin" hidden>
+          <div class="panel-top">
+            <div>
+              <h2>Escolas e Licenças (Super Admin)</h2>
+              <p>Crie novas escolas, controle validade de licenças, habilite módulos e cadastre o diretor responsável.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnNovaEscolaSA">+ Nova escola</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Escola</th>
+                  <th>Licença</th>
+                  <th>Validade</th>
+                  <th>Módulos</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbEscolasSA"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: EQUIPE -->
+  <dialog class="dlg" id="dlgMembro">
+    <div class="dlg-head">
+      <h3 id="titDlgMembro">Novo membro</h3>
+      <button type="button" class="x" data-fechar>&times;</button>
+    </div>
+    <form id="formMembro">
+      <div class="dlg-body">
         <div class="grid-2">
           <div class="field">
-            <label for="escNome">Nome oficial da escola</label>
-            <input class="in" id="escNome" required placeholder="Ex: E.E. João Maria de Almeida">
+            <label for="mNome">Nome completo *</label>
+            <input class="in" id="mNome" required placeholder="Ex: Maria da Silva">
           </div>
           <div class="field">
-            <label for="escSigla">Sigla (aparece no topo e no ícone)</label>
-            <input class="in" id="escSigla" maxlength="8" required placeholder="Ex: JMA">
+            <label for="mEmail">E-mail de acesso *</label>
+            <input class="in" id="mEmail" type="email" required placeholder="maria@escola.com.br">
           </div>
         </div>
-
-        <div id="camposExtrasEscola" hidden style="display:grid;gap:14px">
+        <div class="grid-2">
           <div class="field">
-            <label for="escLogo">URL do logotipo (opcional)</label>
-            <input class="in" id="escLogo" type="url" placeholder="https://.../logo.png">
+            <label for="mPapel">Papel no sistema *</label>
+            <select class="in" id="mPapel" required>
+              <option value="professor">Professor(a)</option>
+              <option value="direcao">Direção</option>
+              <option value="secretaria">Secretaria</option>
+              <option value="portaria">Portaria</option>
+              <option value="almoxarifado">Almoxarifado</option>
+            </select>
           </div>
-          <div class="grid-3">
-            <div class="field">
-              <label for="escBannerData">Data alvo do banner</label>
-              <input class="in" id="escBannerData" type="date">
-            </div>
-            <div class="field">
-              <label for="escBannerTitulo">Título do banner</label>
-              <input class="in" id="escBannerTitulo" placeholder="para o SARESP dos 9º anos">
-            </div>
-            <div class="field">
-              <label for="escBannerTexto">Subtítulo do banner</label>
-              <input class="in" id="escBannerTexto" placeholder="Já estamos na reta final!">
-            </div>
+          <div class="field">
+            <label for="mWhatsapp">WhatsApp (opcional)</label>
+            <input class="in" id="mWhatsapp" placeholder="Ex: 16999998888">
           </div>
         </div>
-
-        <div>
-          <strong style="font-size:.86rem;display:block;margin-bottom:8px">Módulos liberados no plano atual</strong>
-          <div id="listaModulosAtivos" style="display:flex;gap:6px;flex-wrap:wrap"></div>
-        </div>
-
-        <div style="display:flex;justify-content:flex-end">
-          <button type="submit" class="btn btn-primary">Salvar alterações da escola</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- ABA 6: SUPER ADMIN (ESCOLAS) -->
-    <section class="panel" id="sec-superadmin" hidden>
-      <div class="panel-top">
-        <div>
-          <h2>Gerenciar Escolas (Super Admin)</h2>
-          <p>Crie novas escolas, controle validade de licenças e escolha quais módulos cada instituição pode usar.</p>
-        </div>
-        <button class="btn btn-primary" id="btnNovaEscolaSA">+ Nova escola</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Escola</th>
-              <th>Licença</th>
-              <th>Validade</th>
-              <th>Módulos</th>
-              <th style="text-align:right">Ações</th>
-            </tr>
-          </thead>
-          <tbody id="tbEscolasSA"></tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-</main>
-
-<!-- MODAL: EQUIPE -->
-<dialog class="dlg" id="dlgMembro">
-  <div class="dlg-head">
-    <h3 id="titDlgMembro">Novo membro</h3>
-    <button type="button" class="x" data-fechar>&times;</button>
-  </div>
-  <form id="formMembro">
-    <div class="dlg-body">
-      <div class="grid-2">
         <div class="field">
-          <label for="mNome">Nome completo *</label>
-          <input class="in" id="mNome" required placeholder="Ex: Maria da Silva">
+          <label for="mDrive">Pasta pessoal no Drive (opcional)</label>
+          <input class="in" id="mDrive" type="url" placeholder="https://drive.google.com/...">
         </div>
-        <div class="field">
-          <label for="mEmail">E-mail de acesso *</label>
-          <input class="in" id="mEmail" type="email" required placeholder="maria@escola.com.br">
+        <div class="grid-2">
+          <div class="field">
+            <label for="mTutoria">Link de Tutoria (opcional)</label>
+            <input class="in" id="mTutoria" type="url" placeholder="https://...">
+          </div>
+          <div class="field">
+            <label for="mAgenda">Link da Agenda (opcional)</label>
+            <input class="in" id="mAgenda" type="url" placeholder="https://...">
+          </div>
         </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="mPapel">Papel no sistema *</label>
-          <select class="in" id="mPapel" required>
-            <option value="professor">Professor(a)</option>
-            <option value="direcao">Direção</option>
-            <option value="secretaria">Secretaria</option>
-            <option value="portaria">Portaria</option>
-            <option value="almoxarifado">Almoxarifado</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="mWhatsapp">WhatsApp (opcional)</label>
-          <input class="in" id="mWhatsapp" placeholder="Ex: 16999998888">
-        </div>
-      </div>
-      <div class="field">
-        <label for="mDrive">Pasta pessoal no Drive (opcional)</label>
-        <input class="in" id="mDrive" type="url" placeholder="https://drive.google.com/...">
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="mTutoria">Link de Tutoria (opcional)</label>
-          <input class="in" id="mTutoria" type="url" placeholder="https://...">
-        </div>
-        <div class="field">
-          <label for="mAgenda">Link da Agenda (opcional)</label>
-          <input class="in" id="mAgenda" type="url" placeholder="https://...">
-        </div>
-      </div>
-      <label class="check-row">
-        <input type="checkbox" id="mAtivo" checked>
-        Usuário ativo (pode fazer login na Intranet)
-      </label>
-    </div>
-    <div class="dlg-foot">
-      <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
-      <button type="submit" class="btn btn-primary">Salvar membro</button>
-    </div>
-  </form>
-</dialog>
-
-<!-- MODAL: IMPORTAÇÃO EM LOTE DE EQUIPE -->
-<dialog class="dlg" id="dlgLoteEquipe">
-  <div class="dlg-head">
-    <h3>Importar vários professores / funcionários</h3>
-    <button type="button" class="x" data-fechar>&times;</button>
-  </div>
-  <form id="formLoteEquipe">
-    <div class="dlg-body">
-      <div class="info-box">
-        Cole uma pessoa por linha no formato: <b>Nome; email@dominio.com; papel</b> (o papel é opcional e assume <code>professor</code>).
-        Aceita ponto e vírgula, vírgula ou TAB (copiado direto do Excel/Sheets).
-      </div>
-      <div class="field">
-        <label for="txtLoteEquipe">Lista de pessoas</label>
-        <textarea class="in" id="txtLoteEquipe" rows="8" required placeholder="Ana Paula; ana@escola.sp.gov.br; professor&#10;Carlos Souza; carlos@escola.sp.gov.br; secretaria"></textarea>
-      </div>
-    </div>
-    <div class="dlg-foot">
-      <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
-      <button type="submit" class="btn btn-primary">Importar equipe</button>
-    </div>
-  </form>
-</dialog>
-
-<!-- MODAL: LINKS -->
-<dialog class="dlg" id="dlgLink">
-  <div class="dlg-head">
-    <h3 id="titDlgLink">Novo link</h3>
-    <button type="button" class="x" data-fechar>&times;</button>
-  </div>
-  <form id="formLink">
-    <div class="dlg-body">
-      <div class="grid-2">
-        <div class="field">
-          <label for="lTitulo">Título do card *</label>
-          <input class="in" id="lTitulo" required placeholder="Ex: Minha Pasta no Drive">
-        </div>
-        <div class="field">
-          <label for="lCategoria">Seção da Intranet *</label>
-          <select class="in" id="lCategoria" required>
-            <option value="drive">Drive da Escola</option>
-            <option value="formularios">Formulários e serviços</option>
-            <option value="dashboards">Dashboards e resultados</option>
-            <option value="sistemas">Sistemas da SEDUC</option>
-            <option value="modulos">Subsistemas da Escola</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="lAcao">Tipo de ação</label>
-          <select class="in" id="lAcao">
-            <option value="">Abrir URL normal</option>
-            <option value="pasta">Pasta do Drive do professor logado</option>
-            <option value="tutoria">Link de Tutoria do professor logado</option>
-            <option value="agenda">Link de Agenda do professor logado</option>
-            <option value="modal_material">Abrir modal de Pedido de Material</option>
-            <option value="avisos">Abrir Avisos</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="lOrdem">Ordem de exibição</label>
-          <input class="in" id="lOrdem" type="number" value="10" min="0">
-        </div>
-      </div>
-      <div class="field" id="boxLinkUrl">
-        <label for="lUrl">Endereço (URL ou rota interna)</label>
-        <input class="in" id="lUrl" placeholder="https://... ou /rota/">
-      </div>
-      <div class="field">
-        <label>Ícone</label>
-        <div class="ico-grid" id="pickerIcone"></div>
-      </div>
-      <label class="check-row">
-        <input type="checkbox" id="lDestaque">
-        Destacar card (ocupa largura inteira no bloco)
-      </label>
-    </div>
-    <div class="dlg-foot">
-      <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
-      <button type="submit" class="btn btn-primary">Salvar link</button>
-    </div>
-  </form>
-</dialog>
-
-<!-- MODAL: DATA IMPORTANTE -->
-<dialog class="dlg" id="dlgData">
-  <div class="dlg-head">
-    <h3 id="titDlgData">Nova data importante</h3>
-    <button type="button" class="x" data-fechar>&times;</button>
-  </div>
-  <form id="formData">
-    <div class="dlg-body">
-      <div class="grid-2">
-        <div class="field">
-          <label for="dTipo">Tipo / Nome *</label>
-          <input class="in" id="dTipo" list="sugestoesTipo" required placeholder="Ex: SARESP, ENEM, Conselho...">
-          <datalist id="sugestoesTipo">
-            <option value="SARESP"></option>
-            <option value="PROVÃO PAULISTA"></option>
-            <option value="ENEM"></option>
-            <option value="RECUPERAÇÃO"></option>
-          </datalist>
-        </div>
-        <div class="field">
-          <label for="dSerie">Série / Público (opcional)</label>
-          <input class="in" id="dSerie" placeholder="Ex: 9º anos, Ensino Médio...">
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="dInicio">Data de início *</label>
-          <input class="in" id="dInicio" type="date" required>
-        </div>
-        <div class="field">
-          <label for="dFim">Data de término (opcional)</label>
-          <input class="in" id="dFim" type="date">
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="dDiaStr">Texto do dia (automático)</label>
-          <input class="in" id="dDiaStr" required placeholder="Ex: 28 ou 28-30">
-        </div>
-        <div class="field">
-          <label for="dMesStr">Mês abreviado (automático)</label>
-          <input class="in" id="dMesStr" required placeholder="Ex: OUT">
-        </div>
-      </div>
-    </div>
-    <div class="dlg-foot">
-      <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
-      <button type="submit" class="btn btn-primary">Salvar data</button>
-    </div>
-  </form>
-</dialog>
-
-<!-- MODAL: ALUNO -->
-<dialog class="dlg" id="dlgAluno">
-  <div class="dlg-head">
-    <h3 id="titDlgAluno">Novo aluno</h3>
-    <button type="button" class="x" data-fechar>&times;</button>
-  </div>
-  <form id="formAluno">
-    <div class="dlg-body">
-      <div class="field">
-        <label for="aNome">Nome completo do aluno *</label>
-        <input class="in" id="aNome" required placeholder="Ex: João Pedro Oliveira">
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="aSerie">Série *</label>
-          <input class="in" id="aSerie" required placeholder="Ex: 9º Ano">
-        </div>
-        <div class="field">
-          <label for="aTurma">Turma *</label>
-          <input class="in" id="aTurma" required placeholder="Ex: A">
-        </div>
-      </div>
-    </div>
-    <div class="dlg-foot">
-      <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
-      <button type="submit" class="btn btn-primary">Salvar aluno</button>
-    </div>
-  </form>
-</dialog>
-
-<!-- MODAL: IMPORTAÇÃO EM LOTE DE ALUNOS -->
-<dialog class="dlg" id="dlgLoteAlunos">
-  <div class="dlg-head">
-    <h3>Importar lista de alunos</h3>
-    <button type="button" class="x" data-fechar>&times;</button>
-  </div>
-  <form id="formLoteAlunos">
-    <div class="dlg-body">
-      <div class="info-box">
-        Cole um aluno por linha no formato: <b>Nome completo; Série; Turma</b> (separado por ponto e vírgula ou TAB copiado de planilha).
-      </div>
-      <div class="field">
-        <label for="txtLoteAlunos">Lista de alunos</label>
-        <textarea class="in" id="txtLoteAlunos" rows="8" required placeholder="João Pedro Oliveira; 9º Ano; A&#10;Mariana Costa; 9º Ano; A"></textarea>
-      </div>
-    </div>
-    <div class="dlg-foot">
-      <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
-      <button type="submit" class="btn btn-primary">Importar alunos</button>
-    </div>
-  </form>
-</dialog>
-
-<!-- MODAL: SUPER ADMIN ESCOLA -->
-<dialog class="dlg" id="dlgEscolaSA">
-  <div class="dlg-head">
-    <h3 id="titDlgEscolaSA">Nova escola</h3>
-    <button type="button" class="x" data-fechar>&times;</button>
-  </div>
-  <form id="formEscolaSA">
-    <div class="dlg-body">
-      <div class="grid-2">
-        <div class="field">
-          <label for="saNome">Nome da escola *</label>
-          <input class="in" id="saNome" required placeholder="Ex: E.E. Modelo">
-        </div>
-        <div class="field">
-          <label for="saSigla">Sigla *</label>
-          <input class="in" id="saSigla" maxlength="8" required placeholder="Ex: MOD">
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="saValidade">Validade da licença</label>
-          <input class="in" id="saValidade" type="date">
-          <small>Deixe em branco para sem vencimento.</small>
-        </div>
-        <div class="field" style="align-content:end">
-          <label class="check-row" style="padding:10px 0">
-            <input type="checkbox" id="saAtiva" checked>
-            Licença ativa
-          </label>
-        </div>
-      </div>
-      <div class="field">
-        <label>Módulos habilitados</label>
-        <label class="check-row" style="margin-bottom:6px">
-          <input type="checkbox" id="saTodosModulos" checked>
-          Liberar todos os módulos (*)
+        <label class="check-row">
+          <input type="checkbox" id="mAtivo" checked>
+          Usuário ativo (pode fazer login na Intranet)
         </label>
-        <div class="mod-grid" id="saModGrid"></div>
       </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar membro</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: IMPORTAÇÃO EM LOTE DE EQUIPE -->
+  <dialog class="dlg" id="dlgLoteEquipe">
+    <div class="dlg-head">
+      <h3>Importar vários professores / funcionários</h3>
+      <button type="button" class="x" data-fechar>&times;</button>
     </div>
-    <div class="dlg-foot">
-      <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
-      <button type="submit" class="btn btn-primary">Salvar escola</button>
+    <form id="formLoteEquipe">
+      <div class="dlg-body">
+        <div class="info-box">
+          Cole uma pessoa por linha no formato: <b>Nome; email@dominio.com; papel</b> (o papel é opcional e assume <code>professor</code>).
+          Aceita ponto e vírgula, vírgula ou TAB (copiado direto do Excel/Sheets).
+        </div>
+        <div class="field">
+          <label for="txtLoteEquipe">Lista de pessoas</label>
+          <textarea class="in" id="txtLoteEquipe" rows="8" required placeholder="Ana Paula; ana@escola.sp.gov.br; professor&#10;Carlos Souza; carlos@escola.sp.gov.br; secretaria"></textarea>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Importar equipe</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: LINKS -->
+  <dialog class="dlg" id="dlgLink">
+    <div class="dlg-head">
+      <h3 id="titDlgLink">Novo link</h3>
+      <button type="button" class="x" data-fechar>&times;</button>
     </div>
-  </form>
-</dialog>
+    <form id="formLink">
+      <div class="dlg-body">
+        <div class="grid-2">
+          <div class="field">
+            <label for="lTitulo">Título do card *</label>
+            <input class="in" id="lTitulo" required placeholder="Ex: Minha Pasta no Drive">
+          </div>
+          <div class="field">
+            <label for="lCategoria">Seção da Intranet *</label>
+            <select class="in" id="lCategoria" required>
+              <option value="drive">Drive da Escola</option>
+              <option value="formularios">Formulários e serviços</option>
+              <option value="dashboards">Dashboards e resultados</option>
+              <option value="sistemas">Sistemas da SEDUC</option>
+              <option value="modulos">Subsistemas da Escola</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="lAcao">Tipo de ação</label>
+            <select class="in" id="lAcao">
+              <option value="">Abrir URL normal</option>
+              <option value="pasta">Pasta do Drive do professor logado</option>
+              <option value="tutoria">Link de Tutoria do professor logado</option>
+              <option value="agenda">Link de Agenda do professor logado</option>
+              <option value="modal_material">Abrir modal de Pedido de Material</option>
+              <option value="avisos">Abrir Avisos</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lOrdem">Ordem de exibição</label>
+            <input class="in" id="lOrdem" type="number" value="10" min="0">
+          </div>
+        </div>
+        <div class="field" id="boxLinkUrl">
+          <label for="lUrl">Endereço (URL ou rota interna)</label>
+          <input class="in" id="lUrl" placeholder="https://... ou /rota/">
+        </div>
+        <div class="field">
+          <label>Ícone</label>
+          <div class="ico-grid" id="pickerIcone"></div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="lDestaque">
+          Destacar card (ocupa largura inteira no bloco)
+        </label>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar link</button>
+      </div>
+    </form>
+  </dialog>
 
-<div class="toast" id="toast" hidden role="status"></div>
+  <!-- MODAL: DATA IMPORTANTE -->
+  <dialog class="dlg" id="dlgData">
+    <div class="dlg-head">
+      <h3 id="titDlgData">Nova data importante</h3>
+      <button type="button" class="x" data-fechar>&times;</button>
+    </div>
+    <form id="formData">
+      <div class="dlg-body">
+        <div class="grid-2">
+          <div class="field">
+            <label for="dTipo">Tipo / Nome *</label>
+            <input class="in" id="dTipo" list="sugestoesTipo" required placeholder="Ex: SARESP, ENEM, Conselho...">
+            <datalist id="sugestoesTipo">
+              <option value="SARESP"></option>
+              <option value="PROVÃO PAULISTA"></option>
+              <option value="ENEM"></option>
+              <option value="RECUPERAÇÃO"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="dSerie">Série / Público (opcional)</label>
+            <input class="in" id="dSerie" placeholder="Ex: 9º anos, Ensino Médio...">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="dInicio">Data de início *</label>
+            <input class="in" id="dInicio" type="date" required>
+          </div>
+          <div class="field">
+            <label for="dFim">Data de término (opcional)</label>
+            <input class="in" id="dFim" type="date">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="dDiaStr">Texto do dia (automático)</label>
+            <input class="in" id="dDiaStr" required placeholder="Ex: 28 ou 28-30">
+          </div>
+          <div class="field">
+            <label for="dMesStr">Mês abreviado (automático)</label>
+            <input class="in" id="dMesStr" required placeholder="Ex: OUT">
+          </div>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar data</button>
+      </div>
+    </form>
+  </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/auth-escola.js"></script>
-<script>
-/* ===== CONFIGURAÇÃO SUPABASE ===== */
-const SUPABASE_URL = "https://atmdgtbczhkpwiybfkak.supabase.co";
-const SUPABASE_KEY = "sb_publishable_K-SXUOa4fOPqH9IuQr0C3w_lWu-3Xga";
-/* ================================= */
+  <!-- MODAL: ALUNO -->
+  <dialog class="dlg" id="dlgAluno">
+    <div class="dlg-head">
+      <h3 id="titDlgAluno">Novo aluno</h3>
+      <button type="button" class="x" data-fechar>&times;</button>
+    </div>
+    <form id="formAluno">
+      <div class="dlg-body">
+        <div class="field">
+          <label for="aNome">Nome completo do aluno *</label>
+          <input class="in" id="aNome" required placeholder="Ex: João Pedro Oliveira">
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="aSerie">Série *</label>
+            <input class="in" id="aSerie" required placeholder="Ex: 9º Ano">
+          </div>
+          <div class="field">
+            <label for="aTurma">Turma *</label>
+            <input class="in" id="aTurma" required placeholder="Ex: A">
+          </div>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar aluno</button>
+      </div>
+    </form>
+  </dialog>
 
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-window.sb = sb;
+  <!-- MODAL: IMPORTAÇÃO EM LOTE DE ALUNOS -->
+  <dialog class="dlg" id="dlgLoteAlunos">
+    <div class="dlg-head">
+      <h3>Importar lista de alunos</h3>
+      <button type="button" class="x" data-fechar>&times;</button>
+    </div>
+    <form id="formLoteAlunos">
+      <div class="dlg-body">
+        <div class="info-box">
+          Cole um aluno por linha no formato: <b>Nome completo; Série; Turma</b> (separado por ponto e vírgula ou TAB copiado de planilha).
+        </div>
+        <div class="field">
+          <label for="txtLoteAlunos">Lista de alunos</label>
+          <textarea class="in" id="txtLoteAlunos" rows="8" required placeholder="João Pedro Oliveira; 9º Ano; A&#10;Mariana Costa; 9º Ano; A"></textarea>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Importar alunos</button>
+      </div>
+    </form>
+  </dialog>
 
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fmtData = d => d ? String(d).split("-").reverse().join("/") : "Sem vencimento";
-const MESES = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
+  <!-- MODAL: SUPER ADMIN ESCOLA -->
+  <dialog class="dlg" id="dlgEscolaSA">
+    <div class="dlg-head">
+      <h3 id="titDlgEscolaSA">Nova escola</h3>
+      <button type="button" class="x" data-fechar>&times;</button>
+    </div>
+    <form id="formEscolaSA">
+      <div class="dlg-body">
+        <div class="grid-2">
+          <div class="field">
+            <label for="saNome">Nome da escola *</label>
+            <input class="in" id="saNome" required placeholder="Ex: E.E. Modelo">
+          </div>
+          <div class="field">
+            <label for="saSigla">Sigla *</label>
+            <input class="in" id="saSigla" maxlength="8" required placeholder="Ex: MOD">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="saValidade">Validade da licença</label>
+            <input class="in" id="saValidade" type="date">
+            <small>Deixe em branco para sem vencimento.</small>
+          </div>
+          <div class="field" style="align-content:end">
+            <label class="check-row" style="padding:10px 0">
+              <input type="checkbox" id="saAtiva" checked>
+              Licença ativa
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Módulos habilitados</label>
+          <label class="check-row" style="margin-bottom:6px">
+            <input type="checkbox" id="saTodosModulos" checked>
+            Liberar todos os módulos (*)
+          </label>
+          <div class="mod-grid" id="saModGrid"></div>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar escola</button>
+      </div>
+    </form>
+  </dialog>
 
-const NOMES_PAPEIS = {
-  direcao: "Direção",
-  professor: "Professor(a)",
-  secretaria: "Secretaria",
-  portaria: "Portaria",
-  almoxarifado: "Almoxarifado"
-};
+  <div class="toast" id="toast" hidden role="status"></div>
 
-const NOMES_CATEGORIAS = {
-  modulos: "Subsistemas",
-  drive: "Drive",
-  formularios: "Formulários",
-  dashboards: "Dashboards",
-  sistemas: "Sistemas SEDUC"
-};
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="/auth-escola.js"></script>
+  <script>
+  /* ===== CONFIGURAÇÃO SUPABASE ===== */
+  const SUPABASE_URL = "https://atmdgtbczhkpwiybfkak.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_K-SXUOa4fOPqH9IuQr0C3w_lWu-3Xga";
+  /* ================================= */
 
-const TODOS_MODULOS = {
-  agenda: "Agenda Semanal",
-  atestados: "Atestados",
-  atribuicoes: "Atribuições",
-  avisos: "Avisos e Comunicados",
-  banco: "Banco de Aulas / Questões",
-  bonus: "Bônus",
-  cargasemanal: "Carga Semanal",
-  cobranca: "Cobrança de Registros",
-  "dashboard-alunos": "Dashboard de Alunos",
-  diagnostica: "Avaliação Diagnóstica / SARESP",
-  faltas: "Controle de Faltas",
-  horarioespecial: "Horário Especial",
-  horarios: "Grade de Horários",
-  links: "Links da Intranet",
-  ocorrencias: "Ocorrências",
-  pedidos: "Pedidos de Material",
-  professores: "Professores",
-  provas: "Calendário de Provas",
-  recuperacao: "Recuperação",
-  responsaveis: "Portal dos Responsáveis",
-  saida: "Saída Antecipada",
-  "senhas-alunos": "Senhas de Alunos",
-  substituicoes: "Substituições",
-  tarefas: "Tarefas"
-};
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  window.sb = sb;
 
-const ICONES = {
-  pasta: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-  arquivo: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
-  prova: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',
-  sino: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
-  livro: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
-  pacote: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
-  grafico: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
-  tendencia: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
-  escola: '<path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-5h4v5"/>',
-  bussola: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
-  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  calendario: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
-  faltas: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 8l5 5M22 8l-5 5"/>',
-  alerta: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
-  saida: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
-  troca: '<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
-  caixa: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
-  frasco: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9"/>',
-  boia: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>'
-};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmtData = d => d ? String(d).split("-").reverse().join("/") : "Sem vencimento";
+  const MESES = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
 
-let perfilLogado = null;
-let escolaAtivaId = null;
-let escolaObj = null;
-let todasEscolas = [];
+  const NOMES_PAPEIS = {
+    direcao: "Direção",
+    professor: "Professor(a)",
+    secretaria: "Secretaria",
+    portaria: "Portaria",
+    almoxarifado: "Almoxarifado"
+  };
 
-let dadosEquipe = [];
-let contatosMap = new Map();
-let dadosLinks = [];
-let dadosDatas = [];
-let dadosAlunos = [];
+  const NOMES_CATEGORIAS = {
+    modulos: "Subsistemas",
+    drive: "Drive",
+    formularios: "Formulários",
+    dashboards: "Dashboards",
+    sistemas: "Sistemas SEDUC"
+  };
 
-let editEmailOriginal = null;
-let editLinkId = null;
-let iconeSelecionado = "pasta";
-let editDataId = null;
-let editAlunoId = null;
-let editEscolaSAId = null;
+  const TODOS_MODULOS = {
+    agenda: "Agenda Semanal",
+    atestados: "Atestados",
+    atribuicoes: "Atribuições",
+    avisos: "Avisos e Comunicados",
+    banco: "Banco de Aulas / Questões",
+    bonus: "Bônus",
+    cargasemanal: "Carga Semanal",
+    cobranca: "Cobrança de Registros",
+    "dashboard-alunos": "Dashboard de Alunos",
+    diagnostica: "Avaliação Diagnóstica / SARESP",
+    faltas: "Controle de Faltas",
+    horarioespecial: "Horário Especial",
+    horarios: "Grade de Horários",
+    links: "Links da Intranet",
+    ocorrencias: "Ocorrências",
+    pedidos: "Pedidos de Material",
+    professores: "Professores",
+    provas: "Calendário de Provas",
+    recuperacao: "Recuperação",
+    responsaveis: "Portal dos Responsáveis",
+    saida: "Saída Antecipada",
+    "senhas-alunos": "Senhas de Alunos",
+    substituicoes: "Substituições",
+    tarefas: "Tarefas"
+  };
 
-/* ===== TOAST & TELAS ===== */
-let toastTimer = null;
-function avisar(msg, tipo = "ok") {
-  const el = $("toast");
-  el.textContent = msg;
-  el.className = "toast " + tipo;
-  el.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.hidden = true, 3600);
-}
+  const ICONES = {
+    pasta: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    arquivo: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    prova: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',
+    sino: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    livro: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+    pacote: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+    grafico: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+    tendencia: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+    escola: '<path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-5h4v5"/>',
+    bussola: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    calendario: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    faltas: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 8l5 5M22 8l-5 5"/>',
+    alerta: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    saida: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
+    troca: '<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    caixa: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
+    frasco: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9"/>',
+    boia: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>'
+  };
 
-function mostrarTela(nome) {
-  ["Carregando", "Login", "Negado", "NovaSenha"].forEach(n => $("tela" + n).hidden = n !== nome);
-  const ok = nome === "App";
-  $("app").hidden = !ok;
-  $("topActions").hidden = !ok;
-}
+  let perfilLogado = null;
+  let isSuperAdmin = false;
+  let escolaAtivaId = null;
+  let escolaObj = null;
+  let todasEscolas = [];
 
-const logout = async () => { await sb.auth.signOut(); location.href = "/"; };
-$("btnSair").onclick = logout;
-$("btnSair2").onclick = logout;
+  let dadosEquipe = [];
+  let contatosMap = new Map();
+  let dadosLinks = [];
+  let dadosDatas = [];
+  let dadosAlunos = [];
 
-/* ===== REDEFINIÇÃO DE SENHA (AUTH RECOVERY) ===== */
-sb.auth.onAuthStateChange((event) => {
-  if (event === "PASSWORD_RECOVERY") {
-    mostrarTela("NovaSenha");
+  let editEmailOriginal = null;
+  let editLinkId = null;
+  let iconeSelecionado = "pasta";
+  let editDataId = null;
+  let editAlunoId = null;
+  let editEscolaSAId = null;
+
+  /* ===== TOAST & TELAS ===== */
+  let toastTimer = null;
+  function avisar(msg, tipo = "ok") {
+    const el = $("toast");
+    el.textContent = msg;
+    el.className = "toast " + tipo;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.hidden = true, 3800);
   }
-});
 
-$("formNovaSenha").onsubmit = async (e) => {
-  e.preventDefault();
-  const s1 = $("novaSenha1").value;
-  const s2 = $("novaSenha2").value;
-  if (s1 !== s2) return avisar("As senhas não coincidem.", "err");
-  const { error } = await sb.auth.updateUser({ password: s1 });
-  if (error) return avisar(error.message, "err");
-  avisar("Senha atualizada com sucesso!");
-  setTimeout(() => location.href = "/", 1200);
-};
+  function mostrarTela(nome) {
+    ["Carregando", "Login", "Negado", "NovaSenha"].forEach(n => $("tela" + n).hidden = n !== nome);
+    $("app").hidden = (nome !== "App");
+  }
 
-/* ===== ABAS ===== */
-document.querySelectorAll(".tab").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const alvo = btn.dataset.tab;
+  const logout = async () => { await sb.auth.signOut(); location.href = "/"; };
+  $("btnSair").onclick = logout;
+  $("btnSair2").onclick = logout;
+
+  /* ===== MENU LATERAL MOBILE ===== */
+  function fecharMenuMobile() {
+    $("sidebar").classList.remove("open");
+    $("sidebarBackdrop").hidden = true;
+  }
+  $("btnMenuMobile").onclick = () => {
+    $("sidebar").classList.add("open");
+    $("sidebarBackdrop").hidden = false;
+  };
+  $("sidebarBackdrop").onclick = fecharMenuMobile;
+
+  /* ===== REDEFINIÇÃO DE SENHA ===== */
+  sb.auth.onAuthStateChange((event) => {
+    if (event === "PASSWORD_RECOVERY") mostrarTela("NovaSenha");
+  });
+
+  $("formNovaSenha").onsubmit = async (e) => {
+    e.preventDefault();
+    const s1 = $("novaSenha1").value;
+    const s2 = $("novaSenha2").value;
+    if (s1 !== s2) return avisar("As senhas não coincidem.", "err");
+    const { error } = await sb.auth.updateUser({ password: s1 });
+    if (error) return avisar(error.message, "err");
+    avisar("Senha atualizada com sucesso!");
+    setTimeout(() => location.href = "/", 1200);
+  };
+
+  /* ===== NAVEGAÇÃO DA BARRA LATERAL ===== */
+  function ativarSecao(alvo) {
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === alvo));
     ["equipe", "links", "datas", "alunos", "escola", "superadmin"].forEach(s => {
       $("sec-" + s).hidden = s !== alvo;
     });
-  };
-});
-
-/* ===== FECHAR MODAIS ===== */
-document.querySelectorAll("dialog.dlg").forEach(dlg => {
-  dlg.addEventListener("click", e => {
-    if (e.target === dlg || e.target.closest("[data-fechar]")) dlg.close();
-  });
-});
-
-/* ===== INICIALIZAÇÃO ===== */
-async function iniciar() {
-  if (location.hash.includes("type=recovery")) {
-    mostrarTela("NovaSenha");
-    return;
+    const ativoBtn = document.querySelector(`.nav-item[data-tab="${alvo}"] span`);
+    if (ativoBtn) $("mobileTitulo").textContent = ativoBtn.textContent;
+    fecharMenuMobile();
   }
 
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) return mostrarTela("Login");
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.onclick = () => ativarSecao(btn.dataset.tab);
+  });
 
-  const email = (session.user.email || "").toLowerCase();
-  let p = null;
+  /* ===== FECHAR MODAIS ===== */
+  document.querySelectorAll("dialog.dlg").forEach(dlg => {
+    dlg.addEventListener("click", e => {
+      if (e.target === dlg || e.target.closest("[data-fechar]")) dlg.close();
+    });
+  });
 
-  if (window.validarLicencaEscola) {
-    try {
-      p = await window.validarLicencaEscola(sb);
-    } catch (_) {
+  /* ===== INICIALIZAÇÃO ===== */
+  async function iniciar() {
+    if (location.hash.includes("type=recovery")) {
+      mostrarTela("NovaSenha");
       return;
     }
-  } else {
-    const res = await sb.from("perfis").select("*").eq("email", email).maybeSingle();
-    p = res.data;
+
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return mostrarTela("Login");
+
+    const email = (session.user.email || "").toLowerCase();
+    let p = null;
+
+    if (window.validarLicencaEscola) {
+      try {
+        p = await window.validarLicencaEscola(sb);
+      } catch (_) {
+        return;
+      }
+    } else {
+      const res = await sb.from("perfis").select("*").eq("email", email).maybeSingle();
+      p = res.data;
+    }
+
+    // Verifica super_admin tanto na coluna perfis.super_admin quanto na RPC sou_super_admin (se existir)
+    let rpcSuper = false;
+    try {
+      const { data: saFlag } = await sb.rpc("sou_super_admin");
+      rpcSuper = Boolean(saFlag);
+    } catch (_) {}
+
+    isSuperAdmin = Boolean(p?.super_admin) || rpcSuper;
+
+    if (!p || !p.ativo || (p.papel !== "direcao" && !isSuperAdmin)) {
+      $("emailNegado").textContent = email;
+      return mostrarTela("Negado");
+    }
+
+    perfilLogado = p;
+    escolaAtivaId = p.escola_id || null;
+
+    const nomeUser = (p.nome || email.split("@")[0]).trim();
+    $("userNome").textContent = nomeUser;
+    $("userAvatar").textContent = nomeUser.charAt(0).toUpperCase();
+    $("userPapel").textContent = isSuperAdmin ? "Super Admin" : (NOMES_PAPEIS[p.papel] || p.papel);
+
+    montarPickerIcones();
+    montarCheckboxesModulosSA();
+
+    if (isSuperAdmin) {
+      $("grupoSuperAdmin").hidden = false;
+      await carregarTodasEscolas();
+    }
+
+    if (!escolaAtivaId && todasEscolas.length) {
+      escolaAtivaId = todasEscolas[0].id;
+    }
+
+    if (escolaAtivaId) {
+      await carregarDadosEscola(escolaAtivaId);
+    } else if (isSuperAdmin) {
+      ativarSecao("superadmin");
+    }
+
+    mostrarTela("App");
   }
 
-  if (!p || !p.ativo || (p.papel !== "direcao" && !p.super_admin)) {
-    $("emailNegado").textContent = email;
-    return mostrarTela("Negado");
+  function atualizarCabecalho(esc) {
+    const sigla = esc ? (esc.sigla || esc.nome.slice(0, 3)).toUpperCase() : "ADM";
+    $("brandMark").textContent = sigla;
+    $("brandTitle").textContent = `Intranet ${sigla}`;
+    $("brandSub").textContent = esc ? esc.nome : "Administração Global";
+    document.title = `Gestão · ${sigla}`;
   }
 
-  perfilLogado = p;
-  escolaAtivaId = p.escola_id || null;
+  async function carregarTodasEscolas() {
+    const { data, error } = await sb.from("escolas").select("*").order("nome", { ascending: true });
+    if (error) return avisar("Erro ao carregar escolas: " + error.message, "err");
+    todasEscolas = data || [];
+    $("cntEscolas").textContent = todasEscolas.length;
 
-  montarPickerIcones();
-  montarCheckboxesModulosSA();
+    const sel = $("selectEscolaAtiva");
+    sel.innerHTML = todasEscolas.map(e =>
+      `<option value="${esc(e.id)}">${esc(e.sigla ? e.sigla + " — " : "")}${esc(e.nome)}</option>`
+    ).join("");
 
-  if (p.super_admin) {
-    $("tabSuperAdmin").hidden = false;
+    if (escolaAtivaId && todasEscolas.some(e => e.id === escolaAtivaId)) {
+      sel.value = escolaAtivaId;
+    } else if (todasEscolas.length) {
+      escolaAtivaId = todasEscolas[0].id;
+      sel.value = escolaAtivaId;
+    }
+
+    $("boxSwitchEscola").hidden = todasEscolas.length === 0;
+    sel.onchange = async () => {
+      escolaAtivaId = sel.value;
+      await carregarDadosEscola(escolaAtivaId);
+      avisar("Escola alternada.");
+    };
+
+    renderEscolasSA();
+  }
+
+  async function carregarDadosEscola(idEscola) {
+    const [escRes, eqRes, contRes, linksRes, datasRes, alunosRes] = await Promise.all([
+      sb.from("escolas").select("*").eq("id", idEscola).maybeSingle(),
+      sb.from("perfis").select("*").eq("escola_id", idEscola).order("nome", { ascending: true }),
+      sb.from("professores_contato").select("*").eq("escola_id", idEscola),
+      sb.from("links_intranet").select("*").eq("escola_id", idEscola).order("ordem", { ascending: true }),
+      sb.from("avaliacoes").select("*").eq("escola_id", idEscola).order("data_inicio", { ascending: true }),
+      sb.from("alunos").select("*").eq("escola_id", idEscola).order("serie", { ascending: true }).order("turma", { ascending: true }).order("nome", { ascending: true })
+    ]);
+
+    escolaObj = escRes.data || null;
+    dadosEquipe = eqRes.data || [];
+    contatosMap = new Map((contRes.data || []).map(c => [String(c.email).toLowerCase(), c.whatsapp || ""]));
+    dadosLinks = linksRes.data || [];
+    dadosDatas = datasRes.data || [];
+    dadosAlunos = alunosRes.data || [];
+
+    atualizarCabecalho(escolaObj);
+    atualizarKPIs();
+    renderEquipe();
+    renderLinks();
+    renderDatas();
+    popularFiltroTurmas();
+    renderAlunos();
+    preencherFormEscola();
+  }
+
+  function atualizarKPIs() {
+    const ativos = dadosEquipe.filter(u => u.ativo).length;
+    const profs = dadosEquipe.filter(u => u.ativo && u.papel === "professor").length;
+    $("kpiAtivos").textContent = ativos;
+    $("kpiProf").textContent = profs;
+    $("kpiLinks").textContent = dadosLinks.length;
+    $("kpiAlunos").textContent = dadosAlunos.length;
+    $("cntEquipe").textContent = dadosEquipe.length;
+    $("cntLinks").textContent = dadosLinks.length;
+    $("cntDatas").textContent = dadosDatas.length;
+    $("cntAlunos").textContent = dadosAlunos.length;
+  }
+
+  /* =========================================================
+     1. EQUIPE E PROFESSORES
+     ========================================================= */
+  function renderEquipe() {
+    const q = $("buscaEquipe").value.trim().toLowerCase();
+    const papel = $("filtroPapel").value;
+    const status = $("filtroStatus").value;
+
+    const filtrados = dadosEquipe.filter(u => {
+      if (q && !(u.nome || "").toLowerCase().includes(q) && !(u.email || "").toLowerCase().includes(q)) return false;
+      if (papel && u.papel !== papel) return false;
+      if (status === "ativo" && !u.ativo) return false;
+      if (status === "inativo" && u.ativo) return false;
+      return true;
+    });
+
+    if (!filtrados.length) {
+      $("tbEquipe").innerHTML = `<tr><td colspan="5" class="empty">Nenhum membro encontrado nesta escola.</td></tr>`;
+      return;
+    }
+
+    $("tbEquipe").innerHTML = filtrados.map(u => {
+      const emailLow = (u.email || "").toLowerCase();
+      const zap = contatosMap.get(emailLow);
+      const linksInfo = [
+        u.pasta_drive ? "Drive" : "",
+        u.tutoria_link ? "Tutoria" : "",
+        u.agenda_link ? "Agenda" : "",
+        zap ? "WhatsApp" : ""
+      ].filter(Boolean);
+
+      return `<tr>
+        <td>
+          <strong>${esc(u.nome || "Sem nome")}</strong>
+          ${u.super_admin ? '<span class="badge b-warn" style="margin-left:6px">Super Admin</span>' : ""}
+          <span class="sub-txt">${esc(emailLow)}</span>
+        </td>
+        <td><span class="badge b-blue">${esc(NOMES_PAPEIS[u.papel] || u.papel || "-")}</span></td>
+        <td>${linksInfo.length ? linksInfo.map(t => `<span class="badge b-blue" style="margin:2px">${t}</span>`).join("") : '<span class="sub-txt">Nenhum</span>'}</td>
+        <td><span class="badge ${u.ativo ? "b-ok" : "b-off"}">${u.ativo ? "Ativo" : "Inativo"}</span></td>
+        <td>
+          <div class="row-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="editarMembro('${esc(emailLow)}')">Editar</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="alternarAtivoMembro('${esc(emailLow)}', ${!u.ativo})">${u.ativo ? "Desativar" : "Ativar"}</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="excluirMembro('${esc(emailLow)}')">Excluir</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join("");
+  }
+
+  $("buscaEquipe").oninput = renderEquipe;
+  $("filtroPapel").onchange = renderEquipe;
+  $("filtroStatus").onchange = renderEquipe;
+
+  function abrirModalNovoMembro(papelPadrao = "professor") {
+    editEmailOriginal = null;
+    $("titDlgMembro").textContent = papelPadrao === "direcao" ? "Cadastrar Diretor(a)" : "Novo membro da equipe";
+    $("formMembro").reset();
+    $("mEmail").disabled = false;
+    $("mPapel").value = papelPadrao;
+    $("mAtivo").checked = true;
+    $("dlgMembro").showModal();
+  }
+
+  $("btnNovoMembro").onclick = () => abrirModalNovoMembro("professor");
+
+  window.editarMembro = (email) => {
+    const u = dadosEquipe.find(x => (x.email || "").toLowerCase() === email);
+    if (!u) return;
+    editEmailOriginal = email;
+    $("titDlgMembro").textContent = "Editar membro";
+    $("mNome").value = u.nome || "";
+    $("mEmail").value = email;
+    $("mEmail").disabled = true;
+    $("mPapel").value = u.papel || "professor";
+    $("mWhatsapp").value = contatosMap.get(email) || "";
+    $("mDrive").value = u.pasta_drive || "";
+    $("mTutoria").value = u.tutoria_link || "";
+    $("mAgenda").value = u.agenda_link || "";
+    $("mAtivo").checked = Boolean(u.ativo);
+    $("dlgMembro").showModal();
+  };
+
+  $("formMembro").onsubmit = async (e) => {
+    e.preventDefault();
+    if (!escolaAtivaId) return avisar("Selecione uma escola antes de cadastrar.", "err");
+    const email = $("mEmail").value.trim().toLowerCase();
+    const payload = {
+      escola_id: escolaAtivaId,
+      email,
+      nome: $("mNome").value.trim(),
+      papel: $("mPapel").value,
+      ativo: $("mAtivo").checked,
+      pasta_drive: $("mDrive").value.trim() || null,
+      tutoria_link: $("mTutoria").value.trim() || null,
+      agenda_link: $("mAgenda").value.trim() || null
+    };
+
+    const res = editEmailOriginal
+      ? await sb.from("perfis").update(payload).eq("email", editEmailOriginal).eq("escola_id", escolaAtivaId)
+      : await sb.from("perfis").insert(payload);
+
+    if (res.error) return avisar("Erro ao salvar membro: " + res.error.message, "err");
+
+    const zap = $("mWhatsapp").value.trim();
+    try {
+      if (zap) {
+        await sb.from("professores_contato").upsert(
+          { escola_id: escolaAtivaId, email, whatsapp: zap },
+          { onConflict: "escola_id,email" }
+        );
+      } else if (contatosMap.has(email)) {
+        await sb.from("professores_contato").delete().eq("escola_id", escolaAtivaId).eq("email", email);
+      }
+    } catch (_) {}
+
+    $("dlgMembro").close();
+    avisar(editEmailOriginal ? "Membro atualizado!" : "Membro adicionado!");
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  window.alternarAtivoMembro = async (email, novoStatus) => {
+    if (email === (perfilLogado.email || "").toLowerCase() && !novoStatus) {
+      return avisar("Você não pode desativar o próprio acesso.", "err");
+    }
+    const { error } = await sb.from("perfis").update({ ativo: novoStatus }).eq("email", email).eq("escola_id", escolaAtivaId);
+    if (error) return avisar(error.message, "err");
+    avisar(novoStatus ? "Usuário reativado." : "Usuário desativado.");
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  window.excluirMembro = async (email) => {
+    if (email === (perfilLogado.email || "").toLowerCase()) {
+      return avisar("Você não pode excluir o próprio usuário.", "err");
+    }
+    if (!confirm(`Remover ${email} da equipe desta escola?`)) return;
+    const { error } = await sb.from("perfis").delete().eq("email", email).eq("escola_id", escolaAtivaId);
+    if (error) return avisar("Erro ao excluir: " + error.message, "err");
+    avisar("Membro removido.");
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  $("btnLoteEquipe").onclick = () => {
+    $("txtLoteEquipe").value = "";
+    $("dlgLoteEquipe").showModal();
+  };
+
+  $("formLoteEquipe").onsubmit = async (e) => {
+    e.preventDefault();
+    const linhas = $("txtLoteEquipe").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const papeisValidos = new Set(Object.keys(NOMES_PAPEIS));
+    const registros = [];
+
+    for (const linha of linhas) {
+      const partes = linha.split(/[;\t,]/).map(s => s.trim()).filter(Boolean);
+      if (partes.length < 2) continue;
+      const nome = partes[0];
+      const email = partes[1].toLowerCase();
+      const papelRaw = (partes[2] || "professor").toLowerCase();
+      const papel = papeisValidos.has(papelRaw) ? papelRaw : "professor";
+      if (!email.includes("@")) continue;
+      registros.push({ escola_id: escolaAtivaId, nome, email, papel, ativo: true });
+    }
+
+    if (!registros.length) return avisar("Use: Nome; email@escola.com", "err");
+
+    const { error } = await sb.from("perfis").upsert(registros, { onConflict: "email" });
+    if (error) return avisar("Erro na importação: " + error.message, "err");
+
+    $("dlgLoteEquipe").close();
+    avisar(`${registros.length} membro(s) importado(s)!`);
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  /* =========================================================
+     2. LINKS DA INTRANET
+     ========================================================= */
+  function montarPickerIcones() {
+    $("pickerIcone").innerHTML = Object.entries(ICONES).map(([nome, path]) =>
+      `<button type="button" class="ico-opt" data-ico="${nome}" title="${nome}">
+        <svg viewBox="0 0 24 24">${path}</svg>
+      </button>`
+    ).join("");
+    $("pickerIcone").querySelectorAll(".ico-opt").forEach(btn => {
+      btn.onclick = () => selecionarIcone(btn.dataset.ico);
+    });
+  }
+
+  function selecionarIcone(nome) {
+    iconeSelecionado = ICONES[nome] ? nome : "pasta";
+    $("pickerIcone").querySelectorAll(".ico-opt").forEach(btn => {
+      btn.classList.toggle("sel", btn.dataset.ico === iconeSelecionado);
+    });
+  }
+
+  $("lAcao").onchange = () => {
+    $("boxLinkUrl").hidden = Boolean($("lAcao").value);
+  };
+
+  function renderLinks() {
+    const q = $("buscaLinks").value.trim().toLowerCase();
+    const cat = $("filtroCatLink").value;
+
+    const filtrados = dadosLinks.filter(l => {
+      if (q && !(l.titulo || "").toLowerCase().includes(q) && !(l.url || "").toLowerCase().includes(q)) return false;
+      if (cat && l.categoria !== cat) return false;
+      return true;
+    });
+
+    if (!filtrados.length) {
+      $("tbLinks").innerHTML = `<tr><td colspan="5" class="empty">Nenhum link cadastrado nesta seção.</td></tr>`;
+      return;
+    }
+
+    $("tbLinks").innerHTML = filtrados.map(l => `<tr>
+      <td><b>${esc(l.ordem ?? 0)}</b></td>
+      <td>
+        <strong>${esc(l.titulo)}</strong>
+        ${l.destaque ? '<span class="badge b-warn" style="margin-left:6px">Destaque</span>' : ""}
+      </td>
+      <td><span class="badge b-blue">${esc(NOMES_CATEGORIAS[l.categoria] || l.categoria)}</span></td>
+      <td><span class="sub-txt">${esc(l.acao ? "Ação: " + l.acao : (l.url || "-"))}</span></td>
+      <td>
+        <div class="row-actions">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="editarLink(${l.id})">Editar</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="excluirLink(${l.id})">Excluir</button>
+        </div>
+      </td>
+    </tr>`).join("");
+  }
+
+  $("buscaLinks").oninput = renderLinks;
+  $("filtroCatLink").onchange = renderLinks;
+
+  $("btnNovoLink").onclick = () => {
+    editLinkId = null;
+    $("titDlgLink").textContent = "Novo link na Intranet";
+    $("formLink").reset();
+    $("lOrdem").value = (dadosLinks.length + 1) * 10;
+    $("boxLinkUrl").hidden = false;
+    selecionarIcone("pasta");
+    $("dlgLink").showModal();
+  };
+
+  window.editarLink = (id) => {
+    const l = dadosLinks.find(x => x.id === id);
+    if (!l) return;
+    editLinkId = id;
+    $("titDlgLink").textContent = "Editar link";
+    $("lTitulo").value = l.titulo || "";
+    $("lCategoria").value = l.categoria || "drive";
+    $("lAcao").value = l.acao || "";
+    $("lUrl").value = l.url || "";
+    $("lOrdem").value = l.ordem ?? 10;
+    $("lDestaque").checked = Boolean(l.destaque);
+    $("boxLinkUrl").hidden = Boolean(l.acao);
+    selecionarIcone(l.icone || "pasta");
+    $("dlgLink").showModal();
+  };
+
+  $("formLink").onsubmit = async (e) => {
+    e.preventDefault();
+    const acao = $("lAcao").value || null;
+    const url = acao ? null : ($("lUrl").value.trim() || null);
+    if (!acao && !url) return avisar("Informe a URL ou escolha uma ação especial.", "err");
+
+    const payload = {
+      escola_id: escolaAtivaId,
+      titulo: $("lTitulo").value.trim(),
+      categoria: $("lCategoria").value,
+      acao,
+      url,
+      icone: iconeSelecionado,
+      ordem: parseInt($("lOrdem").value, 10) || 0,
+      destaque: $("lDestaque").checked
+    };
+
+    const res = editLinkId
+      ? await sb.from("links_intranet").update(payload).eq("id", editLinkId).eq("escola_id", escolaAtivaId)
+      : await sb.from("links_intranet").insert(payload);
+
+    if (res.error) return avisar("Erro ao salvar link: " + res.error.message, "err");
+    $("dlgLink").close();
+    avisar("Link salvo!");
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  window.excluirLink = async (id) => {
+    if (!confirm("Excluir este link da Intranet?")) return;
+    const { error } = await sb.from("links_intranet").delete().eq("id", id).eq("escola_id", escolaAtivaId);
+    if (error) return avisar(error.message, "err");
+    avisar("Link excluído.");
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  /* =========================================================
+     3. DATAS IMPORTANTES
+     ========================================================= */
+  function preencherDiaMesAuto() {
+    const ini = $("dInicio").value;
+    const fim = $("dFim").value;
+    if (!ini) return;
+    const [, m1, d1] = ini.split("-");
+    $("dMesStr").value = MESES[parseInt(m1, 10) - 1] || "";
+    if (fim && fim !== ini) {
+      const [, , d2] = fim.split("-");
+      $("dDiaStr").value = `${d1}-${d2}`;
+    } else {
+      $("dDiaStr").value = d1;
+    }
+  }
+  $("dInicio").onchange = preencherDiaMesAuto;
+  $("dFim").onchange = preencherDiaMesAuto;
+
+  function renderDatas() {
+    if (!dadosDatas.length) {
+      $("tbDatas").innerHTML = `<tr><td colspan="5" class="empty">Nenhuma data importante cadastrada.</td></tr>`;
+      return;
+    }
+    $("tbDatas").innerHTML = dadosDatas.map(d => `<tr>
+      <td><strong>${fmtData(d.data_inicio)}</strong>${d.data_fim && d.data_fim !== d.data_inicio ? ` até ${fmtData(d.data_fim)}` : ""}</td>
+      <td><span class="badge b-blue">${esc(d.tipo)}</span></td>
+      <td>${esc(d.serie || "-")}</td>
+      <td><b>${esc(d.dia_str)}</b> ${esc(d.mes_str)}</td>
+      <td>
+        <div class="row-actions">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="editarData(${d.id})">Editar</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="excluirData(${d.id})">Excluir</button>
+        </div>
+      </td>
+    </tr>`).join("");
+  }
+
+  $("btnNovaData").onclick = () => {
+    editDataId = null;
+    $("titDlgData").textContent = "Nova data importante";
+    $("formData").reset();
+    $("dlgData").showModal();
+  };
+
+  window.editarData = (id) => {
+    const d = dadosDatas.find(x => x.id === id);
+    if (!d) return;
+    editDataId = id;
+    $("titDlgData").textContent = "Editar data";
+    $("dTipo").value = d.tipo || "";
+    $("dSerie").value = d.serie || "";
+    $("dInicio").value = d.data_inicio || "";
+    $("dFim").value = d.data_fim || "";
+    $("dDiaStr").value = d.dia_str || "";
+    $("dMesStr").value = d.mes_str || "";
+    $("dlgData").showModal();
+  };
+
+  $("formData").onsubmit = async (e) => {
+    e.preventDefault();
+    const payload = {
+      escola_id: escolaAtivaId,
+      tipo: $("dTipo").value.trim().toUpperCase(),
+      serie: $("dSerie").value.trim() || null,
+      data_inicio: $("dInicio").value,
+      data_fim: $("dFim").value || null,
+      dia_str: $("dDiaStr").value.trim(),
+      mes_str: $("dMesStr").value.trim().toUpperCase()
+    };
+
+    const res = editDataId
+      ? await sb.from("avaliacoes").update(payload).eq("id", editDataId).eq("escola_id", escolaAtivaId)
+      : await sb.from("avaliacoes").insert(payload);
+
+    if (res.error) return avisar("Erro ao salvar data: " + res.error.message, "err");
+    $("dlgData").close();
+    avisar("Data salva!");
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  window.excluirData = async (id) => {
+    if (!confirm("Remover esta data importante?")) return;
+    const { error } = await sb.from("avaliacoes").delete().eq("id", id).eq("escola_id", escolaAtivaId);
+    if (error) return avisar(error.message, "err");
+    avisar("Data removida.");
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  /* =========================================================
+     4. ALUNOS
+     ========================================================= */
+  function popularFiltroTurmas() {
+    const atual = $("filtroTurma").value;
+    const turmas = [...new Set(dadosAlunos.map(a => `${a.serie || ""} ${a.turma || ""}`.trim()).filter(Boolean))].sort();
+    $("filtroTurma").innerHTML = `<option value="">Todas as turmas (${turmas.length})</option>` +
+      turmas.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    if (turmas.includes(atual)) $("filtroTurma").value = atual;
+  }
+
+  function renderAlunos() {
+    const q = $("buscaAlunos").value.trim().toLowerCase();
+    const t = $("filtroTurma").value;
+
+    const filtrados = dadosAlunos.filter(a => {
+      if (q && !(a.nome || "").toLowerCase().includes(q)) return false;
+      if (t && `${a.serie || ""} ${a.turma || ""}`.trim() !== t) return false;
+      return true;
+    });
+
+    if (!filtrados.length) {
+      $("tbAlunos").innerHTML = `<tr><td colspan="4" class="empty">Nenhum aluno encontrado.</td></tr>`;
+      return;
+    }
+
+    const limite = filtrados.slice(0, 250);
+    $("tbAlunos").innerHTML = limite.map(a => `<tr>
+      <td><strong>${esc(a.nome)}</strong></td>
+      <td>${esc(a.serie || "-")}</td>
+      <td><span class="badge b-blue">${esc(a.turma || "-")}</span></td>
+      <td>
+        <div class="row-actions">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="editarAluno(${a.id})">Editar</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="excluirAluno(${a.id})">Excluir</button>
+        </div>
+      </td>
+    </tr>`).join("") + (filtrados.length > 250
+      ? `<tr><td colspan="4" class="empty">Exibindo os primeiros 250 de ${filtrados.length} alunos. Use a busca ou filtro por turma.</td></tr>`
+      : "");
+  }
+
+  $("buscaAlunos").oninput = renderAlunos;
+  $("filtroTurma").onchange = renderAlunos;
+
+  $("btnNovoAluno").onclick = () => {
+    editAlunoId = null;
+    $("titDlgAluno").textContent = "Novo aluno";
+    $("formAluno").reset();
+    $("dlgAluno").showModal();
+  };
+
+  window.editarAluno = (id) => {
+    const a = dadosAlunos.find(x => x.id === id);
+    if (!a) return;
+    editAlunoId = id;
+    $("titDlgAluno").textContent = "Editar aluno";
+    $("aNome").value = a.nome || "";
+    $("aSerie").value = a.serie || "";
+    $("aTurma").value = a.turma || "";
+    $("dlgAluno").showModal();
+  };
+
+  $("formAluno").onsubmit = async (e) => {
+    e.preventDefault();
+    const payload = {
+      escola_id: escolaAtivaId,
+      nome: $("aNome").value.trim(),
+      serie: $("aSerie").value.trim(),
+      turma: $("aTurma").value.trim()
+    };
+    const res = editAlunoId
+      ? await sb.from("alunos").update(payload).eq("id", editAlunoId).eq("escola_id", escolaAtivaId)
+      : await sb.from("alunos").insert(payload);
+
+    if (res.error) return avisar("Erro ao salvar aluno: " + res.error.message, "err");
+    $("dlgAluno").close();
+    avisar("Aluno salvo!");
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  window.excluirAluno = async (id) => {
+    if (!confirm("Remover este aluno da base?")) return;
+    const { error } = await sb.from("alunos").delete().eq("id", id).eq("escola_id", escolaAtivaId);
+    if (error) return avisar(error.message, "err");
+    avisar("Aluno removido.");
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  $("btnLoteAlunos").onclick = () => {
+    $("txtLoteAlunos").value = "";
+    $("dlgLoteAlunos").showModal();
+  };
+
+  $("formLoteAlunos").onsubmit = async (e) => {
+    e.preventDefault();
+    const linhas = $("txtLoteAlunos").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const registros = [];
+    for (const l of linhas) {
+      const p = l.split(/[;\t]/).map(s => s.trim());
+      if (p.length >= 3 && p[0]) {
+        registros.push({ escola_id: escolaAtivaId, nome: p[0], serie: p[1], turma: p[2] });
+      }
+    }
+    if (!registros.length) return avisar("Use o formato: Nome; Série; Turma", "err");
+    const { error } = await sb.from("alunos").insert(registros);
+    if (error) return avisar("Erro na importação: " + error.message, "err");
+    $("dlgLoteAlunos").close();
+    avisar(`${registros.length} aluno(s) importado(s)!`);
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  /* =========================================================
+     5. IDENTIDADE DA ESCOLA
+     ========================================================= */
+  function preencherFormEscola() {
+    if (!escolaObj) return;
+    $("escNome").value = escolaObj.nome || "";
+    $("escSigla").value = escolaObj.sigla || "";
+
+    const temExtras = ["logo_url", "banner_data", "banner_titulo", "banner_texto"].some(k => k in escolaObj);
+    $("camposExtrasEscola").hidden = !temExtras;
+    if (temExtras) {
+      $("escLogo").value = escolaObj.logo_url || "";
+      $("escBannerData").value = escolaObj.banner_data || "";
+      $("escBannerTitulo").value = escolaObj.banner_titulo || "";
+      $("escBannerTexto").value = escolaObj.banner_texto || "";
+    }
+
+    $("infoLicencaEscola").innerHTML = `
+      Status da licença: <b>${escolaObj.licenca_ativa ? "Ativa" : "Suspensa"}</b> ·
+      Validade: <b>${fmtData(escolaObj.licenca_validade)}</b>
+    `;
+
+    const mods = Array.isArray(escolaObj.modulos_ativos) && escolaObj.modulos_ativos.length
+      ? escolaObj.modulos_ativos
+      : ["*"];
+    $("listaModulosAtivos").innerHTML = mods.includes("*")
+      ? `<span class="badge b-ok">Todos os módulos liberados</span>`
+      : mods.map(m => `<span class="badge b-blue">${esc(TODOS_MODULOS[m] || m)}</span>`).join("");
+  }
+
+  $("formEscola").onsubmit = async (e) => {
+    e.preventDefault();
+    if (!escolaObj) return;
+    const payload = {
+      nome: $("escNome").value.trim(),
+      sigla: $("escSigla").value.trim().toUpperCase()
+    };
+    if ("logo_url" in escolaObj) payload.logo_url = $("escLogo").value.trim() || null;
+    if ("banner_data" in escolaObj) payload.banner_data = $("escBannerData").value || null;
+    if ("banner_titulo" in escolaObj) payload.banner_titulo = $("escBannerTitulo").value.trim() || null;
+    if ("banner_texto" in escolaObj) payload.banner_texto = $("escBannerTexto").value.trim() || null;
+
+    const { error } = await sb.from("escolas").update(payload).eq("id", escolaAtivaId);
+    if (error) return avisar("Erro ao atualizar escola: " + error.message, "err");
+    avisar("Dados da escola salvos!");
+    if (isSuperAdmin) await carregarTodasEscolas();
+    await carregarDadosEscola(escolaAtivaId);
+  };
+
+  /* =========================================================
+     6. SUPER ADMIN (ESCOLAS)
+     ========================================================= */
+  function montarCheckboxesModulosSA() {
+    $("saModGrid").innerHTML = Object.entries(TODOS_MODULOS).map(([slug, label]) =>
+      `<label class="mod-item">
+        <input type="checkbox" name="saMod" value="${slug}">
+        <span>${esc(label)}</span>
+      </label>`
+    ).join("");
+
+    $("saTodosModulos").onchange = () => {
+      const todos = $("saTodosModulos").checked;
+      $("saModGrid").querySelectorAll("input").forEach(cb => {
+        cb.disabled = todos;
+        if (todos) cb.checked = false;
+      });
+    };
+  }
+
+  function renderEscolasSA() {
+    if (!todasEscolas.length) {
+      $("tbEscolasSA").innerHTML = `<tr><td colspan="5" class="empty">Nenhuma escola cadastrada.</td></tr>`;
+      return;
+    }
+    $("tbEscolasSA").innerHTML = todasEscolas.map(e => {
+      const mods = !Array.isArray(e.modulos_ativos) || !e.modulos_ativos.length || e.modulos_ativos.includes("*")
+        ? "Todos (*)"
+        : `${e.modulos_ativos.length} módulo(s)`;
+      return `<tr>
+        <td><strong>${esc(e.nome)}</strong><span class="sub-txt">Sigla: ${esc(e.sigla || "-")}</span></td>
+        <td><span class="badge ${e.licenca_ativa ? "b-ok" : "b-off"}">${e.licenca_ativa ? "Ativa" : "Suspensa"}</span></td>
+        <td>${fmtData(e.licenca_validade)}</td>
+        <td><span class="badge b-blue">${mods}</span></td>
+        <td>
+          <div class="row-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selecionarEscolaSA('${esc(e.id)}')">Gerenciar</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="novoDiretorEscolaSA('${esc(e.id)}')">+ Diretor</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="editarEscolaSA('${esc(e.id)}')">Configurar</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join("");
+  }
+
+  window.selecionarEscolaSA = async (id) => {
+    escolaAtivaId = id;
+    $("selectEscolaAtiva").value = id;
+    await carregarDadosEscola(id);
+    ativarSecao("equipe");
+    avisar("Escola selecionada para gestão.");
+  };
+
+  window.novoDiretorEscolaSA = async (id) => {
+    escolaAtivaId = id;
+    $("selectEscolaAtiva").value = id;
+    await carregarDadosEscola(id);
+    ativarSecao("equipe");
+    abrirModalNovoMembro("direcao");
+  };
+
+  $("btnNovaEscolaSA").onclick = () => {
+    editEscolaSAId = null;
+    $("titDlgEscolaSA").textContent = "Cadastrar nova escola";
+    $("formEscolaSA").reset();
+    $("saAtiva").checked = true;
+    $("saTodosModulos").checked = true;
+    $("saTodosModulos").onchange();
+    $("dlgEscolaSA").showModal();
+  };
+
+  window.editarEscolaSA = (id) => {
+    const e = todasEscolas.find(x => x.id === id);
+    if (!e) return;
+    editEscolaSAId = id;
+    $("titDlgEscolaSA").textContent = "Configurar escola e licença";
+    $("saNome").value = e.nome || "";
+    $("saSigla").value = e.sigla || "";
+    $("saValidade").value = e.licenca_validade || "";
+    $("saAtiva").checked = Boolean(e.licenca_ativa);
+
+    const mods = Array.isArray(e.modulos_ativos) && e.modulos_ativos.length ? e.modulos_ativos : ["*"];
+    const todos = mods.includes("*");
+    $("saTodosModulos").checked = todos;
+    $("saTodosModulos").onchange();
+    if (!todos) {
+      $("saModGrid").querySelectorAll("input").forEach(cb => {
+        cb.checked = mods.includes(cb.value);
+      });
+    }
+    $("dlgEscolaSA").showModal();
+  };
+
+  $("formEscolaSA").onsubmit = async (e) => {
+    e.preventDefault();
+    let modulos_ativos = ["*"];
+    if (!$("saTodosModulos").checked) {
+      modulos_ativos = [...$("saModGrid").querySelectorAll("input:checked")].map(cb => cb.value);
+    }
+    const payload = {
+      nome: $("saNome").value.trim(),
+      sigla: $("saSigla").value.trim().toUpperCase(),
+      licenca_ativa: $("saAtiva").checked,
+      licenca_validade: $("saValidade").value || null,
+      modulos_ativos
+    };
+
+    const res = editEscolaSAId
+      ? await sb.from("escolas").update(payload).eq("id", editEscolaSAId)
+      : await sb.from("escolas").insert(payload).select().single();
+
+    if (res.error) return avisar("Erro ao salvar escola: " + res.error.message, "err");
+    $("dlgEscolaSA").close();
+    avisar(editEscolaSAId ? "Escola atualizada!" : "Nova escola criada!");
     await carregarTodasEscolas();
-  }
-
-  if (!escolaAtivaId && todasEscolas.length) {
-    escolaAtivaId = todasEscolas[0].id;
-  }
-
-  if (escolaAtivaId) {
-    await carregarDadosEscola(escolaAtivaId);
-  }
-
-  mostrarTela("App");
-}
-
-function atualizarCabecalho(esc) {
-  const sigla = esc ? (esc.sigla || esc.nome.slice(0, 3)).toUpperCase() : "ADM";
-  $("brandMark").textContent = sigla;
-  $("brandTitle").textContent = `GESTÃO · ${sigla}`;
-  $("brandSub").textContent = esc ? esc.nome : "Painel Administrativo";
-  document.title = `Gestão · ${sigla}`;
-}
-
-async function carregarTodasEscolas() {
-  const { data, error } = await sb.from("escolas").select("*").order("nome", { ascending: true });
-  if (error) return avisar("Erro ao carregar escolas: " + error.message, "err");
-  todasEscolas = data || [];
-
-  const sel = $("selectEscolaAtiva");
-  sel.innerHTML = todasEscolas.map(e =>
-    `<option value="${esc(e.id)}">${esc(e.sigla ? e.sigla + " — " : "")}${esc(e.nome)}</option>`
-  ).join("");
-
-  if (escolaAtivaId && todasEscolas.some(e => e.id === escolaAtivaId)) {
-    sel.value = escolaAtivaId;
-  } else if (todasEscolas.length) {
-    escolaAtivaId = todasEscolas[0].id;
-    sel.value = escolaAtivaId;
-  }
-
-  $("boxSwitchEscola").hidden = todasEscolas.length === 0;
-  sel.onchange = async () => {
-    escolaAtivaId = sel.value;
-    await carregarDadosEscola(escolaAtivaId);
-    avisar("Visualizando escola selecionada.");
-  };
-
-  renderEscolasSA();
-}
-
-async function carregarDadosEscola(idEscola) {
-  const [escRes, eqRes, contRes, linksRes, datasRes, alunosRes] = await Promise.all([
-    sb.from("escolas").select("*").eq("id", idEscola).maybeSingle(),
-    sb.from("perfis").select("*").eq("escola_id", idEscola).order("nome", { ascending: true }),
-    sb.from("professores_contato").select("*").eq("escola_id", idEscola),
-    sb.from("links_intranet").select("*").eq("escola_id", idEscola).order("ordem", { ascending: true }),
-    sb.from("avaliacoes").select("*").eq("escola_id", idEscola).order("data_inicio", { ascending: true }),
-    sb.from("alunos").select("*").eq("escola_id", idEscola).order("serie", { ascending: true }).order("turma", { ascending: true }).order("nome", { ascending: true })
-  ]);
-
-  escolaObj = escRes.data || null;
-  dadosEquipe = eqRes.data || [];
-  contatosMap = new Map((contRes.data || []).map(c => [String(c.email).toLowerCase(), c.whatsapp || ""]));
-  dadosLinks = linksRes.data || [];
-  dadosDatas = datasRes.data || [];
-  dadosAlunos = alunosRes.data || [];
-
-  atualizarCabecalho(escolaObj);
-  atualizarKPIs();
-  renderEquipe();
-  renderLinks();
-  renderDatas();
-  popularFiltroTurmas();
-  renderAlunos();
-  preencherFormEscola();
-}
-
-function atualizarKPIs() {
-  const ativos = dadosEquipe.filter(u => u.ativo).length;
-  const profs = dadosEquipe.filter(u => u.ativo && u.papel === "professor").length;
-  $("kpiAtivos").textContent = ativos;
-  $("kpiProf").textContent = profs;
-  $("kpiLinks").textContent = dadosLinks.length;
-  $("kpiAlunos").textContent = dadosAlunos.length;
-  $("cntEquipe").textContent = dadosEquipe.length;
-  $("cntLinks").textContent = dadosLinks.length;
-  $("cntDatas").textContent = dadosDatas.length;
-  $("cntAlunos").textContent = dadosAlunos.length;
-}
-
-/* =========================================================
-   ABA 1: EQUIPE E PROFESSORES
-   ========================================================= */
-function renderEquipe() {
-  const q = $("buscaEquipe").value.trim().toLowerCase();
-  const papel = $("filtroPapel").value;
-  const status = $("filtroStatus").value;
-
-  const filtrados = dadosEquipe.filter(u => {
-    if (q && !(u.nome || "").toLowerCase().includes(q) && !(u.email || "").toLowerCase().includes(q)) return false;
-    if (papel && u.papel !== papel) return false;
-    if (status === "ativo" && !u.ativo) return false;
-    if (status === "inativo" && u.ativo) return false;
-    return true;
-  });
-
-  if (!filtrados.length) {
-    $("tbEquipe").innerHTML = `<tr><td colspan="5" class="empty">Nenhum membro encontrado.</td></tr>`;
-    return;
-  }
-
-  $("tbEquipe").innerHTML = filtrados.map(u => {
-    const emailLow = (u.email || "").toLowerCase();
-    const zap = contatosMap.get(emailLow);
-    const linksInfo = [
-      u.pasta_drive ? "Drive" : "",
-      u.tutoria_link ? "Tutoria" : "",
-      u.agenda_link ? "Agenda" : "",
-      zap ? "WhatsApp" : ""
-    ].filter(Boolean);
-
-    return `<tr>
-      <td>
-        <strong>${esc(u.nome || "Sem nome")}</strong>
-        ${u.super_admin ? '<span class="badge b-warn" style="margin-left:6px">Super Admin</span>' : ""}
-        <span class="sub-txt">${esc(emailLow)}</span>
-      </td>
-      <td><span class="badge b-blue">${esc(NOMES_PAPEIS[u.papel] || u.papel || "-")}</span></td>
-      <td>${linksInfo.length ? linksInfo.map(t => `<span class="badge b-blue" style="margin:2px">${t}</span>`).join("") : '<span class="sub-txt">Nenhum</span>'}</td>
-      <td><span class="badge ${u.ativo ? "b-ok" : "b-off"}">${u.ativo ? "Ativo" : "Inativo"}</span></td>
-      <td>
-        <div class="row-actions">
-          <button class="btn btn-ghost btn-sm" onclick="editarMembro('${esc(emailLow)}')">Editar</button>
-          <button class="btn btn-ghost btn-sm" onclick="alternarAtivoMembro('${esc(emailLow)}', ${!u.ativo})">${u.ativo ? "Desativar" : "Ativar"}</button>
-          <button class="btn btn-danger btn-sm" onclick="excluirMembro('${esc(emailLow)}')">Excluir</button>
-        </div>
-      </td>
-    </tr>`;
-  }).join("");
-}
-
-$("buscaEquipe").oninput = renderEquipe;
-$("filtroPapel").onchange = renderEquipe;
-$("filtroStatus").onchange = renderEquipe;
-
-$("btnNovoMembro").onclick = () => {
-  editEmailOriginal = null;
-  $("titDlgMembro").textContent = "Novo membro da equipe";
-  $("formMembro").reset();
-  $("mEmail").disabled = false;
-  $("mAtivo").checked = true;
-  $("dlgMembro").showModal();
-};
-
-window.editarMembro = (email) => {
-  const u = dadosEquipe.find(x => (x.email || "").toLowerCase() === email);
-  if (!u) return;
-  editEmailOriginal = email;
-  $("titDlgMembro").textContent = "Editar membro";
-  $("mNome").value = u.nome || "";
-  $("mEmail").value = email;
-  $("mEmail").disabled = true;
-  $("mPapel").value = u.papel || "professor";
-  $("mWhatsapp").value = contatosMap.get(email) || "";
-  $("mDrive").value = u.pasta_drive || "";
-  $("mTutoria").value = u.tutoria_link || "";
-  $("mAgenda").value = u.agenda_link || "";
-  $("mAtivo").checked = Boolean(u.ativo);
-  $("dlgMembro").showModal();
-};
-
-$("formMembro").onsubmit = async (e) => {
-  e.preventDefault();
-  const email = $("mEmail").value.trim().toLowerCase();
-  const payload = {
-    escola_id: escolaAtivaId,
-    email,
-    nome: $("mNome").value.trim(),
-    papel: $("mPapel").value,
-    ativo: $("mAtivo").checked,
-    pasta_drive: $("mDrive").value.trim() || null,
-    tutoria_link: $("mTutoria").value.trim() || null,
-    agenda_link: $("mAgenda").value.trim() || null
-  };
-
-  let res;
-  if (editEmailOriginal) {
-    res = await sb.from("perfis").update(payload).eq("email", editEmailOriginal).eq("escola_id", escolaAtivaId);
-  } else {
-    res = await sb.from("perfis").insert(payload);
-  }
-  if (res.error) return avisar("Erro ao salvar membro: " + res.error.message, "err");
-
-  const zap = $("mWhatsapp").value.trim();
-  try {
-    if (zap) {
-      await sb.from("professores_contato").upsert(
-        { escola_id: escolaAtivaId, email, whatsapp: zap },
-        { onConflict: "escola_id,email" }
-      );
-    } else if (contatosMap.has(email)) {
-      await sb.from("professores_contato").delete().eq("escola_id", escolaAtivaId).eq("email", email);
+    if (!editEscolaSAId && res.data?.id) {
+      escolaAtivaId = res.data.id;
+      $("selectEscolaAtiva").value = escolaAtivaId;
     }
-  } catch (_) {}
-
-  $("dlgMembro").close();
-  avisar(editEmailOriginal ? "Membro atualizado!" : "Membro adicionado!");
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-window.alternarAtivoMembro = async (email, novoStatus) => {
-  if (email === (perfilLogado.email || "").toLowerCase() && !novoStatus) {
-    return avisar("Você não pode desativar o próprio acesso.", "err");
-  }
-  const { error } = await sb.from("perfis").update({ ativo: novoStatus }).eq("email", email).eq("escola_id", escolaAtivaId);
-  if (error) return avisar(error.message, "err");
-  avisar(novoStatus ? "Usuário reativado." : "Usuário desativado.");
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-window.excluirMembro = async (email) => {
-  if (email === (perfilLogado.email || "").toLowerCase()) {
-    return avisar("Você não pode excluir o próprio usuário.", "err");
-  }
-  if (!confirm(`Remover ${email} da equipe desta escola?`)) return;
-  const { error } = await sb.from("perfis").delete().eq("email", email).eq("escola_id", escolaAtivaId);
-  if (error) return avisar("Erro ao excluir: " + error.message, "err");
-  avisar("Membro removido.");
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-$("btnLoteEquipe").onclick = () => {
-  $("txtLoteEquipe").value = "";
-  $("dlgLoteEquipe").showModal();
-};
-
-$("formLoteEquipe").onsubmit = async (e) => {
-  e.preventDefault();
-  const linhas = $("txtLoteEquipe").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  const papeisValidos = new Set(Object.keys(NOMES_PAPEIS));
-  const registros = [];
-
-  for (const linha of linhas) {
-    const partes = linha.split(/[;\t,]/).map(s => s.trim()).filter(Boolean);
-    if (partes.length < 2) continue;
-    const nome = partes[0];
-    const email = partes[1].toLowerCase();
-    const papelRaw = (partes[2] || "professor").toLowerCase();
-    const papel = papeisValidos.has(papelRaw) ? papelRaw : "professor";
-    if (!email.includes("@")) continue;
-    registros.push({ escola_id: escolaAtivaId, nome, email, papel, ativo: true });
-  }
-
-  if (!registros.length) return avisar("Nenhuma linha válida encontrada. Use: Nome; email@escola.com", "err");
-
-  const { error } = await sb.from("perfis").upsert(registros, { onConflict: "email" });
-  if (error) return avisar("Erro na importação: " + error.message, "err");
-
-  $("dlgLoteEquipe").close();
-  avisar(`${registros.length} membro(s) importado(s) com sucesso!`);
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-/* =========================================================
-   ABA 2: LINKS DA INTRANET
-   ========================================================= */
-function montarPickerIcones() {
-  $("pickerIcone").innerHTML = Object.entries(ICONES).map(([nome, path]) =>
-    `<button type="button" class="ico-opt" data-ico="${nome}" title="${nome}">
-      <svg viewBox="0 0 24 24">${path}</svg>
-    </button>`
-  ).join("");
-  $("pickerIcone").querySelectorAll(".ico-opt").forEach(btn => {
-    btn.onclick = () => selecionarIcone(btn.dataset.ico);
-  });
-}
-
-function selecionarIcone(nome) {
-  iconeSelecionado = ICONES[nome] ? nome : "pasta";
-  $("pickerIcone").querySelectorAll(".ico-opt").forEach(btn => {
-    btn.classList.toggle("sel", btn.dataset.ico === iconeSelecionado);
-  });
-}
-
-$("lAcao").onchange = () => {
-  $("boxLinkUrl").hidden = Boolean($("lAcao").value);
-};
-
-function renderLinks() {
-  const q = $("buscaLinks").value.trim().toLowerCase();
-  const cat = $("filtroCatLink").value;
-
-  const filtrados = dadosLinks.filter(l => {
-    if (q && !(l.titulo || "").toLowerCase().includes(q) && !(l.url || "").toLowerCase().includes(q)) return false;
-    if (cat && l.categoria !== cat) return false;
-    return true;
-  });
-
-  if (!filtrados.length) {
-    $("tbLinks").innerHTML = `<tr><td colspan="5" class="empty">Nenhum link cadastrado nesta seção.</td></tr>`;
-    return;
-  }
-
-  $("tbLinks").innerHTML = filtrados.map(l => `<tr>
-    <td><b>${esc(l.ordem ?? 0)}</b></td>
-    <td>
-      <strong>${esc(l.titulo)}</strong>
-      ${l.destaque ? '<span class="badge b-warn" style="margin-left:6px">Destaque</span>' : ""}
-    </td>
-    <td><span class="badge b-blue">${esc(NOMES_CATEGORIAS[l.categoria] || l.categoria)}</span></td>
-    <td><span class="sub-txt">${esc(l.acao ? "Ação: " + l.acao : (l.url || "-"))}</span></td>
-    <td>
-      <div class="row-actions">
-        <button class="btn btn-ghost btn-sm" onclick="editarLink(${l.id})">Editar</button>
-        <button class="btn btn-danger btn-sm" onclick="excluirLink(${l.id})">Excluir</button>
-      </div>
-    </td>
-  </tr>`).join("");
-}
-
-$("buscaLinks").oninput = renderLinks;
-$("filtroCatLink").onchange = renderLinks;
-
-$("btnNovoLink").onclick = () => {
-  editLinkId = null;
-  $("titDlgLink").textContent = "Novo link na Intranet";
-  $("formLink").reset();
-  $("lOrdem").value = (dadosLinks.length + 1) * 10;
-  $("boxLinkUrl").hidden = false;
-  selecionarIcone("pasta");
-  $("dlgLink").showModal();
-};
-
-window.editarLink = (id) => {
-  const l = dadosLinks.find(x => x.id === id);
-  if (!l) return;
-  editLinkId = id;
-  $("titDlgLink").textContent = "Editar link";
-  $("lTitulo").value = l.titulo || "";
-  $("lCategoria").value = l.categoria || "drive";
-  $("lAcao").value = l.acao || "";
-  $("lUrl").value = l.url || "";
-  $("lOrdem").value = l.ordem ?? 10;
-  $("lDestaque").checked = Boolean(l.destaque);
-  $("boxLinkUrl").hidden = Boolean(l.acao);
-  selecionarIcone(l.icone || "pasta");
-  $("dlgLink").showModal();
-};
-
-$("formLink").onsubmit = async (e) => {
-  e.preventDefault();
-  const acao = $("lAcao").value || null;
-  const url = acao ? null : ($("lUrl").value.trim() || null);
-  if (!acao && !url) return avisar("Informe a URL ou escolha uma ação especial.", "err");
-
-  const payload = {
-    escola_id: escolaAtivaId,
-    titulo: $("lTitulo").value.trim(),
-    categoria: $("lCategoria").value,
-    acao,
-    url,
-    icone: iconeSelecionado,
-    ordem: parseInt($("lOrdem").value, 10) || 0,
-    destaque: $("lDestaque").checked
+    await carregarDadosEscola(escolaAtivaId);
   };
 
-  const res = editLinkId
-    ? await sb.from("links_intranet").update(payload).eq("id", editLinkId).eq("escola_id", escolaAtivaId)
-    : await sb.from("links_intranet").insert(payload);
-
-  if (res.error) return avisar("Erro ao salvar link: " + res.error.message, "err");
-  $("dlgLink").close();
-  avisar("Link salvo!");
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-window.excluirLink = async (id) => {
-  if (!confirm("Excluir este link da Intranet?")) return;
-  const { error } = await sb.from("links_intranet").delete().eq("id", id).eq("escola_id", escolaAtivaId);
-  if (error) return avisar(error.message, "err");
-  avisar("Link excluído.");
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-/* =========================================================
-   ABA 3: DATAS IMPORTANTES
-   ========================================================= */
-function preencherDiaMesAuto() {
-  const ini = $("dInicio").value;
-  const fim = $("dFim").value;
-  if (!ini) return;
-  const [a1, m1, d1] = ini.split("-");
-  $("dMesStr").value = MESES[parseInt(m1, 10) - 1] || "";
-  if (fim && fim !== ini) {
-    const [, , d2] = fim.split("-");
-    $("dDiaStr").value = `${d1}-${d2}`;
-  } else {
-    $("dDiaStr").value = d1;
-  }
-}
-$("dInicio").onchange = preencherDiaMesAuto;
-$("dFim").onchange = preencherDiaMesAuto;
-
-function renderDatas() {
-  if (!dadosDatas.length) {
-    $("tbDatas").innerHTML = `<tr><td colspan="5" class="empty">Nenhuma data importante cadastrada.</td></tr>`;
-    return;
-  }
-  $("tbDatas").innerHTML = dadosDatas.map(d => `<tr>
-    <td><strong>${fmtData(d.data_inicio)}</strong>${d.data_fim && d.data_fim !== d.data_inicio ? ` até ${fmtData(d.data_fim)}` : ""}</td>
-    <td><span class="badge b-blue">${esc(d.tipo)}</span></td>
-    <td>${esc(d.serie || "-")}</td>
-    <td><b>${esc(d.dia_str)}</b> ${esc(d.mes_str)}</td>
-    <td>
-      <div class="row-actions">
-        <button class="btn btn-ghost btn-sm" onclick="editarData(${d.id})">Editar</button>
-        <button class="btn btn-danger btn-sm" onclick="excluirData(${d.id})">Excluir</button>
-      </div>
-    </td>
-  </tr>`).join("");
-}
-
-$("btnNovaData").onclick = () => {
-  editDataId = null;
-  $("titDlgData").textContent = "Nova data importante";
-  $("formData").reset();
-  $("dlgData").showModal();
-};
-
-window.editarData = (id) => {
-  const d = dadosDatas.find(x => x.id === id);
-  if (!d) return;
-  editDataId = id;
-  $("titDlgData").textContent = "Editar data";
-  $("dTipo").value = d.tipo || "";
-  $("dSerie").value = d.serie || "";
-  $("dInicio").value = d.data_inicio || "";
-  $("dFim").value = d.data_fim || "";
-  $("dDiaStr").value = d.dia_str || "";
-  $("dMesStr").value = d.mes_str || "";
-  $("dlgData").showModal();
-};
-
-$("formData").onsubmit = async (e) => {
-  e.preventDefault();
-  const payload = {
-    escola_id: escolaAtivaId,
-    tipo: $("dTipo").value.trim().toUpperCase(),
-    serie: $("dSerie").value.trim() || null,
-    data_inicio: $("dInicio").value,
-    data_fim: $("dFim").value || null,
-    dia_str: $("dDiaStr").value.trim(),
-    mes_str: $("dMesStr").value.trim().toUpperCase()
-  };
-
-  const res = editDataId
-    ? await sb.from("avaliacoes").update(payload).eq("id", editDataId).eq("escola_id", escolaAtivaId)
-    : await sb.from("avaliacoes").insert(payload);
-
-  if (res.error) return avisar("Erro ao salvar data: " + res.error.message, "err");
-  $("dlgData").close();
-  avisar("Data salva!");
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-window.excluirData = async (id) => {
-  if (!confirm("Remover esta data importante?")) return;
-  const { error } = await sb.from("avaliacoes").delete().eq("id", id).eq("escola_id", escolaAtivaId);
-  if (error) return avisar(error.message, "err");
-  avisar("Data removida.");
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-/* =========================================================
-   ABA 4: ALUNOS
-   ========================================================= */
-function popularFiltroTurmas() {
-  const atual = $("filtroTurma").value;
-  const turmas = [...new Set(dadosAlunos.map(a => `${a.serie || ""} ${a.turma || ""}`.trim()).filter(Boolean))].sort();
-  $("filtroTurma").innerHTML = `<option value="">Todas as turmas (${turmas.length})</option>` +
-    turmas.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
-  if (turmas.includes(atual)) $("filtroTurma").value = atual;
-}
-
-function renderAlunos() {
-  const q = $("buscaAlunos").value.trim().toLowerCase();
-  const t = $("filtroTurma").value;
-
-  const filtrados = dadosAlunos.filter(a => {
-    if (q && !(a.nome || "").toLowerCase().includes(q)) return false;
-    if (t && `${a.serie || ""} ${a.turma || ""}`.trim() !== t) return false;
-    return true;
-  });
-
-  if (!filtrados.length) {
-    $("tbAlunos").innerHTML = `<tr><td colspan="4" class="empty">Nenhum aluno encontrado.</td></tr>`;
-    return;
-  }
-
-  const limite = filtrados.slice(0, 250);
-  $("tbAlunos").innerHTML = limite.map(a => `<tr>
-    <td><strong>${esc(a.nome)}</strong></td>
-    <td>${esc(a.serie || "-")}</td>
-    <td><span class="badge b-blue">${esc(a.turma || "-")}</span></td>
-    <td>
-      <div class="row-actions">
-        <button class="btn btn-ghost btn-sm" onclick="editarAluno(${a.id})">Editar</button>
-        <button class="btn btn-danger btn-sm" onclick="excluirAluno(${a.id})">Excluir</button>
-      </div>
-    </td>
-  </tr>`).join("") + (filtrados.length > 250
-    ? `<tr><td colspan="4" class="empty">Exibindo os primeiros 250 de ${filtrados.length} alunos. Use a busca ou filtro por turma.</td></tr>`
-    : "");
-}
-
-$("buscaAlunos").oninput = renderAlunos;
-$("filtroTurma").onchange = renderAlunos;
-
-$("btnNovoAluno").onclick = () => {
-  editAlunoId = null;
-  $("titDlgAluno").textContent = "Novo aluno";
-  $("formAluno").reset();
-  $("dlgAluno").showModal();
-};
-
-window.editarAluno = (id) => {
-  const a = dadosAlunos.find(x => x.id === id);
-  if (!a) return;
-  editAlunoId = id;
-  $("titDlgAluno").textContent = "Editar aluno";
-  $("aNome").value = a.nome || "";
-  $("aSerie").value = a.serie || "";
-  $("aTurma").value = a.turma || "";
-  $("dlgAluno").showModal();
-};
-
-$("formAluno").onsubmit = async (e) => {
-  e.preventDefault();
-  const payload = {
-    escola_id: escolaAtivaId,
-    nome: $("aNome").value.trim(),
-    serie: $("aSerie").value.trim(),
-    turma: $("aTurma").value.trim()
-  };
-  const res = editAlunoId
-    ? await sb.from("alunos").update(payload).eq("id", editAlunoId).eq("escola_id", escolaAtivaId)
-    : await sb.from("alunos").insert(payload);
-
-  if (res.error) return avisar("Erro ao salvar aluno: " + res.error.message, "err");
-  $("dlgAluno").close();
-  avisar("Aluno salvo!");
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-window.excluirAluno = async (id) => {
-  if (!confirm("Remover este aluno da base?")) return;
-  const { error } = await sb.from("alunos").delete().eq("id", id).eq("escola_id", escolaAtivaId);
-  if (error) return avisar(error.message, "err");
-  avisar("Aluno removido.");
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-$("btnLoteAlunos").onclick = () => {
-  $("txtLoteAlunos").value = "";
-  $("dlgLoteAlunos").showModal();
-};
-
-$("formLoteAlunos").onsubmit = async (e) => {
-  e.preventDefault();
-  const linhas = $("txtLoteAlunos").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  const registros = [];
-  for (const l of linhas) {
-    const p = l.split(/[;\t]/).map(s => s.trim());
-    if (p.length >= 3 && p[0]) {
-      registros.push({ escola_id: escolaAtivaId, nome: p[0], serie: p[1], turma: p[2] });
-    }
-  }
-  if (!registros.length) return avisar("Use o formato: Nome; Série; Turma", "err");
-  const { error } = await sb.from("alunos").insert(registros);
-  if (error) return avisar("Erro na importação: " + error.message, "err");
-  $("dlgLoteAlunos").close();
-  avisar(`${registros.length} aluno(s) importado(s)!`);
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-/* =========================================================
-   ABA 5: IDENTIDADE DA ESCOLA
-   ========================================================= */
-function preencherFormEscola() {
-  if (!escolaObj) return;
-  $("escNome").value = escolaObj.nome || "";
-  $("escSigla").value = escolaObj.sigla || "";
-
-  const temExtras = ["logo_url", "banner_data", "banner_titulo", "banner_texto"].some(k => k in escolaObj);
-  $("camposExtrasEscola").hidden = !temExtras;
-  if (temExtras) {
-    $("escLogo").value = escolaObj.logo_url || "";
-    $("escBannerData").value = escolaObj.banner_data || "";
-    $("escBannerTitulo").value = escolaObj.banner_titulo || "";
-    $("escBannerTexto").value = escolaObj.banner_texto || "";
-  }
-
-  $("infoLicencaEscola").innerHTML = `
-    Status da licença: <b>${escolaObj.licenca_ativa ? "Ativa" : "Suspensa"}</b> ·
-    Validade: <b>${fmtData(escolaObj.licenca_validade)}</b>
-  `;
-
-  const mods = Array.isArray(escolaObj.modulos_ativos) && escolaObj.modulos_ativos.length
-    ? escolaObj.modulos_ativos
-    : ["*"];
-  $("listaModulosAtivos").innerHTML = mods.includes("*")
-    ? `<span class="badge b-ok">Todos os módulos liberados</span>`
-    : mods.map(m => `<span class="badge b-blue">${esc(TODOS_MODULOS[m] || m)}</span>`).join("");
-}
-
-$("formEscola").onsubmit = async (e) => {
-  e.preventDefault();
-  if (!escolaObj) return;
-  const payload = {
-    nome: $("escNome").value.trim(),
-    sigla: $("escSigla").value.trim().toUpperCase()
-  };
-  if ("logo_url" in escolaObj) payload.logo_url = $("escLogo").value.trim() || null;
-  if ("banner_data" in escolaObj) payload.banner_data = $("escBannerData").value || null;
-  if ("banner_titulo" in escolaObj) payload.banner_titulo = $("escBannerTitulo").value.trim() || null;
-  if ("banner_texto" in escolaObj) payload.banner_texto = $("escBannerTexto").value.trim() || null;
-
-  const { error } = await sb.from("escolas").update(payload).eq("id", escolaAtivaId);
-  if (error) return avisar("Erro ao atualizar escola: " + error.message, "err");
-  avisar("Dados da escola salvos!");
-  if (perfilLogado.super_admin) await carregarTodasEscolas();
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-/* =========================================================
-   ABA 6: SUPER ADMIN (ESCOLAS)
-   ========================================================= */
-function montarCheckboxesModulosSA() {
-  $("saModGrid").innerHTML = Object.entries(TODOS_MODULOS).map(([slug, label]) =>
-    `<label class="mod-item">
-      <input type="checkbox" name="saMod" value="${slug}">
-      <span>${esc(label)}</span>
-    </label>`
-  ).join("");
-
-  $("saTodosModulos").onchange = () => {
-    const todos = $("saTodosModulos").checked;
-    $("saModGrid").querySelectorAll("input").forEach(cb => {
-      cb.disabled = todos;
-      if (todos) cb.checked = false;
-    });
-  };
-}
-
-function renderEscolasSA() {
-  if (!todasEscolas.length) {
-    $("tbEscolasSA").innerHTML = `<tr><td colspan="5" class="empty">Nenhuma escola cadastrada.</td></tr>`;
-    return;
-  }
-  $("tbEscolasSA").innerHTML = todasEscolas.map(e => {
-    const mods = !Array.isArray(e.modulos_ativos) || !e.modulos_ativos.length || e.modulos_ativos.includes("*")
-      ? "Todos (*)"
-      : `${e.modulos_ativos.length} módulo(s)`;
-    return `<tr>
-      <td><strong>${esc(e.nome)}</strong><span class="sub-txt">Sigla: ${esc(e.sigla || "-")}</span></td>
-      <td><span class="badge ${e.licenca_ativa ? "b-ok" : "b-off"}">${e.licenca_ativa ? "Ativa" : "Suspensa"}</span></td>
-      <td>${fmtData(e.licenca_validade)}</td>
-      <td><span class="badge b-blue">${mods}</span></td>
-      <td>
-        <div class="row-actions">
-          <button class="btn btn-ghost btn-sm" onclick="selecionarEscolaSA('${esc(e.id)}')">Gerenciar</button>
-          <button class="btn btn-primary btn-sm" onclick="editarEscolaSA('${esc(e.id)}')">Configurar</button>
-        </div>
-      </td>
-    </tr>`;
-  }).join("");
-}
-
-window.selecionarEscolaSA = async (id) => {
-  escolaAtivaId = id;
-  $("selectEscolaAtiva").value = id;
-  await carregarDadosEscola(id);
-  document.querySelector('.tab[data-tab="equipe"]').click();
-  avisar("Escola selecionada para gestão.");
-};
-
-$("btnNovaEscolaSA").onclick = () => {
-  editEscolaSAId = null;
-  $("titDlgEscolaSA").textContent = "Cadastrar nova escola";
-  $("formEscolaSA").reset();
-  $("saAtiva").checked = true;
-  $("saTodosModulos").checked = true;
-  $("saTodosModulos").onchange();
-  $("dlgEscolaSA").showModal();
-};
-
-window.editarEscolaSA = (id) => {
-  const e = todasEscolas.find(x => x.id === id);
-  if (!e) return;
-  editEscolaSAId = id;
-  $("titDlgEscolaSA").textContent = "Configurar escola e licença";
-  $("saNome").value = e.nome || "";
-  $("saSigla").value = e.sigla || "";
-  $("saValidade").value = e.licenca_validade || "";
-  $("saAtiva").checked = Boolean(e.licenca_ativa);
-
-  const mods = Array.isArray(e.modulos_ativos) && e.modulos_ativos.length ? e.modulos_ativos : ["*"];
-  const todos = mods.includes("*");
-  $("saTodosModulos").checked = todos;
-  $("saTodosModulos").onchange();
-  if (!todos) {
-    $("saModGrid").querySelectorAll("input").forEach(cb => {
-      cb.checked = mods.includes(cb.value);
-    });
-  }
-  $("dlgEscolaSA").showModal();
-};
-
-$("formEscolaSA").onsubmit = async (e) => {
-  e.preventDefault();
-  let modulos_ativos = ["*"];
-  if (!$("saTodosModulos").checked) {
-    modulos_ativos = [...$("saModGrid").querySelectorAll("input:checked")].map(cb => cb.value);
-  }
-  const payload = {
-    nome: $("saNome").value.trim(),
-    sigla: $("saSigla").value.trim().toUpperCase(),
-    licenca_ativa: $("saAtiva").checked,
-    licenca_validade: $("saValidade").value || null,
-    modulos_ativos
-  };
-
-  const res = editEscolaSAId
-    ? await sb.from("escolas").update(payload).eq("id", editEscolaSAId)
-    : await sb.from("escolas").insert(payload).select().single();
-
-  if (res.error) return avisar("Erro ao salvar escola: " + res.error.message, "err");
-  $("dlgEscolaSA").close();
-  avisar(editEscolaSAId ? "Escola atualizada!" : "Nova escola criada!");
-  await carregarTodasEscolas();
-  if (!editEscolaSAId && res.data?.id) {
-    escolaAtivaId = res.data.id;
-    $("selectEscolaAtiva").value = escolaAtivaId;
-  }
-  await carregarDadosEscola(escolaAtivaId);
-};
-
-iniciar();
-</script>
+  iniciar();
+  </script>
 </body>
 </html>

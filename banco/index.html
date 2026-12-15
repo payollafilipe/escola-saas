@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Intranet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Limpeza de Registros · Intranet Escolar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/tema-escola.js"></script>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --bg-mesh-1: rgba(37, 99, 235, 0.11);
+      --bg-mesh-2: rgba(14, 165, 233, 0.09);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --card-hover: #f8fbff;
+      --line: rgba(15, 23, 42, 0.09);
+      --line-strong: rgba(15, 23, 42, 0.16);
+      --ink: #0f172a;
+      --muted: #52627a;
+      --b900: #06142e;
+      --b800: #0b2956;
+      --b700: #0b4a8f;
+      --b600: #1659b5;
+      --b500: #2b7de9;
+      --b100: #e0edff;
+      --b50: #f2f7ff;
+      --blue-primary: #1456b8;
+      --blue-light: #edf4ff;
+      --blue-border: #c5dafc;
+      --on-primary: #ffffff;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --text: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #070d18;
+      --bg-mesh-1: rgba(56, 189, 248, 0.12);
+      --bg-mesh-2: rgba(59, 130, 246, 0.12);
+      --card: rgba(15, 25, 44, 0.88);
+      --card-solid: #0f192c;
+      --card-hover: #14223b;
+      --line: rgba(148, 163, 184, 0.14);
+      --line-strong: rgba(148, 163, 184, 0.26);
+      --ink: #eef4fc;
+      --muted: #93a7c2;
+      --blue-primary: #60a5fa;
+      --blue-light: rgba(30, 58, 138, 0.32);
+      --blue-border: rgba(96, 165, 250, 0.34);
+      --on-primary: #06142e;
+      --danger: #f87171;
+      --danger-bg: rgba(220, 38, 38, 0.18);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --ok: #4ade80;
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-border: rgba(74, 222, 128, 0.35);
+      --warn: #fbbf24;
+      --warn-bg: rgba(217, 119, 6, 0.18);
+      --warn-border: rgba(251, 191, 36, 0.35);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(900px 500px at 85% -10%, color-mix(in srgb, var(--b500) 14%, transparent), transparent 60%),
+        radial-gradient(700px 420px at -10% 10%, color-mix(in srgb, var(--blue-primary) 11%, transparent), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+      display: grid;
+      gap: 18px;
+    }
+
+    /* TOPBAR PADRÃO INTRANET */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      margin: 0 -20px;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand small {
+      display: block;
+      font-family: var(--text);
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0;
+      margin-top: -2px;
+    }
+
+    .voltar {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: 0.18s var(--ease);
+    }
+    .voltar:hover { border-color: var(--blue-primary); color: var(--blue-primary); transform: translateX(-2px); }
+    .voltar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .brand-mark {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--b800), var(--b500));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: -0.02em;
+      box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--blue-primary) 45%, transparent);
+    }
+    .brand-mark.tem-logo {
+      width: 40px;
+      padding: 0;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* BOTÕES */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      font-family: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s var(--ease);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--blue-primary); color: var(--blue-primary); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--blue-primary);
+      border-color: var(--blue-primary);
+      color: var(--on-primary);
+      box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--blue-primary) 45%, transparent);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.07); color: var(--on-primary); border-color: var(--blue-primary); }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
+    .btn-danger:hover:not(:disabled) { filter: brightness(1.06); color: #fff; border-color: transparent; }
+
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      cursor: pointer;
+      transition: 0.18s var(--ease);
+    }
+    .icon-btn:hover { border-color: var(--blue-primary); color: var(--blue-primary); }
+    .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      white-space: nowrap;
+    }
+
+    /* TELAS DE ACESSO */
+    .panel-center {
+      max-width: 460px;
+      margin: 54px auto;
+      text-align: center;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 36px 26px;
+      box-shadow: var(--shadow);
+    }
+    .panel-center h2 { font-family: var(--display); margin: 0 0 8px; }
+    .panel-center p { color: var(--muted); margin: 0 0 20px; font-size: 0.92rem; }
+    .loader-ring {
+      width: 32px; height: 32px; margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 3px solid var(--line-strong);
+      border-top-color: var(--blue-primary);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* SELETOR DE MÓDULOS */
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .mod-card {
+      text-align: left;
+      font: inherit;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s var(--ease);
+    }
+    .mod-card:hover {
+      background: var(--card-solid);
+      border-color: var(--blue-border);
+      transform: translateY(-2px);
+    }
+    .mod-card.active {
+      background: var(--blue-light);
+      border-color: var(--blue-primary);
+      box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--blue-primary) 24%, transparent);
+    }
+
+    .mod-ico {
+      flex: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      color: var(--blue-primary);
+    }
+    .mod-card.active .mod-ico {
+      background: var(--blue-primary);
+      color: var(--on-primary);
+      border-color: transparent;
+    }
+    .mod-ico svg {
+      width: 19px; height: 19px;
+      fill: none; stroke: currentColor; stroke-width: 1.9;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .mod-info strong { display: block; font-size: 0.9rem; font-weight: 700; line-height: 1.2; }
+    .mod-info span { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    /* WORKSPACE (LISTA + DETALHE) */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .box {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .box-head h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 1.24rem;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .count-pill {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-light);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .input {
+      flex: 1;
+      min-width: 200px;
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--card-solid);
+      color: var(--ink);
+      outline: none;
+      transition: 0.16s var(--ease);
+    }
+    .input:focus { border-color: var(--blue-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-primary) 16%, transparent); }
+
+    .status-msg {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+    }
+    .status-msg.err { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .status-msg.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+
+    /* LISTA DE CARTÕES */
+    .item-list {
+      display: grid;
+      gap: 9px;
+      max-height: 68vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .item-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--card-solid);
+      border: 1.5px solid var(--line);
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .item-card:hover {
+      border-color: var(--blue-border);
+      background: var(--card-hover);
+    }
+    .item-card.selected {
+      border-color: var(--blue-primary);
+      background: var(--blue-light);
+    }
+    .item-card.checked {
+      border-color: var(--danger);
+      background: color-mix(in srgb, var(--danger-bg) 55%, var(--card-solid));
+    }
+
+    .item-chk {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--danger);
+      cursor: pointer;
+      flex: none;
+    }
+
+    .item-body { flex: 1; min-width: 0; }
+    .item-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .item-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .item-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tag {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--line-strong);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tag.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .tag.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .tag.blue { background: var(--blue-light); color: var(--blue-primary); border-color: var(--blue-border); }
+
+    /* PAINEL LATERAL DE DETALHE E EXCLUSÃO */
+    .detail-box {
+      position: sticky;
+      top: 76px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .detail-empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
+
+    .kv-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+    }
+    .kv-item {
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+    }
+    .kv-item dt {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .kv-item dd {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 500;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .cascade-note {
+      font-size: 0.8rem;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+    }
+
+    /* MODAL CONFIRMAÇÃO */
+    dialog {
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: 22px 24px;
+      max-width: 460px;
+      width: calc(100% - 28px);
+      background: var(--card-solid);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    dialog::backdrop { background: rgba(6, 20, 46, 0.56); backdrop-filter: blur(4px); }
+    dialog h3 { margin: 0 0 8px; font-family: var(--display); font-size: 1.2rem; }
+    dialog p { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
+    .dlg-summary {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .detail-box { position: static; }
+      .item-list { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <!-- TOPBAR PADRÃO INTRANET -->
+  <header class="topbar">
+    <div class="brand">
+      <a class="voltar" href="/" onclick="if(location.protocol==='file:'){this.href='index.html'}" aria-label="Voltar à intranet" title="Voltar à intranet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <span class="brand-mark" id="brandMark" aria-hidden="true">ESC</span>
+      <div>
+        LIMPEZA DE REGISTROS
+        <small>Clique em um item para visualizar e apagar do banco</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span class="sync-pill" id="chipPerfil" hidden>Direção</span>
+      <button type="button" class="icon-btn" id="btnTema" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <svg id="icoTema" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnSair" hidden>Sair</button>
+    </div>
+  </header>
+
+  <section class="panel-center" id="telaCarregando">
+    <div class="loader-ring"></div>
+    <p id="txtCarregando" style="margin:0">Carregando dados da escola...</p>
+  </section>
+
+  <section class="panel-center" id="telaLogin" hidden>
+    <h2>Acesso Restrito</h2>
+    <p>Entre com seu e-mail da direção para gerenciar e apagar registros.</p>
+    <button type="button" class="btn btn-primary" id="btnEntrar">Entrar com Google</button>
+  </section>
+
+  <section class="panel-center" id="telaNegado" hidden>
+    <h2>Acesso não permitido</h2>
+    <p><b id="emailNegado"></b> não possui perfil de <b>Direção</b>.</p>
+    <a class="btn" href="/" onclick="if(location.protocol==='file:'){this.href='index.html'}">Voltar para o início</a>
+  </section>
+
+  <div id="conteudoApp" hidden style="display:contents">
+    <!-- 1. Escolha o que deseja gerenciar -->
+    <section class="mod-grid" id="modGrid" aria-label="Escolha o tipo de registro"></section>
+
+    <!-- Seletor extra caso escolha "Outras tabelas" -->
+    <div class="box" id="boxOutrasTabelas" hidden style="padding:14px 18px">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label for="selectOutraTabela" style="font-size:0.86rem;font-weight:700">Tabela do banco:</label>
+        <select class="input" id="selectOutraTabela" style="max-width:280px;padding:8px 12px"></select>
+        <input type="text" class="input" id="inputTabelaCustom" placeholder="Ou digite o nome exato da tabela..." style="max-width:260px;padding:8px 12px">
+        <button type="button" class="btn btn-primary btn-sm" id="btnCarregarCustom">Abrir</button>
+      </div>
+    </div>
+
+    <!-- 2. Lista + Detalhe -->
+    <div class="workspace">
+      <section class="box">
+        <div class="box-head">
+          <h1><span id="modTitulo">Substituições</span> <span class="count-pill" id="modCount">0</span></h1>
+          <div class="top-actions">
+            <button type="button" class="btn btn-sm" id="btnAtualizar">↻ Atualizar</button>
+            <button type="button" class="btn btn-sm" id="btnBackup">⬇ Backup CSV</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btnApagarVarios" hidden>🗑 Apagar marcados (<span id="qtdMarcados">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <input type="search" class="input" id="buscaInput" placeholder="Filtrar por nome do professor, turma, data ou texto...">
+        </div>
+
+        <div class="status-msg" id="statusMsg" hidden></div>
+
+        <div class="item-list" id="itemList"></div>
+      </section>
+
+      <aside class="box detail-box" id="detailBox">
+        <div class="detail-empty" id="detailEmpty">
+          Selecione qualquer item da lista ao lado para ver os detalhes completos e apagar do banco de dados.
+        </div>
+
+        <div id="detailContent" hidden style="display:grid;gap:14px">
+          <div>
+            <span class="tag blue" id="detailTag" style="margin-bottom:6px;display:inline-block"></span>
+            <h2 class="detail-title" id="detailTitle"></h2>
+          </div>
+
+          <dl class="kv-list" id="detailFields"></dl>
+
+          <div class="cascade-note" id="detailCascadeNote" hidden></div>
+
+          <button type="button" class="btn btn-danger" id="btnApagarSelecionado" style="width:100%;padding:11px">
+            🗑 Apagar este registro do banco
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<dialog id="dlgConfirmar">
+  <h3 id="dlgTitulo">Apagar do banco de dados?</h3>
+  <p id="dlgTexto">Esta ação não pode ser desfeita.</p>
+  <div class="dlg-summary" id="dlgResumo"></div>
+  <div class="dlg-actions">
+    <button type="button" class="btn btn-ghost" id="dlgCancelar">Cancelar</button>
+    <button type="button" class="btn btn-danger" id="dlgConfirmarBtn">Sim, apagar agora</button>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/auth-escola.js"></script>
+<script>
+const SUPABASE_URL = "https://atmdgtbczhkpwiybfkak.supabase.co";
+const SUPABASE_KEY = "sb_publishable_K-SXUOa4fOPqH9IuQr0C3w_lWu-3Xga";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+window.sb = sb;
+
+const STORAGE_KEY_THEME = "escola_tema";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let escolaId = null;
+let escolaObj = null;
+
+/* Identidade visual multi-escola */
+function aplicarIdentidadeEscola(escData) {
+  const sigla = (escData?.sigla || (escData?.nome || "ESC").slice(0, 3)).toUpperCase();
+  document.title = `Limpeza de Registros · Intranet ${sigla}`;
+  const appMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+  if (appMeta) appMeta.setAttribute("content", sigla);
+
+  const mark = $("brandMark");
+  if (mark) {
+    if (escData?.logo_url) {
+      mark.classList.add("tem-logo");
+      mark.innerHTML = `<img src="${esc(escData.logo_url)}" alt="${esc(sigla)}">`;
+    } else {
+      mark.classList.remove("tem-logo");
+      mark.textContent = sigla;
+    }
+  }
+  if (window.aplicarPaletaEscola) {
+    window.aplicarPaletaEscola(escData?.tema_cor || "azul");
+  }
+}
+
+/* Tema claro/escuro sincronizado */
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem(STORAGE_KEY_THEME, theme);
+  const ico = $("icoTema");
+  if (theme === "dark") {
+    ico.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  } else {
+    ico.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+}
+
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE_KEY_THEME) || localStorage.getItem("jma_tema") || localStorage.getItem("jma_theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+}
+
+initTheme();
+$("btnTema").onclick = () => {
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+};
+
+/* Dicionários para traduzir e-mails, IDs e destinatários em nomes legíveis */
+let mapaPerfis = {};
+let mapaAlunos = {};
+let mapaDestinosAviso = {}; // aviso_id -> [{ dest, lido }]
+
+const nomeProf = email => {
+  if (!email) return "—";
+  const e = String(email).toLowerCase().trim();
+  return mapaPerfis[e] ? `${mapaPerfis[e]} (${e})` : e;
+};
+const nomeProfCurto = email => {
+  if (!email) return "—";
+  const e = String(email).toLowerCase().trim();
+  return mapaPerfis[e] || e;
+};
+const nomeAluno = id => {
+  if (id === null || id === undefined) return "—";
+  const a = mapaAlunos[id];
+  return a ? `${a.nome} (${a.serie || ""} ${a.turma || ""})`.trim() : `Aluno #${id}`;
+};
+
+function resumoDestinatariosAviso(avisoId) {
+  const lista = mapaDestinosAviso[avisoId] || [];
+  if (!lista.length) return { curto: "Todos / não especificado", completo: "Nenhum destinatário específico vinculado em aviso_destinos" };
+  const curto = lista.map(d => nomeProfCurto(d.dest)).join(", ");
+  const completo = lista
+    .map(d => `${nomeProf(d.dest)} · ${d.lido ? "Lido" : "Ainda não lido"}`)
+    .join("\n");
+  return { curto, completo };
+}
+
+function fmtData(iso) {
+  if (!iso) return "—";
+  const s = String(iso).slice(0, 10);
+  const [y, m, d] = s.split("-");
+  if (!y || !m || !d) return String(iso);
+  return `${d}/${m}/${y}`;
+}
+
+function fmtDataHora(iso) {
+  if (!iso) return "—";
+  try {
+    const dt = new Date(iso);
+    return dt.toLocaleDateString("pt-BR") + " às " + dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  } catch (_) { return String(iso); }
+}
+
+/* Módulos amigáveis */
+const MODULOS = [
+  {
+    id: "substituicoes",
+    nome: "Substituições",
+    desc: "Aulas atribuídas",
+    tabela: "substituicoes",
+    pks: ["id"],
+    order: "data",
+    asc: false,
+    ico: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    resumo: r => ({
+      titulo: `${r.turma || "Turma"} · ${r.disciplina || "Disciplina"}`,
+      sub: `${fmtData(r.data)} (${r.ini || "?"}–${r.fim || "?"}) · Substituto(a): ${nomeProfCurto(r.substituto_email)} · Ausente: ${nomeProfCurto(r.prof_ausente)}`,
+      tag: r.status || "registrada",
+      tagClass: r.status === "atribuida" ? "ok" : "warn",
+      campos: [
+        ["Data da aula", `${fmtData(r.data)} (${r.ini || "—"} às ${r.fim || "—"})`],
+        ["Turma e disciplina", `${r.turma || "—"} · ${r.disciplina || "—"}`],
+        ["Professor(a) substituto(a)", nomeProf(r.substituto_email)],
+        ["Professor(a) ausente", nomeProf(r.prof_ausente)],
+        ["Status", r.status || "—"]
+      ]
+    })
+  },
+  {
+    id: "avisos",
+    nome: "Avisos",
+    desc: "Comunicados e notificações",
+    tabela: "avisos",
+    pks: ["id"],
+    order: "criado_em",
+    asc: false,
+    cascade: [{ tabela: "aviso_destinos", fk: "aviso_id", pkLocal: "id" }],
+    cascadeAviso: "Ao apagar este aviso, o envio para o(s) professor(es) destinatário(s) também será removido.",
+    ico: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    resumo: r => {
+      const dest = resumoDestinatariosAviso(r.id);
+      return {
+        titulo: r.titulo || "(Aviso sem título)",
+        sub: `Para: ${dest.curto} · ${fmtDataHora(r.criado_em)} — ${String(r.texto || "").replace(/\n/g, " ")}`,
+        tag: fmtData(r.criado_em),
+        tagClass: "blue",
+        campos: [
+          ["Enviado para (Destinatário)", dest.completo],
+          ["Título", r.titulo || "—"],
+          ["Enviado em", fmtDataHora(r.criado_em)],
+          ["Criado por (Autor)", r.autor_nome ? `${r.autor_nome} (${r.autor_email || ""})` : nomeProf(r.autor_email)],
+          ["Mensagem completa", r.texto || "—"]
+        ]
+      };
+    }
+  },
+  {
+    id: "ausencias",
+    nome: "Ausências",
+    desc: "Faltas de professores",
+    tabela: "ausencias_prof",
+    pks: ["id"],
+    order: "data_inicio",
+    asc: false,
+    ico: '<circle cx="9.5" cy="7.5" r="3.5"/><path d="M3 20v-1a6.5 6.5 0 0 1 11.5-4.1"/><path d="M16 14l5 5M21 14l-5 5"/>',
+    resumo: r => ({
+      titulo: nomeProfCurto(r.professor_email),
+      sub: `${fmtData(r.data_inicio)}${r.data_fim && r.data_fim !== r.data_inicio ? " a " + fmtData(r.data_fim) : ""} (${r.hora_ini || "dia todo"}–${r.hora_fim || ""}) · ${r.motivo || "Sem motivo"}`,
+      tag: fmtData(r.data_inicio),
+      tagClass: "warn",
+      campos: [
+        ["Professor(a)", nomeProf(r.professor_email)],
+        ["Período", `${fmtData(r.data_inicio)} até ${fmtData(r.data_fim || r.data_inicio)}`],
+        ["Horário", `${r.hora_ini || "—"} às ${r.hora_fim || "—"}`],
+        ["Motivo", r.motivo || "—"],
+        ["Registrada por", nomeProf(r.registrada_por)]
+      ]
+    })
+  },
+  {
+    id: "checagens",
+    nome: "Checagens",
+    desc: "Visto nas agendas",
+    tabela: "checagens",
+    pks: ["id"],
+    order: "dia",
+    asc: false,
+    cascade: [{ tabela: "checagem_alunos", fk: "checagem_id", pkLocal: "id" }],
+    cascadeAviso: "Ao apagar esta checagem, a lista de alunos conferidos nela também será apagada.",
+    ico: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h6"/>',
+    resumo: r => ({
+      titulo: `Turma ${r.turma || "—"} · ${fmtData(r.dia)}`,
+      sub: `Feita por ${r.professor_nome || nomeProfCurto(r.professor_email)}`,
+      tag: r.turma || "Turma",
+      tagClass: "blue",
+      campos: [
+        ["Data da checagem", fmtData(r.dia)],
+        ["Turma", r.turma || "—"],
+        ["Professor(a)", r.professor_nome || nomeProf(r.professor_email)],
+        ["Criada em", fmtDataHora(r.criada_em)]
+      ]
+    })
+  },
+  {
+    id: "convocacoes",
+    nome: "Convocações",
+    desc: "2ª chamada e provas",
+    tabela: "convocacoes_provas",
+    pks: ["id"],
+    order: "data_prova",
+    asc: false,
+    ico: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',
+    resumo: r => ({
+      titulo: `${r.aluno_nome || nomeAluno(r.aluno_id)} · ${r.turma || ""}`,
+      sub: `${r.disciplina || "—"} · Prova: ${fmtData(r.data_prova)} · Motivo: ${r.motivo || "—"}`,
+      tag: r.status || "pendente",
+      tagClass: r.status === "realizada" ? "ok" : "warn",
+      campos: [
+        ["Aluno(a)", `${r.aluno_nome || nomeAluno(r.aluno_id)} (${r.turma || "—"})`],
+        ["Disciplina", r.disciplina || "—"],
+        ["Data da prova", fmtData(r.data_prova)],
+        ["Motivo / Período", `${r.motivo || "—"} · ${r.periodo || "—"}`],
+        ["Status", r.status || "—"],
+        ["Observações", r.observacoes || "—"]
+      ]
+    })
+  },
+  {
+    id: "atestados",
+    nome: "Atestados",
+    desc: "Justificativas de alunos",
+    tabela: "atestados_alunos",
+    pks: ["id"],
+    order: "data",
+    asc: false,
+    ico: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/>',
+    resumo: r => ({
+      titulo: nomeAluno(r.aluno_id),
+      sub: `Data: ${fmtData(r.data)} · Motivo: ${r.motivo || "—"}`,
+      tag: fmtData(r.data),
+      tagClass: "blue",
+      campos: [
+        ["Aluno(a)", nomeAluno(r.aluno_id)],
+        ["Data do atestado", fmtData(r.data)],
+        ["Motivo", r.motivo || "—"],
+        ["Registrado por", nomeProf(r.registrado_por)]
+      ]
+    })
+  },
+  {
+    id: "avaliacoes",
+    nome: "Avaliações",
+    desc: "Datas do painel inicial",
+    tabela: "avaliacoes",
+    pks: ["id"],
+    order: "data_inicio",
+    asc: true,
+    ico: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15h6"/>',
+    resumo: r => ({
+      titulo: `${r.tipo || "Avaliação"}${r.serie ? " — " + r.serie : ""}`,
+      sub: `Exibição: ${r.dia_str || ""} ${r.mes_str || ""} (${fmtData(r.data_inicio)} a ${fmtData(r.data_fim || r.data_inicio)})`,
+      tag: r.tipo || "Data",
+      tagClass: "blue",
+      campos: [
+        ["Tipo", r.tipo || "—"],
+        ["Série / Turmas", r.serie || "Todas"],
+        ["Etiqueta no cartão", `${r.dia_str || ""} de ${r.mes_str || ""}`],
+        ["Período", `${fmtData(r.data_inicio)} até ${fmtData(r.data_fim || r.data_inicio)}`]
+      ]
+    })
+  },
+  {
+    id: "links",
+    nome: "Links Intranet",
+    desc: "Atalhos da página inicial",
+    tabela: "links_intranet",
+    pks: ["id"],
+    order: "ordem",
+    asc: true,
+    ico: '<path d="M10 14a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7L11 7.3"/><path d="M14 10a4 4 0 0 0-5.7 0L5.5 12.8a4 4 0 0 0 5.7 5.7L13 16.7"/>',
+    resumo: r => ({
+      titulo: r.titulo || "(Sem título)",
+      sub: `Seção: ${r.categoria || "—"} · Acesso: ${r.acesso || "Todos"} · ${r.url || r.acao || ""}`,
+      tag: r.categoria || "link",
+      tagClass: "blue",
+      campos: [
+        ["Título", r.titulo || "—"],
+        ["Categoria", r.categoria || "—"],
+        ["URL / Ação", r.url || r.acao || "—"],
+        ["Quem vê", r.acesso || "Todos os usuários"],
+        ["Ícone / Ordem", `${r.icone || "—"} (ordem ${r.ordem ?? "—"})`]
+      ]
+    })
+  },
+  {
+    id: "outras",
+    nome: "Outras tabelas",
+    desc: "Modo avançado",
+    tabela: "dias_sem_aula",
+    pks: ["data"],
+    order: "",
+    asc: false,
+    ico: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+    resumo: r => {
+      const chaves = Object.keys(r).filter(k => typeof r[k] !== "object" || r[k] === null || Array.isArray(r[k]));
+      const col1 = chaves.find(k => k !== "id" && k !== "escola_id" && k !== "dados") || chaves[0];
+      const col2 = chaves.find(k => k !== col1 && k !== "id" && k !== "escola_id" && k !== "dados");
+      return {
+        titulo: `${col1}: ${r[col1] ?? "—"}`,
+        sub: col2 ? `${col2}: ${r[col2] ?? "—"}` : JSON.stringify(r).slice(0, 90),
+        tag: moduloAtual.tabela,
+        tagClass: "blue",
+        campos: chaves.map(k => [k, typeof r[k] === "object" && r[k] !== null ? JSON.stringify(r[k]) : String(r[k] ?? "—")])
+      };
+    }
+  }
+];
+
+const OUTRAS_TABELAS_MAP = {
+  aviso_destinos:          { label: "Destinatários dos avisos", pks: ["id"], order: "aviso_id", joinEscola: "avisos!inner(escola_id)" },
+  dias_sem_aula:           { label: "Dias sem aula", pks: ["data"], order: "data" },
+  agenda_semanal_status:   { label: "Status da agenda semanal", pks: ["id"], order: "id" },
+  alunos:                  { label: "Alunos cadastrados", pks: ["id"], order: "nome", asc: true },
+  atribuicoes:             { label: "Atribuição de aulas", pks: ["turma_chave", "disc_chave"], order: "turma_nome", asc: true },
+  calendarios_provas:      { label: "Calendários de provas", pks: ["id"], order: "id" },
+  convocacoes_recuperacao: { label: "Convocações de recuperação", pks: ["id"], order: "id" },
+  contatos:                { label: "Contatos de responsáveis", pks: ["aluno_id"], order: "aluno_id", joinEscola: "alunos!inner(escola_id)" },
+  contatos_import:         { label: "Importação de contatos", pks: [], order: "nome", asc: true },
+  areas:                   { label: "Áreas do conhecimento", pks: ["id"], order: "id" },
+  categorias_material:     { label: "Categorias de material", pks: ["id"], order: "id" },
+  grupos:                  { label: "Grupos de avisos", pks: ["id"], order: "nome", asc: true },
+  perfis:                  { label: "Perfis de acesso (usuários)", pks: ["email"], order: "nome", asc: true },
+  push_inscricoes:         { label: "Notificações Push", pks: ["endpoint"], order: "email", asc: true }
+};
+
+let moduloAtual = MODULOS[0];
+let registros = [];
+let registrosFiltrados = [];
+let indiceAtivo = null;
+let marcados = new Set();
+let acaoConfirmada = null;
+
+function mostrarStatus(msg, tipo = "ok") {
+  const el = $("statusMsg");
+  if (!msg) { el.hidden = true; return; }
+  el.textContent = msg;
+  el.className = "status-msg " + tipo;
+  el.hidden = false;
+}
+
+function alternarTela(nome) {
+  ["Carregando", "Login", "Negado"].forEach(n => $("tela" + n).hidden = n !== nome);
+  const ok = nome === "App";
+  $("conteudoApp").hidden = !ok;
+  $("chipPerfil").hidden = !ok;
+  $("btnSair").hidden = !(ok || nome === "Negado");
+}
+
+$("btnEntrar").onclick = () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
+$("btnSair").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+async function iniciar() {
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return alternarTela("Login");
+
+    const email = session.user.email.toLowerCase();
+    let p = null;
+    if (window.validarLicencaEscola) {
+      p = await window.validarLicencaEscola(sb);
+      if (!p) return;
+    } else {
+      const res = await sb.from("perfis").select("*").eq("email", email).maybeSingle();
+      p = res.data;
+    }
+
+    const ehDirecao = String(p?.papel || "").toLowerCase() === "direcao" || Boolean(p?.super_admin);
+    if (!p || !p.ativo || !ehDirecao || !p.escola_id) {
+      $("emailNegado").textContent = email;
+      return alternarTela("Negado");
+    }
+
+    escolaId = p.escola_id;
+
+    const [{ data: escData }, perfisRes, alunosRes] = await Promise.all([
+      sb.from("escolas").select("*").eq("id", escolaId).maybeSingle(),
+      sb.from("perfis").select("email,nome").eq("escola_id", escolaId),
+      sb.from("alunos").select("id,nome,serie,turma").eq("escola_id", escolaId).limit(3000)
+    ]);
+
+    escolaObj = escData || { id: escolaId, nome: "Intranet Escolar", sigla: "ESC", tema_cor: "azul" };
+    aplicarIdentidadeEscola(escolaObj);
+
+    (perfisRes.data || []).forEach(u => { if (u.email) mapaPerfis[u.email.toLowerCase()] = u.nome; });
+    (alunosRes.data || []).forEach(a => { mapaAlunos[a.id] = a; });
+
+    popularSelectOutras();
+    renderizarModulos();
+    alternarTela("App");
+    selecionarModulo("substituicoes");
+  } catch (err) {
+    console.error(err);
+    $("txtCarregando").textContent = "Erro ao carregar: " + (err?.message || err);
+  }
+}
+
+function popularSelectOutras() {
+  $("selectOutraTabela").innerHTML = Object.entries(OUTRAS_TABELAS_MAP)
+    .map(([tbl, info]) => `<option value="${esc(tbl)}">${esc(info.label)} (${esc(tbl)})</option>`)
+    .join("");
+}
+
+function renderizarModulos() {
+  $("modGrid").innerHTML = MODULOS.map(m => `
+    <button type="button" class="mod-card ${m.id === moduloAtual.id ? "active" : ""}" onclick="selecionarModulo('${m.id}')">
+      <span class="mod-ico"><svg viewBox="0 0 24 24">${m.ico}</svg></span>
+      <span class="mod-info"><strong>${esc(m.nome)}</strong><span>${esc(m.desc)}</span></span>
+    </button>
+  `).join("");
+}
+
+function selecionarModulo(id) {
+  moduloAtual = MODULOS.find(m => m.id === id) || MODULOS[0];
+  $("boxOutrasTabelas").hidden = moduloAtual.id !== "outras";
+  if (moduloAtual.id === "outras") {
+    const tbl = $("selectOutraTabela").value;
+    const info = OUTRAS_TABELAS_MAP[tbl] || { pks: ["id"] };
+    moduloAtual.tabela = tbl;
+    moduloAtual.pks = info.pks;
+    moduloAtual.order = info.order || "";
+    moduloAtual.asc = Boolean(info.asc);
+    moduloAtual.joinEscola = info.joinEscola || "";
+  } else {
+    moduloAtual.joinEscola = "";
+  }
+  $("buscaInput").value = "";
+  renderizarModulos();
+  carregarRegistros();
+}
+
+$("selectOutraTabela").onchange = () => selecionarModulo("outras");
+$("btnCarregarCustom").onclick = () => {
+  const nome = $("inputTabelaCustom").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+  if (!nome) return;
+  if (!OUTRAS_TABELAS_MAP[nome]) {
+    OUTRAS_TABELAS_MAP[nome] = { label: nome, pks: ["id"], order: "" };
+    popularSelectOutras();
+  }
+  $("selectOutraTabela").value = nome;
+  selecionarModulo("outras");
+};
+
+async function carregarRegistros() {
+  mostrarStatus("");
+  indiceAtivo = null;
+  marcados.clear();
+  atualizarBotaoVarios();
+  renderizarDetalhe();
+
+  $("modTitulo").textContent = moduloAtual.id === "outras"
+    ? (OUTRAS_TABELAS_MAP[moduloAtual.tabela]?.label || moduloAtual.tabela)
+    : moduloAtual.nome;
+  $("itemList").innerHTML = '<div style="padding:20px;color:var(--muted)">Carregando registros...</div>';
+
+  let query;
+  if (moduloAtual.joinEscola) {
+    const [relTabela] = moduloAtual.joinEscola.split("!");
+    query = sb
+      .from(moduloAtual.tabela)
+      .select(`*, ${moduloAtual.joinEscola}`, { count: "exact" })
+      .eq(`${relTabela}.escola_id`, escolaId)
+      .limit(400);
+  } else {
+    query = sb
+      .from(moduloAtual.tabela)
+      .select("*", { count: "exact" })
+      .eq("escola_id", escolaId)
+      .limit(400);
+  }
+
+  if (moduloAtual.order) query = query.order(moduloAtual.order, { ascending: Boolean(moduloAtual.asc) });
+
+  const { data, count, error } = await query;
+  if (error) {
+    $("modCount").textContent = "Erro";
+    $("itemList").innerHTML = "";
+    mostrarStatus(`Erro ao carregar "${moduloAtual.tabela}": ${error.message}`, "err");
+    return;
+  }
+
+  registros = data || [];
+  if (registros.length && moduloAtual.pks.length === 1 && !(moduloAtual.pks[0] in registros[0])) {
+    moduloAtual.pks = [];
+  }
+
+  /* Quando abrir Avisos, busca também os destinatários dos avisos desta escola */
+  if (moduloAtual.id === "avisos") {
+    mapaDestinosAviso = {};
+    const avisoIds = registros.map(r => r.id).filter(v => v !== null && v !== undefined);
+    if (avisoIds.length) {
+      const { data: dests } = await sb
+        .from("aviso_destinos")
+        .select("*")
+        .in("aviso_id", avisoIds)
+        .limit(3000);
+      (dests || []).forEach(d => {
+        const aid = d.aviso_id;
+        if (aid === undefined || aid === null) return;
+        const chaveDestino = Object.keys(d).find(k =>
+          k !== "id" && k !== "aviso_id" && typeof d[k] === "string" &&
+          (d[k].includes("@") || /email|destino|prof|user|para/i.test(k))
+        );
+        const destVal = chaveDestino ? d[chaveDestino] : "";
+        const lido = d.lido === true || Boolean(d.lido_em) || Boolean(d.visualizado);
+        if (!mapaDestinosAviso[aid]) mapaDestinosAviso[aid] = [];
+        mapaDestinosAviso[aid].push({ dest: destVal, lido });
+      });
+    }
+  }
+
+  $("modCount").textContent = count ?? registros.length;
+  filtrarRegistros();
+}
+
+function filtrarRegistros() {
+  const q = $("buscaInput").value.trim().toLowerCase();
+  registrosFiltrados = registros
+    .map(raw => ({ raw, view: moduloAtual.resumo(raw) }))
+    .filter(item => {
+      if (!q) return true;
+      const textoBusca = [
+        item.view.titulo,
+        item.view.sub,
+        ...item.view.campos.map(([, v]) => String(v ?? "")),
+        ...Object.values(item.raw).map(v => String(v ?? ""))
+      ].join(" ").toLowerCase();
+      return textoBusca.includes(q);
+    });
+
+  renderizarLista();
+}
+
+function renderizarLista() {
+  if (!registrosFiltrados.length) {
+    $("itemList").innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted)">Nenhum registro encontrado.</div>';
+    return;
+  }
+
+  $("itemList").innerHTML = registrosFiltrados.map((item, idx) => {
+    const sel = idx === indiceAtivo;
+    const chk = marcados.has(idx);
+    return `
+      <div class="item-card ${sel ? "selected" : ""} ${chk ? "checked" : ""}" onclick="clicarCartao(${idx})">
+        <input type="checkbox" class="item-chk" data-idx="${idx}" ${chk ? "checked" : ""} aria-label="Marcar registro">
+        <div class="item-body">
+          <div class="item-top">
+            <span class="item-title">${esc(item.view.titulo)}</span>
+            ${item.view.tag ? `<span class="tag ${item.view.tagClass || ""}">${esc(item.view.tag)}</span>` : ""}
+          </div>
+          <div class="item-sub">${esc(item.view.sub)}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  $("itemList").querySelectorAll(".item-chk").forEach(el => {
+    el.onclick = e => e.stopPropagation();
+    el.onchange = e => {
+      const idx = Number(e.target.dataset.idx);
+      if (e.target.checked) marcados.add(idx);
+      else marcados.delete(idx);
+      atualizarBotaoVarios();
+      e.target.closest(".item-card").classList.toggle("checked", e.target.checked);
+    };
+  });
+}
+
+function clicarCartao(idx) {
+  indiceAtivo = idx;
+  renderizarLista();
+  renderizarDetalhe();
+  if (window.innerWidth <= 900) {
+    $("detailBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+function renderizarDetalhe() {
+  const item = indiceAtivo !== null ? registrosFiltrados[indiceAtivo] : null;
+  $("detailEmpty").hidden = Boolean(item);
+  $("detailContent").hidden = !item;
+  if (!item) return;
+
+  $("detailTag").textContent = item.view.tag || moduloAtual.nome;
+  $("detailTitle").textContent = item.view.titulo;
+  $("detailFields").innerHTML = item.view.campos.map(([k, v]) => `
+    <div class="kv-item">
+      <dt>${esc(k)}</dt>
+      <dd>${esc(v)}</dd>
+    </div>
+  `).join("");
+
+  if (moduloAtual.cascadeAviso) {
+    $("detailCascadeNote").textContent = moduloAtual.cascadeAviso;
+    $("detailCascadeNote").hidden = false;
+  } else {
+    $("detailCascadeNote").hidden = true;
+  }
+}
+
+function atualizarBotaoVarios() {
+  $("qtdMarcados").textContent = marcados.size;
+  $("btnApagarVarios").hidden = marcados.size === 0;
+}
+
+$("buscaInput").oninput = () => {
+  indiceAtivo = null;
+  marcados.clear();
+  atualizarBotaoVarios();
+  renderizarDetalhe();
+  filtrarRegistros();
+};
+$("btnAtualizar").onclick = carregarRegistros;
+
+/* Exclusão com limpeza de tabelas dependentes e isolamento por escola */
+async function apagarRegistroCompleto(row) {
+  if (Array.isArray(moduloAtual.cascade)) {
+    for (const dep of moduloAtual.cascade) {
+      await sb.from(dep.tabela).delete().eq(dep.fk, row[dep.pkLocal]);
+    }
+  }
+
+  let q = sb.from(moduloAtual.tabela).delete();
+  if ("escola_id" in row && !moduloAtual.joinEscola) {
+    q = q.eq("escola_id", escolaId);
+  }
+
+  if (moduloAtual.pks.length > 0) {
+    moduloAtual.pks.forEach(pk => { q = q.eq(pk, row[pk]); });
+  } else {
+    Object.keys(row).forEach(col => {
+      if (typeof row[col] === "object" && row[col] !== null) return;
+      q = (row[col] === null || row[col] === undefined) ? q.is(col, null) : q.eq(col, row[col]);
+    });
+  }
+
+  const { data, error } = await q.select();
+  if (error) throw new Error(error.message);
+  if (!data || data.length === 0) {
+    throw new Error("O Supabase bloqueou a exclusão (verifique a permissão RLS de DELETE para a direção nesta tabela).");
+  }
+}
+
+function abrirConfirmacao(titulo, texto, resumoHtml, onConfirm) {
+  $("dlgTitulo").textContent = titulo;
+  $("dlgTexto").textContent = texto;
+  $("dlgResumo").innerHTML = resumoHtml;
+  acaoConfirmada = onConfirm;
+  $("dlgConfirmar").showModal();
+}
+
+$("dlgCancelar").onclick = () => $("dlgConfirmar").close();
+$("dlgConfirmarBtn").onclick = async () => {
+  $("dlgConfirmarBtn").disabled = true;
+  try {
+    if (acaoConfirmada) await acaoConfirmada();
+  } finally {
+    $("dlgConfirmarBtn").disabled = false;
+    $("dlgConfirmar").close();
+  }
+};
+
+$("btnApagarSelecionado").onclick = () => {
+  const item = indiceAtivo !== null ? registrosFiltrados[indiceAtivo] : null;
+  if (!item) return;
+
+  abrirConfirmacao(
+    "Apagar este registro?",
+    "Ele será removido permanentemente do banco de dados.",
+    `<div>${esc(item.view.titulo)}</div><div style="font-weight:400;color:var(--muted);margin-top:4px">${esc(item.view.sub)}</div>`,
+    async () => {
+      try {
+        await apagarRegistroCompleto(item.raw);
+        await carregarRegistros();
+        mostrarStatus("Registro apagado do banco de dados!", "ok");
+      } catch (err) {
+        mostrarStatus(err.message, "err");
+      }
+    }
+  );
+};
+
+$("btnApagarVarios").onclick = () => {
+  const itens = [...marcados].map(i => registrosFiltrados[i]).filter(Boolean);
+  if (!itens.length) return;
+
+  abrirConfirmacao(
+    `Apagar ${itens.length} registro(s)?`,
+    "Todos os itens marcados abaixo serão removidos permanentemente do banco.",
+    itens.map(it => `• ${esc(it.view.titulo)}`).join("<br>"),
+    async () => {
+      let ok = 0;
+      let erro = "";
+      for (const it of itens) {
+        try {
+          await apagarRegistroCompleto(it.raw);
+          ok++;
+        } catch (e) { erro = e.message; }
+      }
+      await carregarRegistros();
+      if (erro) mostrarStatus(`${ok} apagado(s). Falha em algum item: ${erro}`, "err");
+      else mostrarStatus(`${ok} registro(s) apagado(s) com sucesso!`, "ok");
+    }
+  );
+};
+
+/* Backup CSV */
+$("btnBackup").onclick = () => {
+  if (!registros.length) return;
+  const cols = Object.keys(registros[0]).filter(c => typeof registros[0][c] !== "object" || registros[0][c] === null || Array.isArray(registros[0][c]));
+  const linhas = [
+    cols.join(","),
+    ...registros.map(r => cols.map(c => {
+      const v = r[c] === null || r[c] === undefined ? "" : (typeof r[c] === "object" ? JSON.stringify(r[c]) : String(r[c]));
+      return `"${v.replace(/"/g, '""')}"`;
+    }).join(","))
+  ];
+  const blob = new Blob(["\uFEFF" + linhas.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `backup_${moduloAtual.tabela}_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+};
+
+iniciar();
+</script>
+</body>
+</html>

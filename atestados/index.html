@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atestados de Estudantes · Intranet Escolar</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Intranet" id="metaAppTitle" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/tema-escola.js"></script>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --bg-mesh-1: rgba(37, 99, 235, 0.11);
+      --bg-mesh-2: rgba(14, 165, 233, 0.09);
+      --card: rgba(255, 255, 255, 0.88);
+      --card-solid: #ffffff;
+      --line: rgba(15, 23, 42, 0.08);
+      --line-strong: rgba(15, 23, 42, 0.14);
+      --ink: #0f172a;
+      --muted: #52627a;
+      --b900: #06142e;
+      --b800: #0b2956;
+      --b700: #114488;
+      --b600: #1659b5;
+      --b500: #2b7de9;
+      --blue-primary: #1456b8;
+      --blue-light: #edf4ff;
+      --blue-border: #c5dafc;
+      --on-primary: #ffffff;
+      --danger: #dc2626;
+      --ok: #137333;
+      --okbg: #e6f4ea;
+      --warn: #c2410c;
+      --warnbg: #fff7ed;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 40px -10px rgba(11, 41, 86, 0.16);
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --text: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #070d18;
+        --bg-mesh-1: rgba(56, 189, 248, 0.12);
+        --bg-mesh-2: rgba(59, 130, 246, 0.12);
+        --card: rgba(15, 25, 44, 0.82);
+        --card-solid: #0f192c;
+        --line: rgba(148, 163, 184, 0.12);
+        --line-strong: rgba(148, 163, 184, 0.22);
+        --ink: #eef4fc;
+        --muted: #8fa3bf;
+        --blue-primary: #60a5fa;
+        --blue-light: rgba(30, 58, 138, 0.28);
+        --blue-border: rgba(96, 165, 250, 0.28);
+        --on-primary: #06101f;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+        --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
+        --danger: #f87171;
+        --ok: #81c995;
+        --okbg: rgba(16, 48, 28, 0.65);
+        --warn: #fdba74;
+        --warnbg: rgba(124, 45, 18, 0.38);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #070d18;
+      --bg-mesh-1: rgba(56, 189, 248, 0.12);
+      --bg-mesh-2: rgba(59, 130, 246, 0.12);
+      --card: rgba(15, 25, 44, 0.82);
+      --card-solid: #0f192c;
+      --line: rgba(148, 163, 184, 0.12);
+      --line-strong: rgba(148, 163, 184, 0.22);
+      --ink: #eef4fc;
+      --muted: #8fa3bf;
+      --blue-primary: #60a5fa;
+      --blue-light: rgba(30, 58, 138, 0.28);
+      --blue-border: rgba(96, 165, 250, 0.28);
+      --on-primary: #06101f;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
+      --danger: #f87171;
+      --ok: #81c995;
+      --okbg: rgba(16, 48, 28, 0.65);
+      --warn: #fdba74;
+      --warnbg: rgba(124, 45, 18, 0.38);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(960px 540px at 88% -8%, var(--bg-mesh-1), transparent 62%),
+        radial-gradient(760px 480px at -8% 12%, var(--bg-mesh-2), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px 48px; display: grid; gap: 22px; }
+
+    .topbar {
+      position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px 14px; flex-wrap: wrap;
+      padding: 14px 22px; margin: 0 -22px;
+      background: color-mix(in srgb, var(--bg) 76%, transparent);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; font-family: var(--display); font-weight: 800; font-size: 1.18rem; letter-spacing: -0.02em; }
+    .voltar, .icon-btn {
+      flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--card-solid); color: var(--muted); text-decoration: none; cursor: pointer;
+      box-shadow: var(--shadow-sm); transition: all 0.2s var(--ease);
+    }
+    .voltar:hover, .icon-btn:hover { color: var(--ink); border-color: var(--blue-border); transform: translateY(-1px); }
+    .voltar svg, .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .brand-mark {
+      flex: none; min-width: 44px; height: 44px; padding: 0 8px; border-radius: 14px; display: grid; place-items: center;
+      overflow: hidden; color: #fff; font-size: 0.92rem; font-weight: 800; letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--b800) 0%, var(--b500) 100%);
+      box-shadow: 0 8px 20px -4px color-mix(in srgb, var(--blue-primary) 45%, transparent);
+    }
+    .brand-mark.tem-logo {
+      width: 44px; padding: 0; background: var(--card-solid); border: 1px solid var(--line);
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand small { display: block; font-family: var(--text); font-weight: 500; font-size: 0.78rem; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .session {
+      display: flex; align-items: center; gap: 10px; background: var(--card-solid);
+      border: 1px solid var(--line); border-radius: 999px; padding: 5px 6px 5px 10px; box-shadow: var(--shadow-sm); font-size: 0.9rem;
+    }
+    .avatar {
+      flex: none; width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--b500), var(--b800)); color: #fff;
+      display: grid; place-items: center; font-weight: 700; font-size: 0.85rem;
+    }
+
+    .btn {
+      font: inherit; font-size: 0.88rem; font-weight: 600; padding: 9px 18px; border-radius: 999px;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s var(--ease);
+    }
+    .btn.sm { padding: 6px 13px; font-size: 0.82rem; }
+    .btn-primary {
+      background: var(--blue-primary); color: var(--on-primary);
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--blue-primary) 26%, transparent);
+    }
+    .btn-primary:hover { background: var(--b500); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--muted); border-color: var(--line-strong); }
+    .btn-ghost:hover { color: var(--ink); background: var(--blue-light); border-color: var(--blue-border); }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .panel {
+      background: var(--card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .panel h2 {
+      margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.24rem; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .panel h2::before { content: ""; width: 6px; height: 1.15em; border-radius: 4px; background: linear-gradient(180deg, var(--b500), var(--b700)); }
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .sub { margin: 3px 0 0 16px; font-size: 0.86rem; color: var(--muted); }
+    .panel.center { max-width: 460px; margin: 48px auto; text-align: center; background: var(--card-solid); border-radius: 28px; padding: 38px 28px; box-shadow: var(--shadow-lg); }
+    .panel.center h2 { justify-content: center; margin-bottom: 8px; }
+    .panel.center h2::before { display: none; }
+    .loader-ring { width: 36px; height: 36px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid var(--blue-border); border-top-color: var(--blue-primary); animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .abas {
+      display: inline-flex; gap: 6px; flex-wrap: wrap; padding: 6px; border-radius: 18px;
+      background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); width: fit-content; max-width: 100%;
+    }
+    .abas .btn { border-color: transparent; padding: 8px 16px; }
+    .abas .btn[aria-pressed="true"] {
+      background: var(--blue-primary); color: var(--on-primary);
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--blue-primary) 26%, transparent);
+    }
+
+    .form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .full { grid-column: 1 / -1; }
+    label.f, .grp { display: grid; gap: 6px; font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+    .in {
+      font: inherit; font-size: 0.94rem; color: var(--ink); background: var(--card-solid);
+      border: 1px solid var(--line-strong); border-radius: 12px; padding: 10px 13px; width: 100%;
+    }
+    .in:focus { outline: none; border-color: var(--blue-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-primary) 16%, transparent); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; padding: 2px; }
+    .chip {
+      position: relative; display: flex; align-items: center; gap: 7px; padding: 8px 14px 8px 11px;
+      border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card-solid);
+      font-size: 0.88rem; font-weight: 500; color: var(--ink); cursor: pointer; transition: all 0.16s var(--ease);
+    }
+    .chips.grade .chip { border-radius: 12px; }
+    .chip:hover { border-color: var(--blue-primary); background: var(--blue-light); }
+    .chip:has(input:checked) { background: var(--blue-primary); border-color: var(--blue-primary); color: var(--on-primary); }
+    .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .chip::before {
+      content: "✓"; flex: none; display: grid; place-items: center; width: 17px; height: 17px;
+      border: 2px solid var(--line-strong); border-radius: 50%; font-size: 11px; font-weight: 700; color: transparent;
+    }
+    .chip:has(input[type="checkbox"])::before { border-radius: 5px; }
+    .chip:has(input:checked)::before { background: var(--on-primary); border-color: var(--on-primary); color: var(--blue-primary); }
+
+    .msg { font-size: 0.88rem; margin: 0; color: var(--danger); font-weight: 500; }
+    .msg.ok { color: var(--ok); }
+    .hint { margin: 0; font-size: 0.84rem; color: var(--muted); }
+    .acoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* ===== CALENDÁRIO INTERATIVO ===== */
+    .cal-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 10px; }
+    .cal-titulo { font-family: var(--display); font-size: 1.12rem; font-weight: 700; text-transform: capitalize; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .cal-dow { text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--muted); padding: 4px 0; }
+    .dia-cel {
+      min-height: 76px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--card-solid);
+      padding: 7px 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+      text-align: left; font: inherit; color: var(--ink); cursor: pointer; transition: all 0.16s var(--ease);
+    }
+    .dia-cel:hover:not(:disabled) { border-color: var(--blue-primary); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .dia-cel:disabled { cursor: default; }
+    .dia-cel.fora { opacity: 0.35; cursor: default; background: transparent; }
+    .dia-cel.fds { background: color-mix(in srgb, var(--bg) 70%, var(--card-solid)); }
+    .dia-cel.hoje { border-color: var(--blue-primary); box-shadow: inset 0 0 0 1px var(--blue-primary); }
+    .dia-cel.ativo {
+      background: var(--okbg); border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok);
+    }
+    .dia-num { font-family: var(--mono); font-size: 0.85rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .badge-at { font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--ok); color: #fff; }
+    .badge-prova {
+      font-size: 0.7rem; font-weight: 600; padding: 2px 6px; border-radius: 6px;
+      background: var(--warnbg); color: var(--warn); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    /* ===== ETIQUETAS DE DATAS ===== */
+    .datas-lista { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .data-pill {
+      display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; background: var(--okbg); color: var(--ok);
+      border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent); cursor: pointer; transition: all 0.15s var(--ease);
+    }
+    .data-pill:hover { transform: translateY(-1px); filter: brightness(0.96); }
+    .data-pill small { font-family: var(--text); font-weight: 500; opacity: 0.85; }
+
+    /* ===== CARDS & TABELAS ===== */
+    .pc { display: grid; gap: 8px; padding: 14px 16px; background: var(--blue-light); border: 1px solid var(--blue-border); border-radius: 16px; }
+    .pc-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tag { display: inline-block; white-space: nowrap; font-size: 0.77rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
+    .tag.enviada { background: var(--warnbg); color: var(--warn); }
+    .tag.concluida { background: var(--okbg); color: var(--ok); }
+    .tag.info { background: var(--blue-light); color: var(--blue-primary); border: 1px solid var(--blue-border); }
+    .tag.danger { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+    .tab { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .tab th, .tab td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    .tab th { color: var(--muted); font-weight: 600; }
+    .nowrap { white-space: nowrap; width: 1%; }
+
+    .rodape { text-align: center; font-size: 0.84rem; color: var(--muted); padding-top: 8px; }
+    .rodape a { color: var(--blue-primary); font-weight: 600; text-decoration: none; }
+
+    #ficha { display: none; }
+    @media print {
+      @page { size: A4; margin: 15mm; }
+      body { background: #fff !important; color: #000 !important; }
+      .wrap, .rodape { display: none !important; }
+      #ficha { display: block; font: 11pt/1.45 "Plus Jakarta Sans", Arial, sans-serif; color: #000; }
+      #ficha h1 { font: 700 15pt "Bricolage Grotesque", Arial, sans-serif; margin: 0; text-align: center; }
+      #ficha h2 { font: 600 11pt "Plus Jakarta Sans", Arial, sans-serif; margin: 2px 0 14px; text-align: center; }
+      #ficha h3 { font-size: 11pt; margin: 14px 0 6px; border-bottom: 1px solid #000; padding-bottom: 2px; }
+      #ficha table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+      #ficha th, #ficha td { border: 1px solid #000; padding: 5px 8px; text-align: left; vertical-align: middle; }
+      #ficha th { background: #eee; }
+      #ficha .nowrap { white-space: nowrap; width: 1%; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px 36px; }
+      .topbar { padding: 10px 14px; margin: 0 -14px; }
+      .form { grid-template-columns: 1fr; }
+      .dia-cel { min-height: 62px; padding: 5px; }
+    }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <a class="voltar" href="/" onclick="if(location.protocol==='file:'){this.href='index.html'}" aria-label="Voltar à intranet" title="Voltar à intranet">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <span class="brand-mark" id="brandMark">ESC</span>
+      <div>ATESTADOS DE ESTUDANTES<small id="subTopo">Controle de ausência justificada e 2ª chamada</small></div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="btnTema" aria-label="Alternar tema" title="Alternar tema">
+        <svg id="icoTema" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="session" id="sessao" hidden>
+        <span class="avatar" id="avatar"></span>
+        <span id="olaNome"></span>
+        <button class="btn btn-ghost" id="sair">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel center" id="telaCarregando">
+    <div class="loader-ring"></div>
+    <p>Carregando…</p>
+  </section>
+
+  <section class="panel center" id="telaLogin" hidden>
+    <h2>Acesso restrito</h2>
+    <p>Entre com seu e-mail cadastrado pela direção da escola.</p>
+    <button class="btn btn-primary" id="entrar">Entrar</button>
+  </section>
+
+  <section class="panel center" id="telaNegado" hidden>
+    <h2 id="negadoTit">Acesso restrito</h2>
+    <p id="negadoTxt"><b id="emailNegado"></b> não tem permissão para esta página.</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="/">Voltar à Intranet</a>
+      <button class="btn btn-ghost" id="sair2">Sair</button>
+    </div>
+  </section>
+
+  <div id="app" hidden style="display:contents">
+    <div class="abas" id="abas">
+      <button class="btn btn-ghost" data-aba="lancar">Lançar no Calendário</button>
+      <button class="btn btn-ghost" data-aba="consulta">Consultar Atestados</button>
+      <button class="btn btn-ghost" data-aba="provas">2ª Chamada (Provas)</button>
+      <button class="btn btn-ghost" data-aba="rel">Relatório & PDF</button>
+    </div>
+
+    <!-- ABA 1: LANÇAR / VISUALIZAR NO CALENDÁRIO -->
+    <section class="panel" id="s-lancar">
+      <div class="head">
+        <div>
+          <h2 id="titCalendario">Lançar atestado no calendário</h2>
+          <p class="sub" id="subCalendario">Selecione o estudante e clique nos dias do calendário para marcar ou remover o atestado</p>
+        </div>
+        <p class="msg" id="msgL" role="alert"></p>
+      </div>
+
+      <div class="form">
+        <div class="grp full">
+          Turma
+          <div class="chips" id="lTurmas"></div>
+        </div>
+
+        <label class="f">
+          Buscar estudante pelo nome
+          <input class="in" type="search" id="buscaAluno" placeholder="Digite o nome do estudante…" autocomplete="off">
+        </label>
+
+        <label class="f" id="grpMotivo">
+          Motivo / Observação (opcional, aplicado ao clicar no dia)
+          <input class="in" type="text" id="motivoInput" maxlength="200" placeholder="Ex.: Atestado médico 3 dias, consulta odontológica" autocomplete="off">
+        </label>
+
+        <div class="grp full">
+          Estudante selecionado
+          <div class="chips grade" id="lAlunos"><p class="hint">Escolha uma turma ou digite o nome acima.</p></div>
+        </div>
+      </div>
+
+      <div id="boxCalendario" style="margin-top:18px" hidden>
+        <div class="pc" style="margin-bottom:14px">
+          <div class="pc-h">
+            <div>
+              <b id="alunoSelTitulo"></b>
+              <p class="hint" id="alunoSelResumo"></p>
+            </div>
+            <div class="acoes" id="boxLote">
+              <input class="in" type="date" id="loteDe" style="width:auto" title="Data inicial">
+              <span class="hint">até</span>
+              <input class="in" type="date" id="loteAte" style="width:auto" title="Data final">
+              <button class="btn btn-primary sm" id="btnLote">Marcar intervalo</button>
+            </div>
+          </div>
+          <div class="datas-lista" id="alunoSelDatas"></div>
+        </div>
+
+        <div class="cal-bar">
+          <button class="btn btn-ghost sm" id="mesAnt">← Mês anterior</button>
+          <span class="cal-titulo" id="calTitulo"></span>
+          <div class="acoes">
+            <button class="btn btn-ghost sm" id="mesHoje">Hoje</button>
+            <button class="btn btn-ghost sm" id="mesProx">Próximo mês →</button>
+          </div>
+        </div>
+
+        <div class="cal-grid" id="calGrid"></div>
+        <p class="hint" id="legendaCal" style="margin-top:10px">
+          <span class="badge-at">Atestado</span> Dia coberto por atestado (clique para remover) ·
+          <span class="badge-prova">Prova</span> Dia com avaliação agendada para a turma
+        </p>
+      </div>
+    </section>
+
+    <!-- ABA 2: CONSULTAR ATESTADOS -->
+    <section class="panel" id="s-consulta" hidden>
+      <div class="head">
+        <div>
+          <h2>Consultar atestados por estudante</h2>
+          <p class="sub">Veja a quantidade total de atestados e todas as datas registradas de cada aluno</p>
+        </div>
+        <p class="msg" id="msgC" role="alert"></p>
+      </div>
+
+      <div class="form">
+        <div class="grp full">
+          Turma
+          <div class="chips" id="cTurmas"></div>
+        </div>
+
+        <label class="f">
+          Buscar estudante pelo nome (opcional)
+          <input class="in" type="search" id="cNome" placeholder="Digite o nome para filtrar…" autocomplete="off">
+        </label>
+
+        <div class="grp">
+          Ordenar por
+          <div class="chips">
+            <label class="chip"><input type="radio" name="cordem" value="turma" checked>Turma e Nome</label>
+            <label class="chip"><input type="radio" name="cordem" value="qtd">Maior quantidade</label>
+          </div>
+        </div>
+
+        <label class="f">
+          De (opcional — deixe em branco para ver todo o histórico)
+          <input class="in" type="date" id="cDe">
+        </label>
+
+        <label class="f">
+          Até (opcional)
+          <input class="in" type="date" id="cAte">
+        </label>
+
+        <div class="full acoes">
+          <button class="btn btn-primary" id="btnConsultar">Consultar</button>
+          <button class="btn btn-ghost" id="btnLimparDatasC">Limpar datas (ver tudo)</button>
+          <button class="btn btn-ghost" id="btnPdfConsulta">Imprimir / Gerar PDF</button>
+          <button class="btn btn-ghost" id="btnCsvConsulta">Baixar planilha (CSV)</button>
+        </div>
+      </div>
+
+      <div id="resConsulta" style="display:grid;gap:12px;margin-top:18px"></div>
+    </section>
+
+    <!-- ABA 3: INTEGRAÇÃO COM CALENDÁRIO DE PROVAS -->
+    <section class="panel" id="s-provas" hidden>
+      <div class="head">
+        <div>
+          <h2>Elegibilidade para 2ª Chamada (Provas)</h2>
+          <p class="sub" id="subProvas">Cruza o calendário de avaliações com os atestados lançados e as faltas registradas</p>
+        </div>
+        <p class="msg" id="msgP" role="alert"></p>
+      </div>
+
+      <div class="form">
+        <label class="f">
+          Calendário de avaliações
+          <select class="in" id="calProvaSel"></select>
+        </label>
+        <div class="grp">
+          Turma
+          <div class="chips" id="pTurmas"></div>
+        </div>
+        <div class="grp full" id="grpFiltroProvas">
+          Exibir
+          <div class="chips">
+            <label class="chip"><input type="radio" name="pFiltro" value="aptos" checked>Com atestado (aptos à 2ª chamada)</label>
+            <label class="chip"><input type="radio" name="pFiltro" value="sem_atestado">Faltaram na prova sem atestado</label>
+            <label class="chip"><input type="radio" name="pFiltro" value="todos">Todos os cruzamentos</label>
+          </div>
+        </div>
+        <div class="full acoes">
+          <button class="btn btn-primary" id="btnCruzar">Atualizar cruzamento</button>
+          <button class="btn btn-ghost" id="btnPdfProvas">Imprimir / Gerar PDF de 2ª chamada</button>
+        </div>
+      </div>
+
+      <div id="resProvas" style="display:grid;gap:12px;margin-top:18px"></div>
+    </section>
+
+    <!-- ABA 4: RELATÓRIO E PDF -->
+    <section class="panel" id="s-rel" hidden>
+      <div class="head">
+        <div>
+          <h2>Relatório de atestados</h2>
+          <p class="sub">Filtre por período, turma, estudante ou dias com avaliação para visualizar na tela ou gerar PDF</p>
+        </div>
+        <p class="msg" id="msgR" role="alert"></p>
+      </div>
+
+      <div class="form">
+        <label class="f">De<input class="in" type="date" id="rDe"></label>
+        <label class="f">Até<input class="in" type="date" id="rAte"></label>
+        <div class="grp full">
+          Turma
+          <div class="chips" id="rTurmas"></div>
+        </div>
+        <label class="f">
+          Filtrar por nome do estudante (opcional)
+          <input class="in" type="search" id="rNome" placeholder="Todos os estudantes da turma selecionada">
+        </label>
+        <div class="grp">
+          Filtro de avaliações
+          <div class="chips">
+            <label class="chip"><input type="radio" name="rProva" value="todos" checked>Todos os atestados</label>
+            <label class="chip"><input type="radio" name="rProva" value="com_prova">Somente dias com prova</label>
+          </div>
+        </div>
+        <div class="full acoes">
+          <button class="btn btn-ghost" id="btnVerRel">Ver na tela</button>
+          <button class="btn btn-primary" id="btnPdfRel">Gerar PDF / imprimir</button>
+          <button class="btn btn-ghost" id="btnCsvRel">Baixar planilha (CSV)</button>
+        </div>
+      </div>
+
+      <div id="resRel" style="display:grid;gap:12px;margin-top:18px"></div>
+    </section>
+  </div>
+
+  <footer class="rodape">
+    <span id="rodapeEscola">Intranet Escolar</span> · <span id="rodapeAno"></span> · Com algum problema?
+    <a href="https://atendimento.educacao.sp.gov.br/" target="_blank" rel="noopener noreferrer">Abra um chamado</a>
+  </footer>
+</main>
+
+<div id="ficha" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/auth-escola.js"></script>
+<script>
+const SUPABASE_URL = "https://atmdgtbczhkpwiybfkak.supabase.co";
+const SUPABASE_KEY = "sb_publishable_K-SXUOa4fOPqH9IuQr0C3w_lWu-3Xga";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+window.sb = sb;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const normTurma = t => {
+  const s = String(t ?? "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[ºª°]/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  const m = s.match(/^0*(\d+)\s*(?:ano|serie|turma)?\s*([a-z])\b/);
+  if (m) return m[1] + m[2];
+  return s
+    .replace(/\b(ano|serie|turma|manha|tarde|noite|integral|regular|ensino|fundamental|medio|ef|em|anual|semestral|\d+h)\b/g, "")
+    .replace(/[^a-z0-9]/g, "")
+    .replace(/^0+/, "");
+};
+const normDisc = d => String(d ?? "")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .replace(/\borientacao de estudos\b/g, "oe")
+  .replace(/[^a-z0-9]+/g, "");
+const curta = t => (String(t).match(/^\d+\S*\s+(?:Ano|S[eé]rie)\s+\S+/i) || [String(t)])[0];
+const hoje = () => new Date().toLocaleDateString("sv");
+const fmt = d => d ? String(d).split("-").reverse().join("/") : "—";
+const marcado = n => document.querySelector(`input[name="${n}"]:checked`)?.value || "";
+const aviso = (id, t, ok) => { if (!$(id)) return; $(id).textContent = t; $(id).className = "msg" + (ok ? " ok" : ""); };
+const turmaDe = a => `${a.serie || ""} ${a.turma || ""}`.trim();
+
+let perfil = null, escolaObj = null, escolaId = null, podeEditar = false;
+let alunos = [], alunosMap = new Map();
+let atribuicoesProf = new Set(); // "turmaNorm|discNorm"
+let atestadosAluno = [];
+let calendariosProvas = [];
+let calAtual = null;
+let alunoSelecionadoId = null;
+let mesCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let consultaCache = [], relCache = [], provasCache = [];
+
+if ($("rodapeAno")) $("rodapeAno").textContent = new Date().getFullYear();
+
+function nomeEscolaAtual() {
+  return escolaObj?.nome || "Intranet Escolar";
+}
+
+function aplicarIdentidadeEscola(escObj) {
+  const sigla = (escObj?.sigla || (escObj?.nome || "ESC").slice(0, 3)).toUpperCase();
+  document.title = `Atestados de Estudantes · ${sigla}`;
+  $("metaAppTitle")?.setAttribute("content", sigla);
+  if ($("rodapeEscola")) $("rodapeEscola").textContent = `Intranet ${sigla}`;
+
+  const mark = $("brandMark");
+  if (mark) {
+    if (escObj?.logo_url) {
+      mark.classList.add("tem-logo");
+      mark.innerHTML = `<img src="${esc(escObj.logo_url)}" alt="${esc(sigla)}">`;
+    } else {
+      mark.classList.remove("tem-logo");
+      mark.textContent = sigla;
+    }
+  }
+
+  if (window.aplicarPaletaEscola) {
+    window.aplicarPaletaEscola(escObj?.tema_cor || "azul");
+  }
+}
+
+function professorLecionaProva(tProva, dk, discNome) {
+  if (podeEditar) return true;
+  const tN = normTurma(tProva);
+  if (!tN) return false;
+  const d1 = normDisc(dk);
+  const d2 = normDisc(discNome);
+  return (d1 && atribuicoesProf.has(`${tN}|${d1}`)) || (d2 && atribuicoesProf.has(`${tN}|${d2}`));
+}
+
+function tela(n) {
+  ["Carregando","Login","Negado"].forEach(x => {
+    const el = $("tela" + x);
+    if (el) el.hidden = x !== n;
+  });
+  if ($("sessao")) $("sessao").hidden = !(n === "App" || n === "Negado");
+  if ($("app")) $("app").hidden = n !== "App";
+}
+
+const logout = async () => { await sb.auth.signOut(); location.href = "/"; };
+if ($("entrar")) {
+  $("entrar").onclick = () => sb.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: location.origin + location.pathname }
+  });
+}
+if ($("sair")) $("sair").onclick = logout;
+if ($("sair2")) $("sair2").onclick = logout;
+
+async function iniciar() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return tela("Login");
+
+  const email = (session.user.email || "").toLowerCase();
+  let p = null;
+
+  if (window.validarLicencaEscola) {
+    try {
+      p = await window.validarLicencaEscola(sb);
+    } catch (_) {
+      return;
+    }
+  } else {
+    const res = await sb.from("perfis").select("*").eq("email", email).maybeSingle();
+    p = res.data;
+  }
+
+  const papelLow = norm(p?.papel);
+  const isGestor = papelLow === "direcao" || Boolean(p?.super_admin);
+
+  if (!p || !p.ativo || (!isGestor && papelLow !== "professor")) {
+    if ($("emailNegado")) $("emailNegado").textContent = email;
+    if ($("olaNome")) $("olaNome").textContent = email;
+    if ($("avatar")) $("avatar").textContent = email.charAt(0).toUpperCase();
+    return tela("Negado");
+  }
+
+  if (p.super_admin && !p.escola_id) {
+    location.href = "/gestao/";
+    return;
+  }
+
+  perfil = p;
+  escolaId = p.escola_id;
+  podeEditar = isGestor;
+
+  const primeiroNome = (p.nome || email.split("@")[0]).trim().split(" ")[0];
+  if ($("olaNome")) $("olaNome").textContent = "Olá, " + primeiroNome + "!";
+  if ($("avatar")) $("avatar").textContent = primeiroNome.charAt(0).toUpperCase();
+
+  const { data: escData } = await sb.from("escolas").select("*").eq("id", escolaId).maybeSingle();
+  escolaObj = escData || { id: escolaId, nome: "Intranet Escolar", sigla: "ESC", tema_cor: "azul", modulos_ativos: ["*"] };
+  aplicarIdentidadeEscola(escolaObj);
+
+  const mods = escolaObj?.modulos_ativos;
+  const moduloLiberado = Boolean(p.super_admin) || !Array.isArray(mods) || !mods.length || mods.includes("*") || mods.includes("atestados") || mods.includes("atestados_alunos");
+  if (!moduloLiberado) {
+    if ($("negadoTit")) $("negadoTit").textContent = "Módulo não habilitado";
+    if ($("negadoTxt")) $("negadoTxt").textContent = "O módulo Atestados de Estudantes não está ativo no plano desta escola.";
+    return tela("Negado");
+  }
+
+  if (!podeEditar) {
+    $("subTopo").textContent = "Consulta somente leitura · Suas turmas e disciplinas";
+    const btnLancar = document.querySelector('#abas .btn[data-aba="lancar"]');
+    if (btnLancar) btnLancar.hidden = true;
+    $("titCalendario").textContent = "Calendário de atestados do estudante";
+    $("subCalendario").textContent = "Visualização somente leitura das datas registradas";
+    $("grpMotivo").hidden = true;
+    $("boxLote").hidden = true;
+    $("legendaCal").innerHTML = '<span class="badge-at">Atestado</span> Dia coberto por atestado · <span class="badge-prova">Prova</span> Dia com avaliação da sua disciplina';
+    $("subProvas").textContent = "Estudantes com atestado aptos à 2ª chamada exclusivamente nas suas disciplinas e turmas";
+    $("grpFiltroProvas").hidden = true;
+  }
+
+  const [aRes, cRes, turmasRes, atribRes] = await Promise.all([
+    sb.from("alunos").select("id,nome,serie,turma").eq("escola_id", escolaId).order("nome").limit(5000),
+    sb.from("calendarios_provas").select("*").eq("escola_id", escolaId).order("atualizado_em", { ascending: false }),
+    !podeEditar ? sb.rpc("turmas_do_professor", { p_email: email }) : Promise.resolve({ data: null }),
+    !podeEditar ? sb.rpc("atribuicoes_do_professor", { p_email: email }) : Promise.resolve({ data: null })
+  ]);
+
+  let todosAlunos = aRes.data || [];
+  atribuicoesProf = new Set();
+
+  if (!podeEditar) {
+    const listaTurmas = (turmasRes?.data || []).map(x => typeof x === "string" ? x : Object.values(x || {})[0]);
+    const turmasProf = new Set(listaTurmas.map(normTurma).filter(Boolean));
+
+    (atribRes?.data || []).forEach(r => {
+      const tN = normTurma(r?.turma);
+      const dN = normDisc(r?.disciplina);
+      if (tN) turmasProf.add(tN);
+      if (tN && dN) atribuicoesProf.add(`${tN}|${dN}`);
+    });
+
+    todosAlunos = todosAlunos.filter(a => turmasProf.has(normTurma(turmaDe(a))));
+  }
+
+  alunos = todosAlunos;
+  alunosMap = new Map(alunos.map(a => [a.id, a]));
+  calendariosProvas = cRes.data || [];
+
+  const turmas = [...new Set(alunos.map(turmaDe))].sort((a, b) => a.localeCompare(b, "pt", { numeric: true }));
+  $("lTurmas").innerHTML = turmas.map(t => `<label class="chip"><input type="radio" name="lturma" value="${esc(t)}">${esc(t)}</label>`).join("");
+  $("cTurmas").innerHTML = `<label class="chip"><input type="radio" name="cturma" value="" checked>Todas${!podeEditar ? " as minhas" : ""}</label>` + turmas.map(t => `<label class="chip"><input type="radio" name="cturma" value="${esc(t)}">${esc(t)}</label>`).join("");
+  $("rTurmas").innerHTML = `<label class="chip"><input type="radio" name="rturma" value="" checked>Todas${!podeEditar ? " as minhas" : ""}</label>` + turmas.map(t => `<label class="chip"><input type="radio" name="rturma" value="${esc(t)}">${esc(t)}</label>`).join("");
+  $("pTurmas").innerHTML = `<label class="chip"><input type="radio" name="pturma" value="" checked>Todas${!podeEditar ? " as minhas" : ""}</label>` + turmas.map(t => `<label class="chip"><input type="radio" name="pturma" value="${esc(t)}">${esc(t)}</label>`).join("");
+
+  $("calProvaSel").innerHTML = calendariosProvas.length
+    ? calendariosProvas.map(c => `<option value="${esc(c.id)}">${esc(c.nome)} (${new Date(c.atualizado_em).toLocaleDateString("pt-BR")})</option>`).join("")
+    : '<option value="">Nenhum calendário de provas salvo</option>';
+  calAtual = calendariosProvas[0] || null;
+
+  const h = hoje();
+  $("rDe").value = h.slice(0, 8) + "01";
+  $("rAte").value = h;
+  $("loteDe").value = h;
+  $("loteAte").value = h;
+
+  tela("App");
+  aba(podeEditar ? "lancar" : "consulta");
+}
+
+function aba(n) {
+  ["lancar","consulta","provas","rel"].forEach(x => {
+    if ($("s-" + x)) $("s-" + x).hidden = x !== n;
+  });
+  document.querySelectorAll("#abas .btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.aba === n));
+  if (n === "consulta") carregarConsulta();
+  if (n === "provas") cruzarProvas();
+}
+document.querySelectorAll("#abas .btn").forEach(b => b.onclick = () => aba(b.dataset.aba));
+
+/* ---------- HELPERS CALENDÁRIO DE PROVAS ---------- */
+function provasDaTurmaPorData(turmaStr, calObj = calAtual) {
+  const mapa = {};
+  if (!calObj?.dados?.plano) return mapa;
+  const alvoTurma = normTurma(turmaStr);
+  const alvoNorm = norm(curta(turmaStr));
+  const discNomes = calObj.dados.disc || {};
+  Object.entries(calObj.dados.plano).forEach(([chave, slot]) => {
+    if (!slot?.data) return;
+    const [tProva, dk] = chave.split("|");
+    const tNorm = norm(curta(tProva));
+    const mesmaTurma = (alvoTurma && normTurma(tProva) === alvoTurma)
+      || tNorm === alvoNorm || tNorm.startsWith(alvoNorm) || alvoNorm.startsWith(tNorm);
+    if (!mesmaTurma) return;
+    const nomeDisc = discNomes[dk]?.nome || dk.replace(/\b\w/g, l => l.toUpperCase());
+    if (!professorLecionaProva(tProva, dk, nomeDisc)) return;
+    (mapa[slot.data] ||= []).push(nomeDisc);
+  });
+  return mapa;
+}
+
+/* ---------- ABA 1: CALENDÁRIO DO ESTUDANTE ---------- */
+function renderListaAlunos() {
+  const t = marcado("lturma");
+  const q = norm($("buscaAluno").value);
+  let lista = alunos;
+  if (t) lista = lista.filter(a => turmaDe(a) === t);
+  if (q) lista = lista.filter(a => norm(a.nome).includes(q));
+  if (!t && !q) {
+    $("lAlunos").innerHTML = '<p class="hint">Escolha uma turma ou digite o nome acima.</p>';
+    return;
+  }
+  $("lAlunos").innerHTML = lista.map(a =>
+    `<label class="chip"><input type="radio" name="alunoSel" value="${esc(a.id)}" ${String(a.id) === String(alunoSelecionadoId) ? "checked" : ""}>${esc(a.nome)}${!t ? ` (${esc(turmaDe(a))})` : ""}</label>`
+  ).join("") || '<p class="hint">Nenhum estudante encontrado.</p>';
+}
+if ($("lTurmas")) $("lTurmas").onchange = renderListaAlunos;
+if ($("buscaAluno")) $("buscaAluno").oninput = renderListaAlunos;
+
+if ($("lAlunos")) {
+  $("lAlunos").onchange = async e => {
+    if (e.target.name !== "alunoSel") return;
+    const raw = e.target.value;
+    alunoSelecionadoId = /^\d+$/.test(raw) ? +raw : raw;
+    await carregarAtestadosDoAluno();
+  };
+}
+
+async function carregarAtestadosDoAluno() {
+  const aluno = alunosMap.get(alunoSelecionadoId);
+  if (!aluno) return;
+  const { data, error } = await sb
+    .from("atestados_alunos")
+    .select("*")
+    .eq("escola_id", escolaId)
+    .eq("aluno_id", aluno.id)
+    .order("data");
+  if (error) {
+    aviso("msgL", "Erro ao carregar atestados.");
+    return;
+  }
+  atestadosAluno = data || [];
+  $("boxCalendario").hidden = false;
+  $("alunoSelTitulo").textContent = `${aluno.nome} · ${turmaDe(aluno)}`;
+  $("alunoSelResumo").textContent = atestadosAluno.length
+    ? `${atestadosAluno.length} dia(s) com atestado registrado (clique em uma data abaixo para ir ao mês):`
+    : (podeEditar ? "Nenhum dia com atestado registrado ainda. Clique nos dias abaixo para marcar." : "Nenhum dia com atestado registrado para este estudante.");
+  $("alunoSelDatas").innerHTML = atestadosAluno.map(x =>
+    `<button type="button" class="data-pill" data-ir-data="${esc(x.data)}" title="${esc(x.motivo || "Ir para este mês")}">${fmt(x.data)}${x.motivo ? `<small>· ${esc(x.motivo)}</small>` : ""}</button>`
+  ).join("");
+  renderCalendario();
+}
+
+if ($("alunoSelDatas")) {
+  $("alunoSelDatas").onclick = e => {
+    const btn = e.target.closest("[data-ir-data]");
+    if (!btn) return;
+    const [ano, mes] = btn.dataset.irData.split("-").map(Number);
+    mesCursor = new Date(ano, mes - 1, 1);
+    renderCalendario();
+  };
+}
+
+function renderCalendario() {
+  const aluno = alunosMap.get(alunoSelecionadoId);
+  if (!aluno) return;
+  const ano = mesCursor.getFullYear(), mes = mesCursor.getMonth();
+  $("calTitulo").textContent = mesCursor.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+
+  const porDia = new Map(atestadosAluno.map(x => [x.data, x]));
+  const provasTurma = provasDaTurmaPorData(turmaDe(aluno));
+  const primDia = new Date(ano, mes, 1);
+  const offset = primDia.getDay();
+  const inicioGrid = new Date(ano, mes, 1 - offset);
+  const h = hoje();
+
+  const dows = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map(d => `<div class="cal-dow">${d}</div>`).join("");
+  const cells = [];
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(inicioGrid.getFullYear(), inicioGrid.getMonth(), inicioGrid.getDate() + i);
+    const iso = d.toLocaleDateString("sv");
+    const fora = d.getMonth() !== mes;
+    const fds = d.getDay() === 0 || d.getDay() === 6;
+    const at = porDia.get(iso);
+    const provasDia = provasTurma[iso] || [];
+    const tituloCel = at
+      ? `Atestado registrado${at.motivo ? ": " + at.motivo : ""}${podeEditar ? " (clique para remover)" : ""}`
+      : (podeEditar ? "Clique para lançar atestado" : "");
+    cells.push(`
+      <button type="button" class="dia-cel${fora ? " fora" : ""}${fds ? " fds" : ""}${iso === h ? " hoje" : ""}${at ? " ativo" : ""}"
+        data-iso="${iso}" ${fora || !podeEditar ? "disabled" : ""}
+        title="${esc(tituloCel)}">
+        <div class="dia-num">
+          <span>${String(d.getDate()).padStart(2, "0")}</span>
+          ${at ? '<span class="badge-at">Atestado</span>' : ""}
+        </div>
+        ${provasDia.length ? `<div class="badge-prova" title="Provas: ${esc(provasDia.join(", "))}">Prova: ${esc(provasDia.join(", "))}</div>` : ""}
+      </button>
+    `);
+  }
+  $("calGrid").innerHTML = dows + cells.join("");
+}
+
+if ($("mesAnt")) $("mesAnt").onclick = () => { mesCursor = new Date(mesCursor.getFullYear(), mesCursor.getMonth() - 1, 1); renderCalendario(); };
+if ($("mesProx")) $("mesProx").onclick = () => { mesCursor = new Date(mesCursor.getFullYear(), mesCursor.getMonth() + 1, 1); renderCalendario(); };
+if ($("mesHoje")) $("mesHoje").onclick = () => { const n = new Date(); mesCursor = new Date(n.getFullYear(), n.getMonth(), 1); renderCalendario(); };
+
+if ($("calGrid")) {
+  $("calGrid").onclick = async e => {
+    const btn = e.target.closest("[data-iso]");
+    if (!btn || !alunoSelecionadoId || !podeEditar) return;
+    const iso = btn.dataset.iso;
+    const existente = atestadosAluno.find(x => x.data === iso);
+    btn.disabled = true;
+    if (existente) {
+      const { error } = await sb
+        .from("atestados_alunos")
+        .delete()
+        .eq("id", existente.id)
+        .eq("escola_id", escolaId);
+      if (error) aviso("msgL", "Não foi possível remover o atestado.");
+      else aviso("msgL", `Atestado de ${fmt(iso)} removido.`, true);
+    } else {
+      const motivo = $("motivoInput").value.trim() || null;
+      const { error } = await sb.from("atestados_alunos").upsert(
+        { escola_id: escolaId, aluno_id: alunoSelecionadoId, data: iso, motivo, registrado_por: perfil.email },
+        { onConflict: "aluno_id,data" }
+      );
+      if (error) aviso("msgL", "Não foi possível salvar o atestado.");
+      else aviso("msgL", `Atestado registrado em ${fmt(iso)}.`, true);
+    }
+    await carregarAtestadosDoAluno();
+  };
+}
+
+if ($("btnLote")) {
+  $("btnLote").onclick = async () => {
+    if (!alunoSelecionadoId || !podeEditar) return;
+    const de = $("loteDe").value, ate = $("loteAte").value;
+    if (!de || !ate || de > ate) return aviso("msgL", "Confira as datas do intervalo.");
+    const motivo = $("motivoInput").value.trim() || null;
+    const linhas = [];
+    for (let d = new Date(de + "T12:00:00"); d.toLocaleDateString("sv") <= ate; d.setDate(d.getDate() + 1)) {
+      const wd = d.getDay();
+      if (wd !== 0 && wd !== 6) {
+        linhas.push({
+          escola_id: escolaId,
+          aluno_id: alunoSelecionadoId,
+          data: d.toLocaleDateString("sv"),
+          motivo,
+          registrado_por: perfil.email
+        });
+      }
+    }
+    if (!linhas.length) return aviso("msgL", "Nenhum dia letivo (seg-sex) no intervalo escolhido.");
+    $("btnLote").disabled = true;
+    const { error } = await sb.from("atestados_alunos").upsert(linhas, { onConflict: "aluno_id,data" });
+    $("btnLote").disabled = false;
+    if (error) return aviso("msgL", "Não foi possível registrar o intervalo.");
+    aviso("msgL", `${linhas.length} dia(s) marcados com atestado.`, true);
+    await carregarAtestadosDoAluno();
+  };
+}
+
+/* ---------- ABA 2: CONSULTAR ATESTADOS POR ESTUDANTE ---------- */
+async function carregarConsulta() {
+  if (!alunos.length) {
+    aviso("msgC", "Nenhuma turma atribuída ao seu perfil.");
+    $("resConsulta").innerHTML = "";
+    return false;
+  }
+
+  const de = $("cDe").value, ate = $("cAte").value;
+  if (de && ate && de > ate) {
+    aviso("msgC", "A data inicial não pode ser maior que a final.");
+    return false;
+  }
+
+  let q = sb
+    .from("atestados_alunos")
+    .select("*")
+    .eq("escola_id", escolaId)
+    .order("data", { ascending: true })
+    .limit(5000);
+  if (de) q = q.gte("data", de);
+  if (ate) q = q.lte("data", ate);
+
+  const { data, error } = await q;
+  if (error) {
+    aviso("msgC", "Não foi possível carregar os atestados.");
+    return false;
+  }
+
+  const tFiltro = marcado("cturma");
+  const qNome = norm($("cNome").value);
+  const ordem = marcado("cordem") || "turma";
+
+  const porAluno = new Map();
+  (data || []).forEach(r => {
+    const al = alunosMap.get(r.aluno_id);
+    if (!al) return;
+    const turma = turmaDe(al);
+    if (tFiltro && turma !== tFiltro) return;
+    if (qNome && !norm(al.nome).includes(qNome)) return;
+
+    if (!porAluno.has(al.id)) {
+      porAluno.set(al.id, { aluno_id: al.id, aluno: al.nome, turma, itens: [] });
+    }
+    porAluno.get(al.id).itens.push({ id: r.id, data: r.data, motivo: r.motivo || "" });
+  });
+
+  consultaCache = [...porAluno.values()].map(g => ({ ...g, qtd: g.itens.length }));
+  if (ordem === "qtd") {
+    consultaCache.sort((a, b) => b.qtd - a.qtd || a.turma.localeCompare(b.turma, "pt", { numeric: true }) || a.aluno.localeCompare(b.aluno, "pt"));
+  } else {
+    consultaCache.sort((a, b) => a.turma.localeCompare(b.turma, "pt", { numeric: true }) || a.aluno.localeCompare(b.aluno, "pt"));
+  }
+
+  const totalDias = consultaCache.reduce((s, g) => s + g.qtd, 0);
+  aviso("msgC", consultaCache.length ? "" : "Nenhum atestado encontrado para esses filtros.");
+
+  if (!consultaCache.length) {
+    $("resConsulta").innerHTML = '<p class="hint">Nenhum atestado registrado para os filtros selecionados.</p>';
+    return false;
+  }
+
+  $("resConsulta").innerHTML = `
+    <p class="hint"><b>${consultaCache.length}</b> estudante(s) · <b>${totalDias}</b> dia(s) de atestado no total</p>
+    <div style="overflow-x:auto">
+      <table class="tab">
+        <tr>
+          <th class="nowrap">Turma</th>
+          <th>Estudante</th>
+          <th class="nowrap">Qtd.</th>
+          <th>Datas dos atestados</th>
+          <th class="nowrap">Ação</th>
+        </tr>
+        ${consultaCache.map(g => `
+          <tr>
+            <td class="nowrap">${esc(g.turma)}</td>
+            <td><b>${esc(g.aluno)}</b></td>
+            <td class="nowrap"><span class="tag info">${g.qtd} ${g.qtd === 1 ? "dia" : "dias"}</span></td>
+            <td>
+              <div class="datas-lista" style="margin-top:0">
+                ${g.itens.map(it => `<span class="data-pill" style="cursor:default" title="${esc(it.motivo || "Sem observação")}">${fmt(it.data)}${it.motivo ? `<small>· ${esc(it.motivo)}</small>` : ""}</span>`).join("")}
+              </div>
+            </td>
+            <td class="nowrap">
+              <button type="button" class="btn btn-ghost sm" data-abrir-cal="${esc(g.aluno_id)}">Calendário</button>
+            </td>
+          </tr>
+        `).join("")}
+      </table>
+    </div>
+  `;
+  return true;
+}
+
+if ($("btnConsultar")) $("btnConsultar").onclick = carregarConsulta;
+if ($("cTurmas")) $("cTurmas").onchange = carregarConsulta;
+if ($("cNome")) $("cNome").oninput = carregarConsulta;
+document.querySelectorAll('input[name="cordem"]').forEach(el => el.onchange = carregarConsulta);
+if ($("btnLimparDatasC")) $("btnLimparDatasC").onclick = () => { $("cDe").value = ""; $("cAte").value = ""; carregarConsulta(); };
+
+if ($("resConsulta")) {
+  $("resConsulta").onclick = async e => {
+    const btn = e.target.closest("[data-abrir-cal]");
+    if (!btn) return;
+    const raw = btn.dataset.abrirCal;
+    const id = /^\d+$/.test(raw) ? +raw : raw;
+    const al = alunosMap.get(id);
+    if (!al) return;
+    alunoSelecionadoId = id;
+    const t = turmaDe(al);
+    const radioTurma = document.querySelector(`input[name="lturma"][value="${CSS.escape(t)}"]`);
+    if (radioTurma) radioTurma.checked = true;
+    $("buscaAluno").value = "";
+    renderListaAlunos();
+    aba("lancar");
+    await carregarAtestadosDoAluno();
+    if (atestadosAluno.length) {
+      const ultima = atestadosAluno[atestadosAluno.length - 1].data;
+      const [ano, mes] = ultima.split("-").map(Number);
+      mesCursor = new Date(ano, mes - 1, 1);
+      renderCalendario();
+    }
+    $("boxCalendario").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+}
+
+if ($("btnPdfConsulta")) {
+  $("btnPdfConsulta").onclick = async () => {
+    if (!(await carregarConsulta())) return;
+    const de = $("cDe").value, ate = $("cAte").value, t = marcado("cturma");
+    const periodoTxt = de && ate ? ` · ${fmt(de)} a ${fmt(ate)}` : de ? ` · a partir de ${fmt(de)}` : ate ? ` · até ${fmt(ate)}` : " · Histórico completo";
+    const totalDias = consultaCache.reduce((s, g) => s + g.qtd, 0);
+
+    $("ficha").innerHTML = `
+      <h1>${esc(nomeEscolaAtual())}</h1>
+      <h2>Consulta de atestados por estudante${periodoTxt}${t ? " · " + esc(t) : ""}</h2>
+      <table>
+        <tr><th class="nowrap">Turma</th><th>Estudante</th><th class="nowrap">Qtd.</th><th>Datas dos atestados</th></tr>
+        ${consultaCache.map(g => `
+          <tr>
+            <td class="nowrap">${esc(g.turma)}</td>
+            <td>${esc(g.aluno)}</td>
+            <td class="nowrap">${g.qtd} ${g.qtd === 1 ? "dia" : "dias"}</td>
+            <td>${g.itens.map(it => fmt(it.data) + (it.motivo ? ` (${esc(it.motivo)})` : "")).join(", ")}</td>
+          </tr>
+        `).join("")}
+      </table>
+      <p style="margin-top:14px">Total: ${consultaCache.length} estudante(s) · ${totalDias} dia(s) de atestado. Emitido por ${esc(perfil?.nome || "")} em ${fmt(hoje())}.</p>
+    `;
+    window.print();
+  };
+}
+
+if ($("btnCsvConsulta")) {
+  $("btnCsvConsulta").onclick = async () => {
+    if (!(await carregarConsulta())) return;
+    const c = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const cab = ["Turma", "Estudante", "Quantidade de dias", "Datas"];
+    const lin = consultaCache.map(g => [
+      g.turma,
+      g.aluno,
+      g.qtd,
+      g.itens.map(it => fmt(it.data) + (it.motivo ? ` (${it.motivo})` : "")).join(", ")
+    ]);
+    const blob = new Blob(["\ufeff" + [cab, ...lin].map(l => l.map(c).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `atestados_por_estudante_${hoje()}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+}
+
+/* ---------- ABA 3: INTEGRAÇÃO COM CALENDÁRIO DE PROVAS ---------- */
+if ($("calProvaSel")) {
+  $("calProvaSel").onchange = () => {
+    calAtual = calendariosProvas.find(c => String(c.id) === $("calProvaSel").value) || null;
+    cruzarProvas();
+  };
+}
+if ($("btnCruzar")) $("btnCruzar").onclick = cruzarProvas;
+if ($("pTurmas")) $("pTurmas").onchange = cruzarProvas;
+document.querySelectorAll('input[name="pFiltro"]').forEach(el => el.onchange = cruzarProvas);
+
+async function cruzarProvas() {
+  if (!calAtual?.dados?.plano) {
+    $("resProvas").innerHTML = '<p class="hint">Nenhum calendário de provas encontrado.</p>';
+    return;
+  }
+  const plano = calAtual.dados.plano;
+  const datas = Object.values(plano).map(x => x.data).filter(Boolean).sort();
+  if (!datas.length) {
+    $("resProvas").innerHTML = '<p class="hint">Este calendário ainda não possui provas alocadas.</p>';
+    return;
+  }
+  const minD = datas[0], maxD = datas[datas.length - 1];
+  aviso("msgP", "Cruzando provas, atestados e faltas…", true);
+
+  const [atRes, flRes] = await Promise.all([
+    sb.from("atestados_alunos").select("*").eq("escola_id", escolaId).gte("data", minD).lte("data", maxD).limit(5000),
+    podeEditar
+      ? sb.from("faltas").select("aluno_id,dia,situacao").eq("escola_id", escolaId).gte("dia", minD).lte("dia", maxD).limit(5000)
+      : Promise.resolve({ data: [] })
+  ]);
+  aviso("msgP", "");
+
+  const atMap = new Map((atRes.data || []).map(x => [`${x.aluno_id}|${x.data}`, x]));
+  const flMap = new Map((flRes.data || []).map(x => [`${x.aluno_id}|${x.dia}`, x]));
+  const turmaFiltro = marcado("pturma");
+  const modoFiltro = podeEditar ? (marcado("pFiltro") || "aptos") : "aptos";
+  const discNomes = calAtual.dados.disc || {};
+
+  const linhas = [];
+  alunos.forEach(al => {
+    const tAluno = turmaDe(al);
+    if (turmaFiltro && tAluno !== turmaFiltro) return;
+    const tAlunoTurma = normTurma(tAluno);
+    const tAlunoNorm = norm(curta(tAluno));
+
+    Object.entries(plano).forEach(([chave, slot]) => {
+      if (!slot?.data) return;
+      const [tProva, dk] = chave.split("|");
+      const tProvaNorm = norm(curta(tProva));
+      const mesmaTurma = (tAlunoTurma && normTurma(tProva) === tAlunoTurma)
+        || tProvaNorm === tAlunoNorm || tProvaNorm.startsWith(tAlunoNorm) || tAlunoNorm.startsWith(tProvaNorm);
+      if (!mesmaTurma) return;
+
+      const disc = discNomes[dk]?.nome || dk.replace(/\b\w/g, l => l.toUpperCase());
+      if (!professorLecionaProva(tProva, dk, disc)) return;
+
+      const k = `${al.id}|${slot.data}`;
+      const at = atMap.get(k);
+      const fl = flMap.get(k);
+      if (!at && !fl) return;
+
+      const apto = Boolean(at);
+      if (modoFiltro === "aptos" && !apto) return;
+      if (modoFiltro === "sem_atestado" && apto) return;
+
+      linhas.push({
+        data: slot.data,
+        turma: tAluno,
+        aluno: al.nome,
+        disciplina: disc,
+        apto,
+        faltou: Boolean(fl),
+        motivo: at?.motivo || ""
+      });
+    });
+  });
+
+  linhas.sort((a, b) => a.data.localeCompare(b.data) || a.turma.localeCompare(b.turma, "pt", { numeric: true }) || a.aluno.localeCompare(b.aluno, "pt"));
+  provasCache = linhas;
+
+  if (!linhas.length) {
+    $("resProvas").innerHTML = `<p class="hint">${podeEditar
+      ? "Nenhum estudante encontrado para esse filtro neste calendário de avaliações."
+      : "Nenhum estudante com atestado apto à 2ª chamada nas suas disciplinas para este calendário."}</p>`;
+    return;
+  }
+
+  $("resProvas").innerHTML = `
+    <p class="hint"><b>${linhas.length}</b> ocorrência(s) encontrada(s) no calendário <b>${esc(calAtual.nome)}</b></p>
+    <div style="overflow-x:auto">
+      <table class="tab">
+        <tr><th class="nowrap">Data</th><th class="nowrap">Turma</th><th>Estudante</th><th>Avaliação</th><th class="nowrap">Status 2ª Chamada</th><th>Observação</th></tr>
+        ${linhas.map(r => `
+          <tr>
+            <td class="nowrap">${fmt(r.data)}</td>
+            <td class="nowrap">${esc(r.turma)}</td>
+            <td><b>${esc(r.aluno)}</b></td>
+            <td>${esc(r.disciplina)}</td>
+            <td class="nowrap">${r.apto
+              ? '<span class="tag concluida">Com atestado · Pode fazer</span>'
+              : '<span class="tag danger">Faltou sem atestado</span>'}</td>
+            <td>${esc(r.motivo || (r.faltou ? "Falta registrada" : "Atestado antecipado"))}</td>
+          </tr>
+        `).join("")}
+      </table>
+    </div>
+  `;
+}
+
+if ($("btnPdfProvas")) {
+  $("btnPdfProvas").onclick = () => {
+    if (!provasCache.length) return aviso("msgP", "Gere o cruzamento primeiro antes de imprimir.");
+    const t = marcado("pturma");
+    $("ficha").innerHTML = `
+      <h1>${esc(nomeEscolaAtual())}</h1>
+      <h2>Relatório de 2ª Chamada · ${esc(calAtual?.nome || "")}${t ? " · " + esc(t) : ""}</h2>
+      <table>
+        <tr><th class="nowrap">Data</th><th class="nowrap">Turma</th><th>Estudante</th><th>Avaliação</th><th class="nowrap">Situação</th><th>Observação</th></tr>
+        ${provasCache.map(r => `
+          <tr>
+            <td class="nowrap">${fmt(r.data)}</td>
+            <td class="nowrap">${esc(r.turma)}</td>
+            <td>${esc(r.aluno)}</td>
+            <td>${esc(r.disciplina)}</td>
+            <td class="nowrap">${r.apto ? "Apto (com atestado)" : "Faltou sem atestado"}</td>
+            <td>${esc(r.motivo || "—")}</td>
+          </tr>
+        `).join("")}
+      </table>
+      <p style="margin-top:14px">Total: ${provasCache.length} registro(s). Emitido por ${esc(perfil?.nome || "")} em ${fmt(hoje())}.</p>
+    `;
+    window.print();
+  };
+}
+
+/* ---------- ABA 4: RELATÓRIO E PDF ---------- */
+async function carregarRelatorio() {
+  const de = $("rDe").value, ate = $("rAte").value;
+  if (!de || !ate || de > ate) { aviso("msgR", "Confira as datas."); return false; }
+
+  const { data, error } = await sb
+    .from("atestados_alunos")
+    .select("*")
+    .eq("escola_id", escolaId)
+    .gte("data", de)
+    .lte("data", ate)
+    .order("data")
+    .limit(5000);
+  if (error) { aviso("msgR", "Não foi possível carregar os atestados."); return false; }
+
+  const tFiltro = marcado("rturma");
+  const qNome = norm($("rNome").value);
+  const soProva = marcado("rProva") === "com_prova";
+
+  const provasPorTurma = new Map();
+  const getProvas = t => {
+    if (!provasPorTurma.has(t)) provasPorTurma.set(t, provasDaTurmaPorData(t));
+    return provasPorTurma.get(t);
+  };
+
+  relCache = (data || []).map(r => {
+    const al = alunosMap.get(r.aluno_id);
+    if (!al) return null;
+    const turma = turmaDe(al);
+    const provasDia = getProvas(turma)[r.data] || [];
+    return {
+      data: r.data,
+      turma,
+      aluno: al.nome,
+      motivo: r.motivo || "",
+      provas: provasDia
+    };
+  }).filter(Boolean).filter(r => {
+    if (tFiltro && r.turma !== tFiltro) return false;
+    if (qNome && !norm(r.aluno).includes(qNome)) return false;
+    if (soProva && !r.provas.length) return false;
+    return true;
+  }).sort((a, b) => a.turma.localeCompare(b.turma, "pt", { numeric: true }) || a.aluno.localeCompare(b.aluno, "pt") || a.data.localeCompare(b.data));
+
+  aviso("msgR", relCache.length ? "" : "Nenhum atestado encontrado com esses filtros.");
+  return relCache.length > 0;
+}
+
+if ($("btnVerRel")) {
+  $("btnVerRel").onclick = async () => {
+    if (!(await carregarRelatorio())) { $("resRel").innerHTML = ""; return; }
+    $("resRel").innerHTML = `
+      <p class="hint"><b>${relCache.length}</b> dia(s) de atestado encontrado(s)</p>
+      <div style="overflow-x:auto">
+        <table class="tab">
+          <tr><th class="nowrap">Data</th><th class="nowrap">Turma</th><th>Estudante</th><th>Avaliação no dia</th><th>Motivo / Observação</th></tr>
+          ${relCache.map(r => `
+            <tr>
+              <td class="nowrap">${fmt(r.data)}</td>
+              <td class="nowrap">${esc(r.turma)}</td>
+              <td><b>${esc(r.aluno)}</b></td>
+              <td>${r.provas.length ? `<span class="tag concluida">${esc(r.provas.join(", "))}</span>` : "—"}</td>
+              <td>${esc(r.motivo || "—")}</td>
+            </tr>
+          `).join("")}
+        </table>
+      </div>
+    `;
+  };
+}
+
+if ($("btnPdfRel")) {
+  $("btnPdfRel").onclick = async () => {
+    if (!(await carregarRelatorio())) return;
+    const de = $("rDe").value, ate = $("rAte").value, t = marcado("rturma");
+    $("ficha").innerHTML = `
+      <h1>${esc(nomeEscolaAtual())}</h1>
+      <h2>Relatório de atestados · ${fmt(de)} a ${fmt(ate)}${t ? " · " + esc(t) : ""}</h2>
+      <table>
+        <tr><th class="nowrap">Data</th><th class="nowrap">Turma</th><th>Estudante</th><th>Avaliação no dia</th><th>Motivo / Observação</th></tr>
+        ${relCache.map(r => `
+          <tr>
+            <td class="nowrap">${fmt(r.data)}</td>
+            <td class="nowrap">${esc(r.turma)}</td>
+            <td>${esc(r.aluno)}</td>
+            <td>${r.provas.length ? esc(r.provas.join(", ")) : "—"}</td>
+            <td>${esc(r.motivo || "—")}</td>
+          </tr>
+        `).join("")}
+      </table>
+      <p style="margin-top:14px">Total: ${relCache.length} registro(s). Emitido por ${esc(perfil?.nome || "")} em ${fmt(hoje())}.</p>
+    `;
+    window.print();
+  };
+}
+
+if ($("btnCsvRel")) {
+  $("btnCsvRel").onclick = async () => {
+    if (!(await carregarRelatorio())) return;
+    const c = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const cab = ["Data", "Turma", "Estudante", "Avaliação no dia", "Motivo"];
+    const lin = relCache.map(r => [fmt(r.data), r.turma, r.aluno, r.provas.join(", "), r.motivo]);
+    const blob = new Blob(["\ufeff" + [cab, ...lin].map(l => l.map(c).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `atestados_${$("rDe").value}_a_${$("rAte").value}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+}
+
+iniciar();
+</script>
+
+<script>
+(function(){
+  const btn = document.getElementById("btnTema"), ico = document.getElementById("icoTema");
+  if (!btn || !ico) return;
+  function aplicarTema(tema) {
+    if (tema === "dark" || tema === "light") {
+      document.documentElement.setAttribute("data-theme", tema);
+      localStorage.setItem("escola_tema", tema);
+    }
+    const escuro = tema === "dark" || (!tema && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    ico.innerHTML = escuro
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
+      : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+  aplicarTema(localStorage.getItem("escola_tema") || localStorage.getItem("jma_tema"));
+  btn.onclick = () => {
+    const atual = document.documentElement.getAttribute("data-theme");
+    const escuroAtual = atual === "dark" || (!atual && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    aplicarTema(escuroAtual ? "light" : "dark");
+  };
+})();
+</script>
+</body>
+</html>

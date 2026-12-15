@@ -5,12 +5,12 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="JMA" />
+  <meta name="apple-mobile-web-app-title" id="metaAppTitle" content="Intranet Escolar" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Acesso rápido aos arquivos e links úteis.">
-  <title>Intranet JMA</title>
+  <meta name="description" content="Acesso rápido aos arquivos, módulos e links úteis da escola.">
+  <title>Intranet Escolar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,11 +54,13 @@
     .topbar { position:sticky; top:env(safe-area-inset-top, 0px); z-index:50; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; padding:12px 20px; margin:0 -20px;
       background:color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
     .brand { display:flex; align-items:center; gap:12px; font-family:var(--display); font-weight:700; font-size:1.15rem; letter-spacing:-.01em; }
-    .brand-mark { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; color:#fff; font-size:.95rem; font-weight:800; background:linear-gradient(135deg, var(--b800), var(--b500)); box-shadow:0 6px 16px rgba(11,92,171,.35); }
+    .brand-mark { min-width:42px; height:42px; padding:0 8px; border-radius:13px; display:grid; place-items:center; color:#fff; font-size:.9rem; font-weight:800; background:linear-gradient(135deg, var(--b800), var(--b500)); box-shadow:0 6px 16px rgba(11,92,171,.35); overflow:hidden; }
+    .brand-mark img { width:100%; height:100%; object-fit:cover; display:block; }
     .brand small { display:block; font-family:var(--text); font-weight:500; font-size:.8rem; color:var(--muted); }
-    .session { display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 5px 5px 16px; box-shadow:var(--shadow); }
-    .hello { font-size:.92rem; display:flex; align-items:center; gap:10px; }
-    .avatar { width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg, var(--b500), var(--b700)); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.85rem; }
+    .session { display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 5px 5px 14px; box-shadow:var(--shadow); }
+    .hello { font-size:.92rem; display:flex; align-items:center; gap:9px; }
+    .avatar { width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg, var(--b500), var(--b700)); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.85rem; flex:none; }
+    .papel-badge { font-size:.74rem; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--blue-light); color:var(--blue-primary); border:1px solid var(--blue-border); text-transform:capitalize; }
     .btn { font:inherit; font-size:.88rem; font-weight:600; padding:9px 18px; border-radius:999px; border:1px solid transparent; cursor:pointer; transition:background .15s, border-color .15s; }
     .btn-primary { background:var(--blue-primary); color:var(--on-primary); }
     .btn-primary:hover { background:var(--b500); }
@@ -130,6 +132,7 @@
 
     .rodape { text-align:center; font-size:.84rem; color:var(--muted); }
     .rodape a { color:var(--blue-primary); font-weight:600; }
+
     /* Sino de avisos */
     .sino{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--muted);text-decoration:none;border:1px solid var(--line)}
     .sino:hover{color:var(--ink);border-color:var(--blue-border)}
@@ -139,13 +142,13 @@
     .sino-n{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--danger);color:var(--on-primary);font:700 .68rem/18px var(--text);text-align:center}
     @keyframes toque{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(8deg)}40%{transform:rotate(-4deg)}}
     @media (prefers-reduced-motion:reduce){.sino.tem svg{animation:none}}
+
     /* Modal / Dialog */
     .dlg { border:1px solid var(--line); border-radius:20px; padding:0; width:min(700px, calc(100% - 28px)); height:min(90vh, 820px); background:var(--card); color:var(--ink); overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,.3); }
     .dlg[open] { display:flex; flex-direction:column; animation:subir .3s; }
     .dlg::backdrop { background:rgba(7,17,29,.6); backdrop-filter:blur(4px); }
     .dlg-head { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--bg); }
     .dlg-head h3 { margin:0; font-family:var(--display); font-size:1.2rem; display:flex; align-items:center; gap:10px; }
-    .dlg-head h3 svg { width:22px; height:22px; fill:none; stroke:var(--blue-primary); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
     .dlg-head p { margin:2px 0 0; font-size:.85rem; color:var(--muted); }
     .x { border:0; background:transparent; color:var(--muted); font-size:28px; line-height:1; width:38px; height:38px; border-radius:10px; cursor:pointer; }
     .x:hover { background:var(--line); color:var(--ink); }
@@ -159,7 +162,7 @@
       .hero { grid-template-columns:1fr; padding:24px 20px; }
       .count { text-align:left; justify-self:start; }
       .panel { padding:18px; border-radius:16px; }
-      .session { border-radius:18px; width:100%; padding:6px 6px; }
+      .session { border-radius:18px; width:100%; padding:6px 8px; }
       .dlg { height:92vh; border-radius:16px; }
     }
   </style>
@@ -168,23 +171,27 @@
 <main class="wrap">
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">JMA</span>
-      <div>INTRANET JMA<small>Central de acesso rápido</small></div>
+      <span class="brand-mark" id="brandMark" aria-hidden="true">ESC</span>
+      <div>
+        <span id="brandTitle">INTRANET ESCOLAR</span>
+        <small id="brandSub">Central de acesso rápido</small>
+      </div>
     </div>
-   <div class="session" id="sessao" hidden>
- <span class="hello">
-    <span class="avatar" id="avatarTxt" aria-hidden="true"></span>
-    <span>Olá, <strong id="emailSalvoTxt"></strong>!</span>
-  </span>
-  <a class="sino" id="sino" href="/avisos/" aria-label="Avisos">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
-      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-    </svg>
-    <span class="sino-n" id="sinoN" hidden></span>
-  </a>
-  <button class="btn btn-ghost" id="btnSair">Sair</button>
-</div>
+    <div class="session" id="sessao" hidden>
+      <span class="hello">
+        <span class="avatar" id="avatarTxt" aria-hidden="true"></span>
+        <span>Olá, <strong id="emailSalvoTxt"></strong>!</span>
+        <span class="papel-badge" id="papelTxt" hidden></span>
+      </span>
+      <a class="sino" id="sino" href="/avisos/" aria-label="Avisos">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+        </svg>
+        <span class="sino-n" id="sinoN" hidden></span>
+      </a>
+      <button class="btn btn-ghost" id="btnSair">Sair</button>
+    </div>
   </header>
 
   <!-- Telas de Status de Autenticação -->
@@ -200,7 +207,7 @@
 
   <section class="panel-center" id="telaNegado" hidden>
     <h2>E-mail não autorizado</h2>
-    <p><b id="emailNegado"></b> não está cadastrado na Intranet. Solicite a liberação à direção.</p>
+    <p><b id="emailNegado"></b> não está cadastrado ou ativo na Intranet. Solicite a liberação à direção.</p>
     <button class="btn btn-ghost" id="btnSair2">Sair</button>
   </section>
 
@@ -213,7 +220,7 @@
 
     <label class="busca">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input type="search" id="busca" placeholder="Buscar arquivos e links" aria-label="Buscar arquivos e links">
+      <input type="search" id="busca" placeholder="Buscar arquivos, módulos e links" aria-label="Buscar arquivos, módulos e links">
     </label>
 
     <div class="layout">
@@ -227,7 +234,7 @@
           <ol class="timeline" id="chipsProximas"></ol>
         </section>
         <section class="panel" data-s>
-          <div class="panel-head"><h2>Drive JMA</h2><p>Acesso ao Drive</p></div>
+          <div class="panel-head"><h2 id="driveTitulo">Drive da Escola</h2><p>Acesso ao Drive</p></div>
           <div class="grid" id="drive"></div>
         </section>
         <section class="panel" data-s>
@@ -248,19 +255,36 @@
     </div>
   </div>
 
-  <footer class="rodape">Intranet JMA · 2026 · Com algum problema? <a href="https://atendimento.educacao.sp.gov.br/" target="_blank" rel="noopener noreferrer">Abra um chamado</a></footer>
+  <footer class="rodape">
+    <span id="rodapeEscola">Intranet Escolar · 2026</span> · Com algum problema?
+    <a href="https://atendimento.educacao.sp.gov.br/" target="_blank" rel="noopener noreferrer">Abra um chamado</a>
+  </footer>
 </main>
+
+<!-- Modal de Pedido de Material -->
+<dialog class="dlg" id="dlgMaterial" aria-labelledby="dlgMaterialTit">
+  <div class="dlg-head">
+    <div>
+      <h3 id="dlgMaterialTit">Solicitação de Material</h3>
+      <p>Preencha o formulário abaixo</p>
+    </div>
+    <button type="button" class="x" data-fechar aria-label="Fechar">&times;</button>
+  </div>
+  <iframe data-src="/pedidos/" title="Solicitação de Material"></iframe>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/auth-escola.js"></script>
 <script>
 /* ===== CONFIGURE AQUI ===== */
 const SUPABASE_URL = "https://atmdgtbczhkpwiybfkak.supabase.co";
-const SUPABASE_KEY = "sb_publishable_K-SXUOa4fOPqH9IuQr0C3w_lWu-3Xga"; 
+const SUPABASE_KEY = "sb_publishable_K-SXUOa4fOPqH9IuQr0C3w_lWu-3Xga";
 /* ========================== */
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 window.sb = sb;
+let ESCOLA = null;
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dia = s => new Date(s + "T00:00:00");
@@ -268,6 +292,14 @@ const hoje0 = () => { const n = new Date(); return new Date(n.getFullYear(), n.g
 
 const CONFIG_BANNER = { dataAlvo: "2026-10-28", titulo: "para o SARESP dos 9º anos", texto: "Já estamos na reta final!" };
 const TIPOS_COR = { "SARESP": "#0b5cab", "PROVÃO PAULISTA": "#0284c7", "ENEM": "#1e40af", "RECUPERAÇÃO": "#0891b2" };
+const NOMES_PAPEIS = {
+  direcao: "Direção",
+  professor: "Professor(a)",
+  secretaria: "Secretaria",
+  portaria: "Portaria",
+  almoxarifado: "Almoxarifado",
+  super_admin: "Super Admin"
+};
 
 const ICONES = {
   sino: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
@@ -292,6 +324,7 @@ const ICONES = {
 };
 
 let perfilLogado = null;
+let escolaAtual = null;
 
 function alternarTela(nome) {
   ["Carregando", "Login", "Negado"].forEach(n => $("tela" + n).hidden = n !== nome);
@@ -307,35 +340,113 @@ if ($("btnEntrar")) $("btnEntrar").onclick = login;
 $("btnSair").onclick = logout;
 $("btnSair2").onclick = logout;
 
+function aplicarIdentidadeDinamica(esc, perfil) {
+  if (!esc && perfil?.escola_id) {
+    esc = window.ESCOLA_ATUAL || null;
+  }
+  escolaAtual = esc;
+  ESCOLA = esc ? esc.nome : null;
+
+  const sigla = esc
+    ? (esc.sigla || esc.nome.slice(0, 3)).toUpperCase()
+    : (perfil?.super_admin ? "ADM" : "ESC");
+  const nomeEscola = esc ? esc.nome : (perfil?.super_admin ? "Administração Global" : "Central de acesso rápido");
+
+  document.title = `Intranet ${sigla}`;
+  const metaTitle = $("metaAppTitle");
+  if (metaTitle) metaTitle.setAttribute("content", `Intranet ${sigla}`);
+
+  const mark = $("brandMark");
+  if (esc?.logo_url) {
+    mark.innerHTML = `<img src="${esc(esc.logo_url)}" alt="${esc(sigla)}">`;
+  } else {
+    mark.textContent = sigla;
+  }
+
+  $("brandTitle").textContent = `INTRANET ${sigla}`;
+  $("brandSub").textContent = nomeEscola;
+  $("driveTitulo").textContent = `Drive ${sigla}`;
+  $("rodapeEscola").textContent = `Intranet ${sigla} · ${new Date().getFullYear()}`;
+}
+
+function podeAcessarRota(urlOuSlug) {
+  if (perfilLogado?.super_admin) return true;
+  if (!urlOuSlug) return true;
+  try {
+    const u = new URL(urlOuSlug, location.origin);
+    if (u.origin !== location.origin) return true;
+    if (typeof window.moduloLiberado === "function") {
+      return window.moduloLiberado(u.pathname);
+    }
+  } catch (_) {}
+  return true;
+}
+
 async function iniciar() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return alternarTela("Login");
-  if (window.validarLicencaEscola) { const _licP = await window.validarLicencaEscola(sb); if (!_licP) return; if (typeof ESCOLA !== "undefined" && window.ESCOLA) ESCOLA = window.ESCOLA; }
 
-  const email = session.user.email.toLowerCase();
-  
-  // Buscar o perfil do professor logado no banco de dados
-  const { data: p } = await sb.from("perfis").select("*").eq("email", email).maybeSingle();
+  const email = (session.user.email || "").toLowerCase();
+  let p = null;
+
+  if (window.validarLicencaEscola) {
+    try {
+      p = await window.validarLicencaEscola(sb);
+    } catch (err) {
+      // validarLicencaEscola já renderizou a tela de licença suspensa ou módulo bloqueado
+      return;
+    }
+  } else {
+    const res = await sb.from("perfis").select("*").eq("email", email).maybeSingle();
+    p = res.data;
+  }
+
   if (!p || !p.ativo) {
     $("emailNegado").textContent = email;
     return alternarTela("Negado");
   }
 
   perfilLogado = p;
-  $("emailSalvoTxt").textContent = p.nome;
-  $("avatarTxt").textContent = p.nome.charAt(0).toUpperCase();
+  const nomeExibicao = (p.nome || email.split("@")[0]).trim();
+  $("emailSalvoTxt").textContent = nomeExibicao;
+  $("avatarTxt").textContent = nomeExibicao.charAt(0).toUpperCase();
 
-  // Carregar dados das tabelas links_intranet e avaliacoes simultaneamente
-  const [linksRes, avalRes] = await Promise.all([
-    sb.from("links_intranet").select("*").order("ordem", { ascending: true }),
-    sb.from("avaliacoes").select("*").order("data_inicio", { ascending: true })
-  ]);
+  const papelLabel = p.super_admin
+    ? NOMES_PAPEIS.super_admin
+    : (NOMES_PAPEIS[p.papel] || p.papel || "");
+  if (papelLabel) {
+    $("papelTxt").textContent = papelLabel;
+    $("papelTxt").hidden = false;
+  }
+
+  // Garante que os dados da escola atual estejam carregados
+  let esc = window.ESCOLA_ATUAL || null;
+  if (!esc && p.escola_id) {
+    const { data: escData } = await sb.from("escolas").select("*").eq("id", p.escola_id).maybeSingle();
+    if (escData) {
+      esc = escData;
+      window.ESCOLA_ATUAL = escData;
+    }
+  }
+
+  aplicarIdentidadeDinamica(esc, p);
+
+  // Carregar links e avaliações isolados pela escola do usuário logado
+  let linksQuery = sb.from("links_intranet").select("*").order("ordem", { ascending: true });
+  let avalQuery = sb.from("avaliacoes").select("*").order("data_inicio", { ascending: true });
+
+  if (p.escola_id) {
+    linksQuery = linksQuery.or(`escola_id.eq.${p.escola_id},escola_id.is.null`);
+    avalQuery = avalQuery.or(`escola_id.eq.${p.escola_id},escola_id.is.null`);
+  }
+
+  const [linksRes, avalRes] = await Promise.all([linksQuery, avalQuery]);
 
   renderizarAvaliacoes(avalRes.data || []);
   renderizarLinks(linksRes.data || []);
-  
+
   alternarTela("App");
-  iniciarBanner();
+  iniciarBanner(esc);
   atualizarSino();
 }
 
@@ -347,21 +458,35 @@ function abrirRecursoLogado(tipo) {
   else if (tipo === "tutoria") url = perfilLogado.tutoria_link;
   else if (tipo === "agenda") url = perfilLogado.agenda_link;
 
-  if (url) window.open(url, "_blank", "noopener");
+  if (url) window.open(url, "_blank", "noopener,noreferrer");
   else alert("Link não cadastrado para o seu perfil.");
 }
+
 async function atualizarSino() {
   try {
-    const { count } = await sb.from("aviso_destinos").select("aviso_id", { count: "exact", head: true }).eq("email", perfilLogado.email).is("lido_em", null);
+    let q = sb
+      .from("aviso_destinos")
+      .select("aviso_id", { count: "exact", head: true })
+      .eq("email", perfilLogado.email)
+      .is("lido_em", null);
+
+    if (perfilLogado.escola_id) {
+      q = q.eq("escola_id", perfilLogado.escola_id);
+    }
+
+    const { count } = await q;
     const n = count || 0, s = $("sino");
     s.classList.toggle("tem", n > 0);
-    $("sinoN").hidden = n === 0; $("sinoN").textContent = n > 99 ? "99+" : n;
+    $("sinoN").hidden = n === 0;
+    $("sinoN").textContent = n > 99 ? "99+" : n;
     s.setAttribute("aria-label", n ? `Avisos: ${n} novo${n === 1 ? "" : "s"}` : "Avisos: nenhum novo");
     s.title = n ? `${n} aviso${n === 1 ? "" : "s"} novo${n === 1 ? "" : "s"}` : "Sem avisos novos";
   } catch (_) {}
 }
+
 document.addEventListener("visibilitychange", () => { if (!document.hidden && perfilLogado) atualizarSino(); });
 window.addEventListener("pageshow", e => { if (e.persisted && perfilLogado) atualizarSino(); });
+
 function abrirModalMaterial() {
   const f = $("dlgMaterial").querySelector("iframe");
   if (!f.src) f.src = f.dataset.src;
@@ -384,28 +509,40 @@ const SUBSISTEMAS = [
 
 function renderizarLinks(todosLinks) {
   const papelAtual = perfilLogado ? perfilLogado.papel : "";
+  const isSuper = Boolean(perfilLogado?.super_admin);
   const categorias = ["modulos", "drive", "formularios", "dashboards", "sistemas"];
-  
+
   categorias.forEach(cat => {
-    let itens = todosLinks.filter(l => l.categoria === cat);
+    let itens = todosLinks.filter(l => {
+      if (l.categoria !== cat) return false;
+      if (!isSuper && Array.isArray(l.papeis) && l.papeis.length > 0 && !l.papeis.includes(papelAtual)) return false;
+      if (!l.acao && !podeAcessarRota(l.url)) return false;
+      return true;
+    });
+
     if (cat === "modulos") {
-      const permitidos = SUBSISTEMAS.filter(s => !s.papeis || s.papeis.includes(papelAtual));
+      const permitidos = SUBSISTEMAS.filter(s => {
+        const papelOk = isSuper || !s.papeis || s.papeis.includes(papelAtual);
+        return papelOk && podeAcessarRota(s.url);
+      });
       const urlsExistentes = new Set(itens.map(x => (x.url || "").replace(/\/+$/, "")));
       itens = [
         ...permitidos.filter(s => !urlsExistentes.has(s.url.replace(/\/+$/, ""))),
         ...itens
       ];
     }
+
     $(cat).innerHTML = itens.map(d => {
       const cls = "tile" + (d.destaque ? " destaque" : "");
       const inner = `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONES[d.icone] || ""}</svg></span><span>${esc(d.titulo)}</span>`;
-      
+
       if (d.acao) {
-        if (d.acao === "modal_material") return `<button class="${cls}" onclick="abrirModalMaterial()">${inner}</button>`;
-        return `<button class="${cls}" onclick="abrirRecursoLogado('${esc(d.acao)}')">${inner}</button>`;
+        if (d.acao === "modal_material") return `<button type="button" class="${cls}" onclick="abrirModalMaterial()">${inner}</button>`;
+        return `<button type="button" class="${cls}" onclick="abrirRecursoLogado('${esc(d.acao)}')">${inner}</button>`;
       }
-      const target = d.url && (d.url.startsWith("http://") || d.url.startsWith("https://")) ? "_blank" : "_self";
-      return `<a class="${cls}" href="${esc(d.url)}" target="${target}">${inner}</a>`;
+      const externo = d.url && (d.url.startsWith("http://") || d.url.startsWith("https://"));
+      const target = externo ? ' target="_blank" rel="noopener noreferrer"' : "";
+      return `<a class="${cls}" href="${esc(d.url)}"${target}>${inner}</a>`;
     }).join("") || '<p class="vazio" style="grid-column:1/-1;font-size:.88rem">Nenhum item cadastrado nesta seção.</p>';
   });
 }
@@ -426,7 +563,7 @@ function renderizarAvaliacoes(lista) {
     if (agora) aviso = `<span class="tag-alert">${+hoje === +ini ? "É hoje!" : "Em andamento"}</span>`;
     else if (dif === 1 || dif === 2) aviso = `<span class="tag-alert">Faltam ${dif} dia${dif === 1 ? "" : "s"}</span>`;
     const cor = TIPOS_COR[a.tipo] || "#0b5cab";
-    
+
     return `<li class="ev${agora ? " hoje" : ""}" style="--c:${cor}">
       <span class="ev-date"><b>${esc(a.dia_str)}</b><small>${esc(a.mes_str)}</small></span>
       <span class="tag">${esc(a.tipo)}</span>
@@ -435,12 +572,23 @@ function renderizarAvaliacoes(lista) {
   }).join("");
 }
 
-function iniciarBanner() {
-  const b = CONFIG_BANNER;
+function iniciarBanner(esc) {
+  const b = (esc && esc.banner_data && esc.banner_titulo)
+    ? { dataAlvo: esc.banner_data, titulo: esc.banner_titulo, texto: esc.banner_texto || "" }
+    : CONFIG_BANNER;
+
   const n = Math.round((dia(b.dataAlvo) - hoje0()) / 864e5);
   if (n < 0) { $("banner").hidden = true; return; }
-  if (n === 0) { $("bNum").textContent = "Hoje"; $("bTitulo").textContent = "É dia de " + b.titulo.replace(/^para (o )?/, "") + "!"; }
-  else { $("bNum").textContent = n; $("bUnit").textContent = n === 1 ? "dia" : "dias"; $("bTitulo").textContent = "Faltam " + n + (n === 1 ? " dia " : " dias ") + b.titulo + "!"; }
+  $("banner").hidden = false;
+  if (n === 0) {
+    $("bNum").textContent = "Hoje";
+    $("bUnit").textContent = "";
+    $("bTitulo").textContent = "É dia de " + b.titulo.replace(/^para (o )?/, "") + "!";
+  } else {
+    $("bNum").textContent = n;
+    $("bUnit").textContent = n === 1 ? "dia" : "dias";
+    $("bTitulo").textContent = "Faltam " + n + (n === 1 ? " dia " : " dias ") + b.titulo + "!";
+  }
   $("bTexto").textContent = b.texto;
 }
 

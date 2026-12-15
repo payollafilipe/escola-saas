@@ -1283,7 +1283,7 @@ const ICONES = {
 let perfilLogado = null;
 let escolaObj = null;
 let modoPrimeiroAcesso = false;
-$("rodapeAno").textContent = new Date().getFullYear();
+if ($("rodapeAno")) $("rodapeAno").textContent = new Date().getFullYear();
 
 /* ===== TEMA CLARO / ESCURO ===== */
 function aplicarTema(tema) {
@@ -1292,87 +1292,106 @@ function aplicarTema(tema) {
     localStorage.setItem("escola_tema", tema);
   }
   const escuro = tema === "dark" || (!tema && window.matchMedia("(prefers-color-scheme: dark)").matches);
-  $("icoTema").innerHTML = escuro
-    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
-    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  if ($("icoTema")) {
+    $("icoTema").innerHTML = escuro
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
+      : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
 }
 aplicarTema(localStorage.getItem("escola_tema") || localStorage.getItem("jma_tema"));
-$("btnTema").onclick = () => {
-  const atual = document.documentElement.getAttribute("data-theme");
-  const escuroAtual = atual === "dark" || (!atual && window.matchMedia("(prefers-color-scheme: dark)").matches);
-  aplicarTema(escuroAtual ? "light" : "dark");
-};
+
+if ($("btnTema")) {
+  $("btnTema").onclick = () => {
+    const atual = document.documentElement.getAttribute("data-theme");
+    const escuroAtual = atual === "dark" || (!atual && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    aplicarTema(escuroAtual ? "light" : "dark");
+  };
+}
 
 function alternarTela(nome) {
-  ["Carregando", "Login", "Negado"].forEach(n => $("tela" + n).hidden = n !== nome);
+  ["Carregando", "Login", "Negado"].forEach(n => {
+    const el = $("tela" + n);
+    if (el) el.hidden = n !== nome;
+  });
   const logado = (nome === "App");
-  $("sessao").hidden = !logado;
-  $("conteudoApp").hidden = !logado;
+  if ($("sessao")) $("sessao").hidden = !logado;
+  if ($("conteudoApp")) $("conteudoApp").hidden = !logado;
 }
 
 function mostrarMsgAuth(texto, erro = false) {
   const el = $("authMsg");
+  if (!el) return;
   el.textContent = texto;
   el.className = "auth-msg" + (erro ? " err" : "");
   el.hidden = !texto;
 }
 
-$("btnModoPrimeiro").onclick = () => {
-  modoPrimeiroAcesso = !modoPrimeiroAcesso;
-  $("loginTit").textContent = modoPrimeiroAcesso ? "Primeiro Acesso" : "Acesso Restrito";
-  $("loginSub").textContent = modoPrimeiroAcesso
-    ? "Informe seu e-mail já cadastrado pela escola e crie sua senha (mín. 6 caracteres)."
-    : "Entre com seu e-mail cadastrado pela direção da escola.";
-  $("btnEntrar").textContent = modoPrimeiroAcesso ? "Criar senha e entrar" : "Entrar";
-  $("btnModoPrimeiro").textContent = modoPrimeiroAcesso ? "Já tenho senha" : "Primeiro acesso";
-  mostrarMsgAuth("");
-};
-
-$("formLogin").onsubmit = async (e) => {
-  e.preventDefault();
-  const email = $("loginEmail").value.trim().toLowerCase();
-  const password = $("loginSenha").value;
-  $("btnEntrar").disabled = true;
-  mostrarMsgAuth("");
-
-  try {
-    if (modoPrimeiroAcesso) {
-      const { error } = await sb.auth.signUp({ email, password });
-      if (error) throw error;
-      mostrarMsgAuth("Conta criada! Se a confirmação por e-mail estiver ativa, verifique sua caixa de entrada; caso contrário, faça login agora.");
-      modoPrimeiroAcesso = false;
-      $("btnEntrar").textContent = "Entrar";
-      $("btnModoPrimeiro").textContent = "Primeiro acesso";
-      const { data: { session } } = await sb.auth.getSession();
-      if (session) return iniciar();
-    } else {
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      return iniciar();
+if ($("btnModoPrimeiro")) {
+  $("btnModoPrimeiro").onclick = () => {
+    modoPrimeiroAcesso = !modoPrimeiroAcesso;
+    if ($("loginTit")) $("loginTit").textContent = modoPrimeiroAcesso ? "Primeiro Acesso" : "Acesso Restrito";
+    if ($("loginSub")) {
+      $("loginSub").textContent = modoPrimeiroAcesso
+        ? "Informe seu e-mail já cadastrado pela escola e crie sua senha (mín. 6 caracteres)."
+        : "Entre com seu e-mail cadastrado pela direção da escola.";
     }
-  } catch (err) {
-    mostrarMsgAuth(err.message || "Não foi possível autenticar.", true);
-  } finally {
-    $("btnEntrar").disabled = false;
-  }
-};
+    if ($("btnEntrar")) $("btnEntrar").textContent = modoPrimeiroAcesso ? "Criar senha e entrar" : "Entrar";
+    $("btnModoPrimeiro").textContent = modoPrimeiroAcesso ? "Já tenho senha" : "Primeiro acesso";
+    mostrarMsgAuth("");
+  };
+}
 
-$("btnEsqueciSenha").onclick = async () => {
-  const email = $("loginEmail").value.trim().toLowerCase();
-  if (!email) return mostrarMsgAuth("Digite seu e-mail acima e clique novamente em Esqueci minha senha.", true);
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/gestao/" });
-  if (error) mostrarMsgAuth(error.message, true);
-  else mostrarMsgAuth("Link de redefinição enviado para " + email);
-};
+if ($("formLogin")) {
+  $("formLogin").onsubmit = async (e) => {
+    e.preventDefault();
+    const email = ($("loginEmail")?.value || "").trim().toLowerCase();
+    const password = $("loginSenha")?.value || "";
+    if ($("btnEntrar")) $("btnEntrar").disabled = true;
+    mostrarMsgAuth("");
 
-$("btnGoogle").onclick = () => sb.auth.signInWithOAuth({
-  provider: "google",
-  options: { redirectTo: location.origin + location.pathname }
-});
+    try {
+      if (modoPrimeiroAcesso) {
+        const { error } = await sb.auth.signUp({ email, password });
+        if (error) throw error;
+        mostrarMsgAuth("Conta criada! Se a confirmação por e-mail estiver ativa, verifique sua caixa de entrada; caso contrário, faça login agora.");
+        modoPrimeiroAcesso = false;
+        if ($("btnEntrar")) $("btnEntrar").textContent = "Entrar";
+        if ($("btnModoPrimeiro")) $("btnModoPrimeiro").textContent = "Primeiro acesso";
+        const { data: { session } } = await sb.auth.getSession();
+        if (session) return iniciar();
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        return iniciar();
+      }
+    } catch (err) {
+      mostrarMsgAuth(err.message || "Não foi possível autenticar.", true);
+    } finally {
+      if ($("btnEntrar")) $("btnEntrar").disabled = false;
+    }
+  };
+}
+
+if ($("btnEsqueciSenha")) {
+  $("btnEsqueciSenha").onclick = async () => {
+    const email = ($("loginEmail")?.value || "").trim().toLowerCase();
+    if (!email) return mostrarMsgAuth("Digite seu e-mail acima e clique novamente em Esqueci minha senha.", true);
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/gestao/" });
+    if (error) mostrarMsgAuth(error.message, true);
+    else mostrarMsgAuth("Link de redefinição enviado para " + email);
+  };
+}
+
+if ($("btnGoogle")) {
+  $("btnGoogle").onclick = () => sb.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: location.origin + location.pathname }
+  });
+}
 
 const logout = async () => { await sb.auth.signOut(); location.reload(); };
-$("btnSair").onclick = logout;
-$("btnSair2").onclick = logout;
+if ($("btnSair")) $("btnSair").onclick = logout;
+if ($("btnSair2")) $("btnSair2").onclick = logout;
 
 function saudacaoHora() {
   const h = new Date().getHours();
@@ -1393,18 +1412,20 @@ function aplicarIdentidadeEscola(escObj) {
 
   document.title = `Intranet ${sigla}`;
   $("metaAppTitle")?.setAttribute("content", sigla);
-  $("brandTitulo").textContent = `INTRANET ${sigla}`;
-  $("brandSub").textContent = nome;
-  $("titDrive").textContent = `Drive ${sigla}`;
-  $("rodapeEscola").textContent = `Intranet ${sigla}`;
+  if ($("brandTitulo")) $("brandTitulo").textContent = `INTRANET ${sigla}`;
+  if ($("brandSub")) $("brandSub").textContent = nome;
+  if ($("titDrive")) $("titDrive").textContent = `Drive ${sigla}`;
+  if ($("rodapeEscola")) $("rodapeEscola").textContent = `Intranet ${sigla}`;
 
   const mark = $("brandMark");
-  if (escObj?.logo_url) {
-    mark.classList.add("tem-logo");
-    mark.innerHTML = `<img src="${esc(escObj.logo_url)}" alt="${esc(sigla)}">`;
-  } else {
-    mark.classList.remove("tem-logo");
-    mark.textContent = sigla;
+  if (mark) {
+    if (escObj?.logo_url) {
+      mark.classList.add("tem-logo");
+      mark.innerHTML = `<img src="${esc(escObj.logo_url)}" alt="${esc(sigla)}">`;
+    } else {
+      mark.classList.remove("tem-logo");
+      mark.textContent = sigla;
+    }
   }
 
   if (window.aplicarPaletaEscola) {
@@ -1423,7 +1444,7 @@ async function iniciar() {
     try {
       p = await window.validarLicencaEscola(sb);
     } catch (_) {
-      return; // auth-escola.js já tratou redirecionamento ou aviso de licença
+      return;
     }
   } else {
     const res = await sb.from("perfis").select("*").eq("email", email).maybeSingle();
@@ -1431,7 +1452,7 @@ async function iniciar() {
   }
 
   if (!p || !p.ativo) {
-    $("emailNegado").textContent = email;
+    if ($("emailNegado")) $("emailNegado").textContent = email;
     return alternarTela("Negado");
   }
 
@@ -1443,7 +1464,6 @@ async function iniciar() {
   perfilLogado = p;
   const escolaId = p.escola_id;
 
-  // Carrega dados da escola logada (identidade, paleta, banner e módulos)
   const [escRes, linksRes, avalRes] = await Promise.all([
     sb.from("escolas").select("*").eq("id", escolaId).maybeSingle(),
     sb.from("links_intranet").select("*").eq("escola_id", escolaId).order("ordem", { ascending: true }),
@@ -1454,13 +1474,13 @@ async function iniciar() {
   aplicarIdentidadeEscola(escolaObj);
 
   const primeiroNome = (p.nome || email.split("@")[0]).trim().split(" ")[0];
-  $("saudacaoTxt").textContent = saudacaoHora();
-  $("emailSalvoTxt").textContent = primeiroNome;
-  $("avatarTxt").textContent = primeiroNome.charAt(0).toUpperCase();
-  $("heroDataHoje").textContent = dataExtensoHoje();
+  if ($("saudacaoTxt")) $("saudacaoTxt").textContent = saudacaoHora();
+  if ($("emailSalvoTxt")) $("emailSalvoTxt").textContent = primeiroNome;
+  if ($("avatarTxt")) $("avatarTxt").textContent = primeiroNome.charAt(0).toUpperCase();
+  if ($("heroDataHoje")) $("heroDataHoje").textContent = dataExtensoHoje();
 
   const papelLow = (p.papel || "").toLowerCase();
-  if (papelLow) {
+  if (papelLow && $("papelBadge")) {
     const mapaPapel = {
       direcao: "Direção",
       professor: "Professor(a)",
@@ -1473,7 +1493,9 @@ async function iniciar() {
     $("papelBadge").hidden = false;
   }
 
-  $("btnGestao").hidden = !(papelLow === "direcao" || p.super_admin);
+  if ($("btnGestao")) {
+    $("btnGestao").hidden = !(papelLow === "direcao" || p.super_admin);
+  }
 
   renderizarAvaliacoes(avalRes.data || []);
   renderizarLinks(linksRes.data || []);
@@ -1505,9 +1527,12 @@ async function atualizarSino() {
       .eq("email", perfilLogado.email)
       .is("lido_em", null);
     const n = count || 0, s = $("sino");
+    if (!s) return;
     s.classList.toggle("tem", n > 0);
-    $("sinoN").hidden = n === 0;
-    $("sinoN").textContent = n > 99 ? "99+" : n;
+    if ($("sinoN")) {
+      $("sinoN").hidden = n === 0;
+      $("sinoN").textContent = n > 99 ? "99+" : n;
+    }
     s.setAttribute("aria-label", n ? `Avisos: ${n} novo${n === 1 ? "" : "s"}` : "Avisos: nenhum novo");
     s.title = n ? `${n} aviso${n === 1 ? "" : "s"} novo${n === 1 ? "" : "s"}` : "Sem avisos novos";
   } catch (_) {}
@@ -1536,6 +1561,7 @@ function rotuloDiaSub(iso) {
 async function atualizarAvisoSubstituicao() {
   if (!perfilLogado) return;
   const box = $("avisoSub");
+  if (!box) return;
   const hojeIso = new Date().toLocaleDateString("sv");
   const dispensadas = lerSubsDispensadas();
 
@@ -1607,12 +1633,14 @@ async function atualizarAvisoSubstituicao() {
   } catch (_) {}
 }
 
-$("fecharAvisoSub").onclick = () => {
-  const dispensadas = lerSubsDispensadas();
-  chavesSubVisiveis.forEach(k => dispensadas.add(k));
-  salvarSubsDispensadas(dispensadas);
-  $("avisoSub").hidden = true;
-};
+if ($("fecharAvisoSub")) {
+  $("fecharAvisoSub").onclick = () => {
+    const dispensadas = lerSubsDispensadas();
+    chavesSubVisiveis.forEach(k => dispensadas.add(k));
+    salvarSubsDispensadas(dispensadas);
+    if ($("avisoSub")) $("avisoSub").hidden = true;
+  };
+}
 
 document.addEventListener("visibilitychange", () => { if (!document.hidden && perfilLogado) { atualizarSino(); atualizarAvisoSubstituicao(); } });
 window.addEventListener("pageshow", e => { if (e.persisted && perfilLogado) { atualizarSino(); atualizarAvisoSubstituicao(); } });
@@ -1665,7 +1693,9 @@ function renderizarLinks(todosLinks) {
     const painel = document.querySelector(`.panel[data-s="${cat}"]`);
     if (painel) painel.hidden = itens.length === 0;
 
-    $(cat).innerHTML = itens.map(d => {
+    const container = $(cat);
+    if (!container) return;
+    container.innerHTML = itens.map(d => {
       const cls = "tile" + (d.destaque ? " destaque" : "");
       const chaveIco = String(d.icone || "").trim().toLowerCase();
       const inner = `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONES[chaveIco] || ICONES.link}</svg></span><span>${esc(d.titulo)}</span>`;
@@ -1680,14 +1710,16 @@ function renderizarLinks(todosLinks) {
 }
 
 function renderizarAvaliacoes(lista) {
+  const box = $("chipsProximas");
+  if (!box) return;
   const hoje = hoje0();
   const futuras = lista.filter(a => dia(a.data_fim || a.data_inicio) >= hoje);
   if (!futuras.length) {
-    $("chipsProximas").innerHTML = '<li class="vazio">Nenhuma avaliação agendada no momento.</li>';
+    box.innerHTML = '<li class="vazio">Nenhuma avaliação agendada no momento.</li>';
     return;
   }
 
-  $("chipsProximas").innerHTML = futuras.map(a => {
+  box.innerHTML = futuras.map(a => {
     const ini = dia(a.data_inicio), fim = dia(a.data_fim || a.data_inicio);
     const agora = hoje >= ini && hoje <= fim;
     const dif = Math.round((ini - hoje) / 864e5);
@@ -1710,53 +1742,55 @@ function iniciarBanner() {
   const textoCfg = escolaObj?.banner_texto || "";
 
   if (!dataAlvo) {
-    $("bannerCount").hidden = true;
-    $("banner").classList.add("sem-contador");
-    $("bTitulo").textContent = tituloCfg || `Bem-vindo(a) à ${escolaObj?.nome || "Intranet"}`;
-    $("bTexto").textContent = textoCfg || "Acesse pastas, avisos, agendas e sistemas da sua escola em um só lugar.";
+    if ($("bannerCount")) $("bannerCount").hidden = true;
+    if ($("banner")) $("banner").classList.add("sem-contador");
+    if ($("bTitulo")) $("bTitulo").textContent = tituloCfg || `Bem-vindo(a) à ${escolaObj?.nome || "Intranet"}`;
+    if ($("bTexto")) $("bTexto").textContent = textoCfg || "Acesse pastas, avisos, agendas e sistemas da sua escola em um só lugar.";
     return;
   }
 
   const n = Math.round((dia(dataAlvo) - hoje0()) / 864e5);
   if (n < 0) {
-    $("bannerCount").hidden = true;
-    $("banner").classList.add("sem-contador");
-    $("bTitulo").textContent = escolaObj?.nome || "Intranet Escolar";
-    $("bTexto").textContent = textoCfg || "Central de acesso rápido da equipe escolar.";
+    if ($("bannerCount")) $("bannerCount").hidden = true;
+    if ($("banner")) $("banner").classList.add("sem-contador");
+    if ($("bTitulo")) $("bTitulo").textContent = escolaObj?.nome || "Intranet Escolar";
+    if ($("bTexto")) $("bTexto").textContent = textoCfg || "Central de acesso rápido da equipe escolar.";
     return;
   }
 
-  $("bannerCount").hidden = false;
-  $("banner").classList.remove("sem-contador");
+  if ($("bannerCount")) $("bannerCount").hidden = false;
+  if ($("banner")) $("banner").classList.remove("sem-contador");
 
   if (n === 0) {
-    $("bNum").textContent = "Hoje";
-    $("bUnit").textContent = "É agora";
-    $("bTitulo").textContent = "É dia de " + tituloCfg.replace(/^para (o |a )?/i, "") + "!";
+    if ($("bNum")) $("bNum").textContent = "Hoje";
+    if ($("bUnit")) $("bUnit").textContent = "É agora";
+    if ($("bTitulo")) $("bTitulo").textContent = "É dia de " + tituloCfg.replace(/^para (o |a )?/i, "") + "!";
   } else {
-    $("bNum").textContent = n;
-    $("bUnit").textContent = n === 1 ? "dia" : "dias";
-    $("bTitulo").textContent = "Faltam " + n + (n === 1 ? " dia " : " dias ") + tituloCfg + "!";
+    if ($("bNum")) $("bNum").textContent = n;
+    if ($("bUnit")) $("bUnit").textContent = n === 1 ? "dia" : "dias";
+    if ($("bTitulo")) $("bTitulo").textContent = "Faltam " + n + (n === 1 ? " dia " : " dias ") + tituloCfg + "!";
   }
-  $("bTexto").textContent = textoCfg;
+  if ($("bTexto")) $("bTexto").textContent = textoCfg;
 }
 
 /* ===== BUSCA ===== */
-$("busca").addEventListener("input", e => {
-  const q = e.target.value.trim().toLowerCase();
-  document.querySelectorAll(".tile").forEach(t => {
-    t.hidden = !!q && !t.textContent.toLowerCase().includes(q);
+if ($("busca")) {
+  $("busca").addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll(".tile").forEach(t => {
+      t.hidden = !!q && !t.textContent.toLowerCase().includes(q);
+    });
+    document.querySelectorAll(".panel[data-s]").forEach(p => {
+      const temTiles = p.querySelector(".tile");
+      const temVisivel = p.querySelector(".tile:not([hidden])");
+      p.hidden = q ? !temVisivel : !temTiles;
+    });
+    if ($("secDatas")) $("secDatas").hidden = !!q;
   });
-  document.querySelectorAll(".panel[data-s]").forEach(p => {
-    const temTiles = p.querySelector(".tile");
-    const temVisivel = p.querySelector(".tile:not([hidden])");
-    p.hidden = q ? !temVisivel : !temTiles;
-  });
-  $("secDatas").hidden = !!q;
-});
+}
 
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+  if (e.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName) && $("busca")) {
     e.preventDefault();
     $("busca").focus();
   }
@@ -1803,6 +1837,7 @@ async function assinarPushHome() {
 
 async function iniciarPushHome() {
   const box = $("cardPushHome"), txt = $("pushHomeTxt"), btn = $("pushHomeBtn");
+  if (!box || !txt || !btn) return;
   const sigla = (escolaObj?.sigla || "Intranet").toUpperCase();
   btn.hidden = true;
   if (!pushHomeOk) {
@@ -1832,12 +1867,14 @@ async function iniciarPushHome() {
   box.hidden = false;
 }
 
-$("pushHomeBtn").onclick = async () => {
-  $("pushHomeBtn").disabled = true;
-  await Notification.requestPermission();
-  $("pushHomeBtn").disabled = false;
-  await iniciarPushHome();
-};
+if ($("pushHomeBtn")) {
+  $("pushHomeBtn").onclick = async () => {
+    $("pushHomeBtn").disabled = true;
+    await Notification.requestPermission();
+    $("pushHomeBtn").disabled = false;
+    await iniciarPushHome();
+  };
+}
 
 iniciar();
 </script>

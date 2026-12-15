@@ -673,25 +673,6 @@
     .rodape a { color: var(--blue-primary); font-weight: 600; text-decoration: none; }
     .rodape a:hover { text-decoration: underline; }
 
-    /* ===== IMPRESSÃO ===== */
-    #ficha { display: none; }
-    @media print {
-      @page { size: A4; margin: 16mm; }
-      body { background: #fff !important; color: #000 !important; }
-      body::before, .wrap, dialog, .rodape { display: none !important; }
-      #ficha { display: block; font: 12pt/1.45 "Plus Jakarta Sans", Arial, sans-serif; color: #000; }
-      #ficha h1 { font: 700 16pt "Bricolage Grotesque", Arial, sans-serif; margin: 0; text-align: center; }
-      #ficha h2 { font: 600 12pt "Plus Jakarta Sans", Arial, sans-serif; margin: 2px 0 14px; text-align: center; }
-      #ficha h3 { font-size: 11pt; margin: 16px 0 6px; border-bottom: 1px solid #000; padding-bottom: 2px; }
-      #ficha table { width: 100%; border-collapse: collapse; }
-      #ficha td { border: 1px solid #000; padding: 5px 8px; vertical-align: top; }
-      #ficha td.k { width: 24%; font-weight: 700; background: #eee; }
-      #ficha .txt { border: 1px solid #000; padding: 8px; min-height: 60px; white-space: pre-wrap; }
-      #ficha .assin { display: flex; flex-wrap: wrap; gap: 40px 20px; margin-top: 56px; }
-      #ficha .assin div { flex: 1 1 28%; border-top: 1px solid #000; text-align: center; font-size: 10pt; padding-top: 3px; }
-      #ficha ul { list-style: none; margin: 0; padding: 0; columns: 2; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
@@ -741,7 +722,7 @@
 
   <section class="panel center" id="telaCarregando">
     <div class="loader-ring" aria-hidden="true"></div>
-    <p>Carregando…</p>
+    <p id="txtCarregando">Carregando…</p>
   </section>
 
   <section class="panel center" id="telaLogin" hidden>
@@ -805,6 +786,7 @@
 <script>
 const SUPABASE_URL = "https://atmdgtbczhkpwiybfkak.supabase.co";
 const SUPABASE_KEY = "sb_publishable_K-SXUOa4fOPqH9IuQr0C3w_lWu-3Xga";
+// Cole aqui a SUA Public Key gerada no terminal (a mesma do secret VAPID_PUBLIC_KEY):
 const VAPID_PUBLIC = "BF78QEyISiGdtAX_tkRJLMWNUv1BK4EISiYVwGSSkGtUm8phLLFxSLQ4ZMyjq9cZ8d7xX6a14qP3Kx8TDQ78ydQ";
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -825,7 +807,6 @@ let recebidos = [];
 let enviados = [];
 let pessoas = [];
 
-/* Tema claro/escuro unificado */
 function aplicarTema(tema) {
   if (tema === "dark" || tema === "light") {
     document.documentElement.setAttribute("data-theme", tema);
@@ -838,11 +819,13 @@ function aplicarTema(tema) {
     ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
     : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 }
+
 aplicarTema(
   localStorage.getItem(STORAGE_KEY_THEME) ||
   localStorage.getItem("jma_tema") ||
   localStorage.getItem("jma_theme")
 );
+
 if ($("btnTema")) {
   $("btnTema").onclick = () => {
     const atual = document.documentElement.getAttribute("data-theme");
@@ -893,6 +876,7 @@ const logout = async () => {
   await sb.auth.signOut();
   location.reload();
 };
+
 $("entrar").onclick = () => sb.auth.signInWithOAuth({
   provider: "google",
   options: { redirectTo: location.origin + location.pathname }
@@ -906,85 +890,92 @@ function aviso(txt, ok) {
 }
 
 async function iniciar() {
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) return tela("Login");
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return tela("Login");
 
-  const email = session.user.email.toLowerCase();
-  let p = null;
+    const email = session.user.email.toLowerCase();
+    let p = null;
 
-  if (window.validarLicencaEscola) {
-    try {
-      p = await window.validarLicencaEscola(sb);
-    } catch (_) {
+    if (window.validarLicencaEscola) {
+      try {
+        p = await window.validarLicencaEscola(sb);
+      } catch (_) {
+        return;
+      }
+    } else {
+      const res = await sb.from("perfis").select("*").eq("email", email).maybeSingle();
+      p = res.data;
+    }
+
+    if (!p || !p.ativo) {
+      $("emailNegado").textContent = email;
+      $("olaNome").textContent = email;
+      $("avatar").textContent = email[0].toUpperCase();
+      return tela("Negado");
+    }
+
+    if (p.super_admin && !p.escola_id) {
+      location.href = "/gestao/";
       return;
     }
-  } else {
-    const res = await sb.from("perfis").select("*").eq("email", email).maybeSingle();
-    p = res.data;
+
+    perfil = p;
+    escolaId = p.escola_id;
+
+    const { data: escData } = await sb.from("escolas").select("*").eq("id", escolaId).maybeSingle();
+    escolaObj = escData || { id: escolaId, nome: "Intranet Escolar", sigla: "ESC", tema_cor: "azul", modulos_ativos: ["*"] };
+    aplicarIdentidadeEscola(escolaObj);
+
+    $("olaNome").textContent = "Olá, " + (p.nome || email).split(" ")[0] + "!";
+    $("avatar").textContent = (p.nome || email)[0].toUpperCase();
+
+    const mods = escolaObj?.modulos_ativos;
+    const moduloLiberado = Boolean(p.super_admin) || !Array.isArray(mods) || !mods.length || mods.includes("*") ||
+      mods.some(m => ["avisos", "comunicados", "mural"].includes(String(m).toLowerCase()));
+
+    if (!moduloLiberado) {
+      $("negadoTit").textContent = "Módulo não habilitado";
+      $("negadoTxt").textContent = "O módulo de Avisos não está ativo no plano desta escola.";
+      return tela("Negado");
+    }
+
+    const papelLow = String(p.papel || "").toLowerCase();
+    dir = papelLow === "direcao" || Boolean(p.super_admin);
+
+    if (dir) {
+      const [g, pp] = await Promise.all([
+        sb.from("grupos").select("id,nome").eq("escola_id", escolaId).order("nome"),
+        sb.from("perfis").select("email,nome,papel").eq("escola_id", escolaId).eq("ativo", true).order("nome")
+      ]);
+      pessoas = pp.data || [];
+
+      const papeisPresentes = new Set(pessoas.map(u => String(u.papel || "").toLowerCase()));
+      const chip = (n, v, t) => `<label class="chip"><input type="checkbox" name="${n}" value="${esc(v)}">${esc(t)}</label>`;
+
+      let chipsHtml =
+        chip("papel", "todos", "Toda a equipe") +
+        chip("papel", "professor", "Professores") +
+        chip("papel", "direcao", "Direção");
+      if (papeisPresentes.has("coordenacao")) chipsHtml += chip("papel", "coordenacao", "Coordenação");
+      if (papeisPresentes.has("secretaria")) chipsHtml += chip("papel", "secretaria", "Secretaria");
+      chipsHtml += (g.data || []).map(x => chip("grupo", x.id, x.nome)).join("");
+
+      $("cDest").innerHTML = chipsHtml;
+      $("cPessoas").innerHTML = pessoas.map(x => chip("pes", x.email, x.nome || x.email)).join("");
+    }
+
+    tela("App");
+    $("novo").hidden = !dir;
+    $("abas").hidden = !dir;
+    iniciarPush();
+    await carregar();
+  } catch (err) {
+    console.error("Erro ao iniciar avisos:", err);
+    if ($("txtCarregando")) {
+      $("txtCarregando").textContent = "Erro ao abrir avisos: " + (err?.message || err);
+    }
   }
-
-  if (!p || !p.ativo) {
-    $("emailNegado").textContent = email;
-    $("olaNome").textContent = email;
-    $("avatar").textContent = email[0].toUpperCase();
-    return tela("Negado");
-  }
-
-  if (p.super_admin && !p.escola_id) {
-    location.href = "/gestao/";
-    return;
-  }
-
-  perfil = p;
-  escolaId = p.escola_id;
-
-  const { data: escData } = await sb.from("escolas").select("*").eq("id", escolaId).maybeSingle();
-  escolaObj = escData || { id: escolaId, nome: "Intranet Escolar", sigla: "ESC", tema_cor: "azul", modulos_ativos: ["*"] };
-  aplicarIdentidadeEscola(escolaObj);
-
-  $("olaNome").textContent = "Olá, " + (p.nome || email).split(" ")[0] + "!";
-  $("avatar").textContent = (p.nome || email)[0].toUpperCase();
-
-  const mods = escolaObj?.modulos_ativos;
-  const moduloLiberado = Boolean(p.super_admin) || !Array.isArray(mods) || !mods.length || mods.includes("*") ||
-    mods.some(m => ["avisos", "comunicados", "mural"].includes(String(m).toLowerCase()));
-
-  if (!moduloLiberado) {
-    $("negadoTit").textContent = "Módulo não habilitado";
-    $("negadoTxt").textContent = "O módulo de Avisos não está ativo no plano desta escola.";
-    return tela("Negado");
-  }
-
-  const papelLow = String(p.papel || "").toLowerCase();
-  dir = papelLow === "direcao" || Boolean(p.super_admin);
-
-  if (dir) {
-    const [g, pp] = await Promise.all([
-      sb.from("grupos").select("id,nome").eq("escola_id", escolaId).order("nome"),
-      sb.from("perfis").select("email,nome,papel").eq("escola_id", escolaId).eq("ativo", true).order("nome")
-    ]);
-    pessoas = pp.data || [];
-
-    const papeisPresentes = new Set(pessoas.map(u => String(u.papel || "").toLowerCase()));
-    const chip = (n, v, t) => `<label class="chip"><input type="checkbox" name="${n}" value="${esc(v)}">${esc(t)}</label>`;
-
-    let chipsHtml =
-      chip("papel", "todos", "Toda a equipe") +
-      chip("papel", "professor", "Professores") +
-      chip("papel", "direcao", "Direção");
-    if (papeisPresentes.has("coordenacao")) chipsHtml += chip("papel", "coordenacao", "Coordenação");
-    if (papeisPresentes.has("secretaria")) chipsHtml += chip("papel", "secretaria", "Secretaria");
-    chipsHtml += (g.data || []).map(x => chip("grupo", x.id, x.nome)).join("");
-
-    $("cDest").innerHTML = chipsHtml;
-    $("cPessoas").innerHTML = pessoas.map(x => chip("pes", x.email, x.nome || x.email)).join("");
-  }
-
-  tela("App");
-  $("novo").hidden = !dir;
-  $("abas").hidden = !dir;
-  iniciarPush();
-  carregar();
 }
 
 async function carregar() {
@@ -1114,7 +1105,7 @@ $("enviar").onclick = async () => {
     return aviso("Não foi possível enviar o aviso: " + error.message);
   }
 
- const { data: r, error: e2 } = await sb.functions.invoke("enviar-push", {
+  const { data: r, error: e2 } = await sb.functions.invoke("enviar-push", {
     body: {
       aviso_id: id,
       escola_id: escolaId,
@@ -1130,6 +1121,12 @@ $("enviar").onclick = async () => {
   } else {
     aviso(`Aviso enviado. ${r?.enviados ?? 0} alerta(s) push disparado(s).`, true);
   }
+
+  $("fTit").value = "";
+  $("fTxt").value = "";
+  document.querySelectorAll('#novo input[type="checkbox"]').forEach(c => c.checked = false);
+  carregar();
+};
 
 /* ---------- Push ---------- */
 const pushOk = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
